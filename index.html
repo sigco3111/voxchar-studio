@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="studio-scroll">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voxchar Studio — 복셀 캐릭터 스튜디오</title>
+<link rel="stylesheet" href="styles/studio-ui.css">
 <style>
   @font-face { font-family: 'Galmuri11'; src: url('vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
   @font-face { font-family: 'Galmuri9'; src: url('vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
@@ -27,20 +28,28 @@
 </head>
 <body>
 <main>
+  <header>
+    <nav class="studio-nav" aria-label="Voxchar Studio 메뉴">
+      <a href="./" aria-current="page">홈</a>
+      <a href="editor/">캐릭터 스튜디오</a>
+      <a href="examples/arena-elements/">원소 마법</a>
+      <a href="examples/arena-reuse/">연습장</a>
+    </nav>
+  </header>
   <h1>Voxchar Studio</h1>
   <div class="sub">다른 게임에서도 재사용 가능한 코드 기반 복셀 캐릭터 툴 · 보유 복셀 모듈 미리보기</div>
   <div class="cards">
     <a class="card" href="editor/">
-      <b>복셀 캐릭터 스튜디오 열기</b>
+      <b>캐릭터 스튜디오</b>
       <span>파츠·팔레트·체형을 고르고 모션을 미리 보며 캐릭터를 만듭니다. 외형 코드 발급·불러오기, 슬롯 저장(로컬), 전투 검증 시퀀스, PNG 저장.</span>
     </a>
-    <a class="card" href="examples/arena-reuse/">
-      <b>재사용 예제: 연습장</b>
-      <span>스튜디오 없이 lib/ 코드만으로 외형 코드를 불러와 캐릭터를 생성하는 별개 예제입니다. 게임에서 쓰는 방식 그대로입니다.</span>
-    </a>
     <a class="card" href="examples/arena-elements/">
-      <b>원소 마법 연습장</b>
+      <b>원소 마법</b>
       <span>외형 코드로 불러온 캐릭터로 화염구·낙뢰·빙결창을 시전합니다. WebGL2 지원 기기용 별도 실험실입니다.</span>
+    </a>
+    <a class="card" href="examples/arena-reuse/">
+      <b>연습장</b>
+      <span>스튜디오 없이 lib/ 코드만으로 외형 코드를 불러와 캐릭터를 생성하는 별개 예제입니다. 게임에서 쓰는 방식 그대로입니다.</span>
     </a>
   </div>
   <img src="docs/screenshots/voxel/studio-ui.png" alt="스튜디오 화면">

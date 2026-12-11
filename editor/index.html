@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voxchar Studio — 복셀 캐릭터 스튜디오</title>
+<link rel="stylesheet" href="../styles/studio-ui.css">
 <style>
   @font-face { font-family: 'Galmuri11'; src: url('../vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
   @font-face { font-family: 'Galmuri9'; src: url('../vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
@@ -108,7 +109,15 @@
 </head>
 <body>
 <div id="app"></div>
-<div id="panel">
+<div id="panel" class="studio-scroll">
+  <header>
+    <nav class="studio-nav" aria-label="Voxchar Studio 메뉴">
+      <a href="../">홈</a>
+      <a href="../editor/" aria-current="page">캐릭터 스튜디오</a>
+      <a href="../examples/arena-elements/">원소 마법</a>
+      <a href="../examples/arena-reuse/">연습장</a>
+    </nav>
+  </header>
   <h1>Voxchar Studio</h1>
   <div class="sub">복셀 캐릭터 스튜디오 · 보유 복셀 모듈 미리보기</div>
 
@@ -163,7 +172,7 @@
 
   <div class="divider"></div>
   <div class="lbl">외형 코드 (저장·공유·게임에서 불러오기)</div>
-  <textarea id="code-box" spellcheck="false"></textarea>
+  <textarea class="studio-scroll" id="code-box" spellcheck="false"></textarea>
   <div>
     <button class="mini-btn" id="btn-code-issue">코드 발급</button>
     <button class="mini-btn" id="btn-code-copy">복사</button>

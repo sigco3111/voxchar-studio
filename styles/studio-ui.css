@@ -1,0 +1,67 @@
+/* Shared dark navigation and scrollbars. Each panel keeps its own accent. */
+:root {
+  --studio-track: #151b28;
+  --studio-thumb: #64718d;
+  --studio-thumb-hover: #8492af;
+  --studio-nav-bg: #1b2231;
+  --studio-nav-border: #37415a;
+  --studio-nav-text: #b8c6dc;
+  --studio-nav-accent: #e2bc64;
+}
+
+.studio-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.6fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.studio-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 1px solid var(--studio-nav-border);
+  border-radius: 4px;
+  background: var(--studio-nav-bg);
+  color: var(--studio-nav-text);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.studio-nav a:hover { border-color: var(--studio-nav-accent); }
+.studio-nav a[aria-current="page"] {
+  border-color: var(--studio-nav-accent);
+  color: var(--studio-nav-accent);
+}
+.studio-nav a:focus-visible {
+  outline: 2px solid var(--studio-nav-accent);
+  outline-offset: 2px;
+}
+
+.studio-scroll {
+  color-scheme: dark;
+  scrollbar-color: var(--studio-thumb) var(--studio-track);
+}
+
+/* Shape classic pointer scrollbars only. Touch and
+   accessibility modes keep the browser's scroll behavior and sizing. */
+@media (pointer: fine) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    .studio-scroll { scrollbar-color: auto; }
+    .studio-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+    .studio-scroll::-webkit-scrollbar-track,
+    .studio-scroll::-webkit-scrollbar-corner { background: var(--studio-track); }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: var(--studio-thumb);
+      border: 2px solid var(--studio-track);
+      border-radius: 999px;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb:hover,
+    .studio-scroll::-webkit-scrollbar-thumb:active { background: var(--studio-thumb-hover); }
+  }
+}
+@media (forced-colors: active) {
+  .studio-scroll { scrollbar-color: auto; }
+}

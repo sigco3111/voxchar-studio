@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>복셀 캐릭터 재사용 예제 — 연습장</title>
+<link rel="stylesheet" href="../../styles/studio-ui.css">
 <style>
   @font-face { font-family: 'Galmuri11'; src: url('../../vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
   @font-face { font-family: 'Galmuri9'; src: url('../../vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
@@ -15,6 +16,11 @@
     position: fixed; top: 0; right: 0; bottom: 0; width: 264px;
     background: rgba(18, 26, 16, 0.92); border-left: 2px solid #2e3d2a;
     padding: 12px; overflow-y: auto; z-index: 10; font-size: 13px;
+  }
+  #panel {
+    --studio-track: #141d10; --studio-thumb: #6c845f; --studio-thumb-hover: #8aa678;
+    --studio-nav-bg: #202c1a; --studio-nav-border: #435939;
+    --studio-nav-text: #cfe0bd; --studio-nav-accent: #b8d985;
   }
   #panel h1 { font-size: 14px; color: #a4c96a; margin-bottom: 2px; }
   #panel .sub { font-family: 'Galmuri9', monospace; color: #8ba083; font-size: 11px; margin-bottom: 12px; }
@@ -32,12 +38,20 @@
 </head>
 <body>
 <div id="app"></div>
-<div id="panel">
+<div id="panel" class="studio-scroll">
+  <header>
+    <nav class="studio-nav" aria-label="Voxchar Studio 메뉴">
+      <a href="../../">홈</a>
+      <a href="../../editor/">캐릭터 스튜디오</a>
+      <a href="../../examples/arena-elements/">원소 마법</a>
+      <a href="../../examples/arena-reuse/" aria-current="page">연습장</a>
+    </nav>
+  </header>
   <h1>재사용 예제: 연습장</h1>
   <div class="sub">스튜디오 없이 lib/ 만으로 외형 코드를 불러와 캐릭터를 생성합니다</div>
 
   <div class="lbl">외형 코드 붙여넣기</div>
-  <textarea id="code-box" spellcheck="false" placeholder="스튜디오에서 발급한 외형 코드"></textarea>
+  <textarea class="studio-scroll" id="code-box" spellcheck="false" placeholder="스튜디오에서 발급한 외형 코드"></textarea>
   <button class="wide-btn" id="btn-load">코드로 캐릭터 불러오기</button>
 
   <div class="lbl">프리셋</div>
@@ -48,7 +62,6 @@
 
   <button class="wide-btn" id="btn-vfx" aria-pressed="false">3D 효과: 끔</button>
   <p class="lbl">켜고 베기·피격(스파크), 막기(마법진)를 재생해 보세요.</p>
-  <a class="lbl" href="../arena-elements/">원소 마법 연습장 열기</a>
   <div id="status"></div>
   <p style="font-size:11px;line-height:1.5;margin-top:10px">일부 파츠: John B. Marine 및 The Lost Storm 원작자 · <a style="color:inherit" href="../../assets/licenses/VOXEL-ASSET-CREDITS.txt">에셋 출처와 라이선스</a></p>
 </div>
