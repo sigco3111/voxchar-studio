@@ -7,6 +7,7 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "verify": "node capture/capture.js",
+    "verify:effects": "node capture/verify-effects.js",
     "verify:voxel": "node capture/verify-voxel-modules.js"
   },
   "devDependencies": {

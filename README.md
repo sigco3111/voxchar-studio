@@ -107,6 +107,14 @@ npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 
 기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 316종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
 
+## 모션 효과 (VFX)
+
+- 편집기: 베기·피격·착지의 PixelFX 효과를 미리보기와 전투 검증에서 확인할 수 있습니다. 픽셀 효과를 켠 상태의 PNG에는 보이는 효과도 포함됩니다.
+- 기본 연습장: "3D 효과"를 켜면 Effekseer가 로드됩니다. 베기/피격에는 스파크, 막기에는 보호막이 함께 재생됩니다. WebGL2 필요.
+- [원소 마법 연습장](examples/arena-elements/): 같은 외형 코드를 붙여넣거나 주소의 `?code=…`로 불러오고 화염구·낙뢰·빙결창을 시전할 수 있습니다. 별도 Three.js 0.186.1과 WebGL2/`EXT_color_buffer_float`가 필요합니다. 첫 시전 전에 해당 주문을 준비합니다. 호환성을 위해 일부 연기·굴절 등 반투명 후처리 효과는 생략합니다.
+
+외형 코드 v1과 캐릭터 생성 라이브러리는 변경하지 않습니다. [이펙트 출처 및 라이선스](assets/vfx/CREDITS.md)
+
 ## 라이선스
 
 코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio와 대부분의 보유 복셀 파츠: CC0. John B. Marine의 Voxel Character Starter Pack 파츠는 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)이며, 정적 VOX 모델을 분리·재배치했습니다. [에셋 크레디트](assets/licenses/VOXEL-ASSET-CREDITS.txt).

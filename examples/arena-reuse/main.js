@@ -3,23 +3,35 @@
 // (?preset=militia|watcher), spawns it in a training-ground scene that shares
 // no code with the editor, and cycles its motion clips.
 import * as THREE from 'three';
+import { makeArenaVfx } from './effekseer-vfx.js';
 import { buildCharacter, CLIPS, LOOPING_CLIPS, poseIdle, hitKnock, thrustLunge, chargeDash } from '../../lib/voxchar.js';
 import { PRESETS, CLIP_DEFS, normalizeSpec, cloneSpec, encodeSpec, decodeSpec } from '../../lib/spec.js';
 
 const params = new URLSearchParams(location.search);
 const captureMode = params.get('capture') === '1';
+if (captureMode) document.body.classList.add('capture');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
-document.getElementById('app').appendChild(renderer.domElement);
+const app = document.getElementById('app');
+app.appendChild(renderer.domElement);
+const arenaVfx = makeArenaVfx(renderer);
+let effectsOn = false;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#22301e');
 scene.fog = new THREE.Fog('#22301e', 10, 26);
 const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
 const camState = { az: 0.35, el: 0.3, dist: 5.2, ty: 0.9 };
+function resize() {
+  const { clientWidth: w, clientHeight: h } = app;
+  if (!w || !h) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+resize();
 function applyCamera() {
   const { az, el, dist, ty } = camState;
   camera.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
@@ -125,7 +137,22 @@ function applyMotion(t) {
 
 // ---------------------------------------------------------------------------
 // Capture protocol
-window.__setTime = (t) => { applyMotion(t); renderer.render(scene, camera); return true; };
+function renderAt(t) {
+  applyMotion(t);
+  renderer.render(scene, camera);
+  if (effectsOn) arenaVfx.draw(camera, rig, motion, t, MOTION_DUR[motion]);
+}
+window.__setTime = (t) => { renderAt(t); return true; };
+if (captureMode) {
+  window.__vfxStatus = () => ({ load: arenaVfx.status(), active: arenaVfx.active() });
+  // Known opaque cutout for the depth regression in capture/verify-effects.js.
+  const testWall = new THREE.Mesh(new THREE.PlaneGeometry(20, 12), new THREE.MeshBasicMaterial({ color: '#17271d' }));
+  window.__setFxTestWall = (on) => {
+    camera.getWorldDirection(testWall.position).multiplyScalar(1.2).add(camera.position);
+    testWall.quaternion.copy(camera.quaternion);
+    if (on) scene.add(testWall); else scene.remove(testWall);
+  };
+}
 window.__setMotion = (m) => { motion = m; return true; };
 window.__setCam = (az, el, dist, ty) => { camState.az = az; camState.el = el; camState.dist = dist; camState.ty = ty ?? camState.ty; applyCamera(); return true; };
 window.__loadCode = (code) => { spawn(normalizeSpec(decodeSpec(code))); return currentSpec.name; };
@@ -138,9 +165,9 @@ if (captureMode) {
     const [az, el, dist, ty] = params.get('cam').split(',').map(Number);
     window.__setCam(az, el, dist, ty);
   }
-  applyMotion(Number(params.get('t') || 0));
-  renderer.render(scene, camera);
-  document.fonts.ready.then(() => { window.__setTime(Number(params.get('t') || 0)); window.__ready = true; });
+  effectsOn = params.get('fx') === '1';
+  renderAt(Number(params.get('t') || 0));
+  Promise.all([document.fonts.ready, effectsOn && arenaVfx.load()]).then(() => { renderAt(Number(params.get('t') || 0)); window.__ready = true; });
 } else {
   const $ = (s) => document.querySelector(s);
   const status = (m) => { $('#status').textContent = m; };
@@ -183,12 +210,32 @@ if (captureMode) {
 
   let last = performance.now();
   const clock = { t: 0 };
+  let motionStart = 0, priorMotion = motion, priorRig = rig;
+  const vfxButton = $('#btn-vfx');
+  vfxButton.onclick = async () => {
+    if (effectsOn) {
+      effectsOn = false;
+      arenaVfx.clear();
+      vfxButton.textContent = '3D 효과: 끔';
+      vfxButton.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    vfxButton.disabled = true;
+    vfxButton.textContent = '3D 효과 불러오는 중…';
+    effectsOn = await arenaVfx.load();
+    vfxButton.textContent = effectsOn ? '3D 효과: 켬' : '3D 효과를 불러올 수 없음';
+    vfxButton.setAttribute('aria-pressed', effectsOn);
+    vfxButton.disabled = !effectsOn;
+    if (effectsOn) { motion = 'slash'; motionStart = clock.t; markMotion(); }
+  };
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     clock.t += dt;
-    applyMotion(clock.t);
-    renderer.render(scene, camera);
+    if (priorMotion !== motion || priorRig !== rig) {
+      priorMotion = motion; priorRig = rig; motionStart = clock.t; arenaVfx.clear();
+    }
+    renderAt(clock.t - motionStart);
     requestAnimationFrame(frame);
   }
   window.__ready = false;
@@ -206,8 +253,4 @@ if (captureMode) {
   addEventListener('pointerup', () => { drag = null; });
 }
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+addEventListener('resize', resize);

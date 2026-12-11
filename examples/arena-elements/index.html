@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원소 마법 연습장 · Voxchar Studio</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="view" aria-label="원소 마법 장면"><canvas id="view"></canvas></main>
+<aside class="panel">
+  <nav aria-label="다른 도구"><a href="../../editor/">캐릭터 편집기</a><a href="../arena-reuse/">기본 연습장</a></nav>
+  <p class="eyebrow">VOXCHAR STUDIO / ELEMENTS</p>
+  <h1>원소 마법 연습장</h1>
+  <p class="hint">외형 코드로 만든 캐릭터가 손에서 주문을 시전합니다. 지면을 눌러 조준하거나 버튼으로 표적에 시전하세요.</p>
+  <p class="who">시전자 <strong id="character">민병대원</strong></p>
+  <div class="toolbar" id="spells" aria-label="주문">
+    <button type="button" data-spell="Fireball" aria-pressed="true">화염구</button>
+    <button type="button" data-spell="Thunderstrike" aria-pressed="false">낙뢰</button>
+    <button type="button" data-spell="Glacial Spike" aria-pressed="false">빙결창</button>
+  </div>
+  <div class="actions"><button id="cast" disabled>표적에 시전</button><button id="clear" disabled>효과 지우기</button></div>
+  <label for="code">외형 코드</label>
+  <textarea id="code" rows="3" spellcheck="false" placeholder="제작기에서 복사한 코드"></textarea>
+  <button id="load" disabled>캐릭터 불러오기</button>
+  <p id="status" role="status" aria-live="polite">마법 연습장을 불러오는 중…</p>
+  <footer>Ultra Elements by Humpalumps · Patch<br><a href="../../assets/vfx/CREDITS.md">효과 출처와 라이선스</a></footer>
+</aside>
+<script type="importmap">
+{"imports":{"three":"./vendor/three186/three.module.js","three/addons/":"./vendor/three186/addons/"}}
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

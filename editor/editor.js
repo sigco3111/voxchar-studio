@@ -8,6 +8,8 @@ import {
 } from '../lib/spec.js';
 import { thumb, emptyThumb } from './thumbs.js';
 import { buildBellTower, addLights } from './scene.js';
+import { makePixelVfx } from './pixel-vfx.js';
+import { motionCues } from '../effects/cues.js';
 
 const PART_LABEL = { head: '머리', torso: '옷 (몸통)', legs: '다리', arms: '팔', weapon: '무기', shield: '방패' };
 const STORE_KEY = 'voxchar-studio:v1';
@@ -54,6 +56,8 @@ applyCamera();
 
 buildBellTower(scene);
 const lights = addLights(scene);
+const pixels = makePixelVfx(scene, camera);
+let pixelsOn = params.get('fx') !== '0';
 
 // ---------------------------------------------------------------------------
 // Characters: one rig per slot, parked in a line. Slots 0/1 also act as the
@@ -206,12 +210,36 @@ loadSfx();
 let mode = captureMode ? (params.get('mode') || 'seq') : 'ui';
 let seqTime = 0;
 
+function drawPixels(t, isSequence) {
+  pixels.begin();
+  if (!pixelsOn) return;
+  const cue = (key, rig, clip, age) => {
+    const spec = motionCues[clip];
+    if (spec) pixels.show(key, spec[1], rig, spec[2], age);
+  };
+  if (isSequence && rigs.length >= 2) {
+    const attacks = [[0, 1, SEQ.atk1, SEQ.hit1], [1, 0, SEQ.brace, SEQ.hit2]];
+    for (const [a, b, strike, hit] of attacks) {
+      const clip = slots[a].attackClip;
+      const phase = motionCues[clip]?.[0] ?? 0.46;
+      cue(`strike${a}`, rigs[a], clip, t - (strike[0] + phase * (strike[1] - strike[0])));
+      pixels.show(`impact${b}`, 'hit-spark', rigs[b], 'torso', t - hit[0]);
+    }
+  } else if (!isSequence) {
+    const m = preview.motion, phase = motionCues[m]?.[0], dur = MOTION_DUR[m];
+    if (phase !== undefined && dur) cue('preview', rigs[preview.slot], m, (t % dur) - phase * dur);
+  }
+}
+
 function renderAt(t) {
   seqTime = t;
   if (mode === 'seq') applySequence(t);
   else applyPreview(t);
+  drawPixels(t, mode === 'seq');
   renderer.render(scene, camera);
 }
+
+if (captureMode) window.__activePixels = () => pixels.active();
 
 window.__setTime = (t) => { renderAt(t); return true; };
 window.__setMode = (m) => { mode = m; return true; };
@@ -311,7 +339,7 @@ if (captureMode) {
     }
   }
   renderAt(Number(params.get('t') || 0));
-  document.fonts.ready.then(() => { renderAt(Number(params.get('t') || 0)); window.__ready = true; });
+  Promise.all([document.fonts.ready, pixels.ready]).then(() => { renderAt(Number(params.get('t') || 0)); window.__ready = true; });
 } else {
   bootLive();
 }
@@ -329,7 +357,6 @@ function homeForSolo(keep, face) {
 
 function bootLive() {
   let last = performance.now();
-  let loopSeq = true;
   const clock = { t: 0 };
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
@@ -343,9 +370,11 @@ function bootLive() {
     if (mode === 'seq') {
       seqTime += dt;
       if (seqTime > SEQ.end) { seqTime = 0; mode = 'preview'; setStatus('시퀀스 완료 — 모션 버튼으로 개별 확인 가능'); }
-      else applySequence(seqTime);
+      else { applySequence(seqTime); drawPixels(seqTime, true); }
+      if (mode !== 'seq') { applyPreview(clock.t); drawPixels(clock.t, false); }
     } else {
       applyPreview(clock.t);
+      drawPixels(clock.t, false);
     }
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
@@ -666,6 +695,11 @@ function bootUI() {
     play('confirm');
     setStatus('현재 화면을 PNG로 저장했습니다');
   };
+  const pixelsButton = $('#btn-pixels');
+  const labelPixels = () => { pixelsButton.textContent = `픽셀 효과: ${pixelsOn ? '켬' : '끔'}`; pixelsButton.setAttribute('aria-pressed', pixelsOn); };
+  labelPixels();
+  pixelsButton.onclick = () => { pixelsOn = !pixelsOn; labelPixels(); if (!pixelsOn) pixels.begin(); };
+  pixels.ready.then(ok => { if (!ok) { pixelsButton.disabled = true; pixelsButton.textContent = '픽셀 효과: 로드 실패'; } });
   $('#btn-sound').onclick = () => {
     soundOn = !soundOn;
     $('#btn-sound').textContent = `효과음: ${soundOn ? '켜짐' : '꺼짐'}`;

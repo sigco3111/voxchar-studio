@@ -26,6 +26,7 @@
     font-family: 'Galmuri9', monospace; font-size: 10px; padding: 5px 7px; resize: vertical;
   }
   .wide-btn { width: 100%; margin-top: 6px; padding: 8px 0; font-size: 12px; background: #4a6b34; color: #fff; border: 1px solid #6b9450; cursor: pointer; font-family: 'Galmuri11', monospace; }
+  @media (max-width: 600px) { body:not(.capture) #app { bottom: 40vh; } #panel { top: auto; left: 0; width: auto; height: 40vh; border-left: 0; border-top: 2px solid #2e3d2a; } }
   #status { margin-top: 10px; padding: 8px; background: #141d10; border: 1px solid #2e3d2a; font-family: 'Galmuri9', monospace; font-size: 10px; color: #a8bda0; line-height: 1.5; white-space: pre-wrap; word-break: keep-all; }
 </style>
 </head>
@@ -45,6 +46,9 @@
   <div class="lbl">모션</div>
   <div id="motion-row"></div>
 
+  <button class="wide-btn" id="btn-vfx" aria-pressed="false">3D 효과: 끔</button>
+  <p class="lbl">켜고 베기·피격(스파크), 막기(마법진)를 재생해 보세요.</p>
+  <a class="lbl" href="../arena-elements/">원소 마법 연습장 열기</a>
   <div id="status"></div>
   <p style="font-size:11px;line-height:1.5;margin-top:10px">일부 파츠: John B. Marine · <a style="color:inherit" href="../../assets/licenses/VOXEL-ASSET-CREDITS.txt">에셋 출처와 라이선스</a></p>
 </div>
