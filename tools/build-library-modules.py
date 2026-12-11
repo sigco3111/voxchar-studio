@@ -347,9 +347,12 @@ for i,label,file,socket,maxdim,rx,ry,rz,dy in [
 
 # --- 3rd expansion (2026-12-11): chibi hero bodies, remaining fantasy-tone
 # chibi weapons/off-hands, a chibi lantern, and small medieval/dungeon pieces.
-# Body parts come only from the four heroes the pack README lists as the free
-# sampler (knight, wizard, cleric, ranger); heroes it marks Paid stay unused.
-for hero,ko in [('knight','치비 기사'),('wizard','치비 마법사'),('cleric','치비 성직자'),('ranger','치비 궁수')]:
+# Body parts: the pack README lists four heroes (knight, wizard, cleric,
+# ranger) as the free sampler and marks the other ten Paid, while the bundled
+# LICENSE.txt and the itch download footer declare the whole 158-model ZIP
+# CC0 1.0. The user reviewed that conflict and decided (2026-12-11) to treat
+# the download-level CC0 declaration as authoritative, so all 14 heroes ship.
+for hero,ko in [('knight','치비 기사'),('wizard','치비 마법사'),('cleric','치비 성직자'),('ranger','치비 궁수'),('alchemist','치비 연금술사'),('engineer','치비 기술자'),('monk','치비 수도승'),('necromancer','치비 강령술사'),('ninja','치비 닌자'),('paladin','치비 성기사'),('rogue','치비 도적'),('samurai','치비 사무라이'),('shaman','치비 주술사'),('viking','치비 바이킹')]:
     i=f'za{hero.capitalize()}Head';j,b=chibiglb(f'{hero}__head')
     mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],lambda v:normalized(v,(.52,.42,.46),(0,.188,0)))]
     info(i,'head',f'{ko} 머리',CHIBI,f'{hero}__head.glb','치비 비율 원본(큰 머리), 목 피벗에 장착')

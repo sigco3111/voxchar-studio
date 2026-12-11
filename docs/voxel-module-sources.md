@@ -1,6 +1,6 @@
 # 보유 복셀 파츠 출처와 라이선스
 
-2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 + 3차 28종 = 등록 선택지 155종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차·3차 확장(아래 별도 절)은 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
+2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 + 3차 68종 = 등록 선택지 195종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차·3차 확장(아래 별도 절)은 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
 
 | 코드 | 출처·권리 확인 | 추가 |
 | --- | --- | ---: |
@@ -183,13 +183,13 @@ python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.
 | 치비 등 장식 7종 `zaBackpack` `zaCape` `zaWings` `zaQuiver` `zaScrollCase` `zaPotionRack` `zaSpellBook` | back | A · CC0 1.0 | `GLB/<원본명>.glb` (adventurer_backpack, hero_cape, feather_wings, quiver, scroll_case, potion_rack, spell_book) | 등 소켓용 크기·각도 조정 |
 | 치비 허리 장식 2종 `zaPotionFlask` `zaAlchemyBomb` | belt | A · CC0 1.0 | `GLB/potion_flask.glb`, `GLB/alchemy_bomb.glb` | 허리 소켓용 크기 조정 |
 
-## 3차 확장 (2026-12-11, +28종)
+## 3차 확장 (2026-12-11, +68종)
 
 사용자 추가 요청("더 많은 파츠가 필요해")으로 4개 소스의 잔여분을 전수 재검토하고, 에셋 저장소 카탈로그에서 복셀 3D 팩을 다시 찾았다. 카탈로그의 3D 복셀 팩은 이번에 쓴 3종 외에 Kenney Voxel Pack(2D 스프라이트), Voxel Low Poly Hybrid Cave Pack(동굴 환경, BLEND/GOX), Wolf Mutant 3D(단일 몬스터 FBX)뿐이라 착용 파츠 후보가 없었다.
 
-### 치비 영웅 몸통 세트 (A, 16종)
+### 치비 영웅 몸통 세트 (A, 56종)
 
-무료판 ZIP에는 영웅 14인의 관절 분할 파츠(`<hero>__head/__torso/__arm_l/__arm_r/__leg_l/__leg_r`)가 들어 있다. 다만 팩 README는 무료 샘플러를 "knight·wizard·cleric·ranger + sword·katana·round shield·crown·adventurer backpack 33종"으로 명기하고 나머지 영웅을 Paid로 표시한다. 같은 ZIP의 LICENSE.txt와 다운로드 표기("This download: FREE tier, 158 models, Licence: CC0 1.0")는 ZIP 전체를 CC0로 두지만, 저작자가 영웅별로 구분해 둔 의도를 존중해 몸통 세트는 무료 샘플러 4인만 사용했다. Paid 표시 10인(rogue·engineer·paladin·necromancer·monk·samurai·alchemist·viking·ninja·shaman)과 무료 ZIP에 없는 6인은 사용하지 않았다.
+무료판 ZIP에는 영웅 14인의 관절 분할 파츠(`<hero>__head/__torso/__arm_l/__arm_r/__leg_l/__leg_r`)가 들어 있다. 다만 팩 README는 무료 샘플러를 "knight·wizard·cleric·ranger + sword·katana·round shield·crown·adventurer backpack 33종"으로 명기하고 나머지 영웅을 Paid로 표시한다. 같은 ZIP의 LICENSE.txt와 다운로드 표기("This download: FREE tier, 158 models, Licence: CC0 1.0")는 ZIP 전체를 CC0로 둔다. 1차 작업에서는 저작자가 영웅별로 구분해 둔 의도를 존중해 몸통 세트를 무료 샘플러 4인만 사용했으나, **사용자가 이 모순을 검토하고 2026-12-11에 ZIP 동봉 LICENSE.txt의 CC0 1.0 표기를 근거로 나머지 10인(rogue·engineer·paladin·necromancer·monk·samurai·alchemist·viking·ninja·shaman)도 추가하기로 결정**했다. 이에 14인 전원의 몸통 세트를 등록한다. 무료 ZIP에 없는 6인은 사용하지 않았다.
 
 | 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
 | --- | --- | --- | --- |
@@ -197,6 +197,16 @@ python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.
 | 치비 마법사 머리/몸통/팔/다리 `zaWizardHead` `zaWizardTorso` `zaWizardArm` `zaWizardLeg` | A · CC0 1.0 | `GLB/wizard__*.glb` | 상동 |
 | 치비 성직자 머리/몸통/팔/다리 `zaClericHead` `zaClericTorso` `zaClericArm` `zaClericLeg` | A · CC0 1.0 | `GLB/cleric__*.glb` | 상동 |
 | 치비 궁수 머리/몸통/팔/다리 `zaRangerHead` `zaRangerTorso` `zaRangerArm` `zaRangerLeg` | A · CC0 1.0 | `GLB/ranger__*.glb` | 상동 |
+| 치비 성기사 머리/몸통/팔/다리 `zaPaladinHead` `zaPaladinTorso` `zaPaladinArm` `zaPaladinLeg` | A · CC0 1.0 | `GLB/paladin__*.glb` | 상동. 사용자 결정(위 문단)으로 추가 |
+| 치비 닌자 머리/몸통/팔/다리 `zaNinjaHead` `zaNinjaTorso` `zaNinjaArm` `zaNinjaLeg` | A · CC0 1.0 | `GLB/ninja__*.glb` | 상동 |
+| 치비 사무라이 머리/몸통/팔/다리 `zaSamuraiHead` `zaSamuraiTorso` `zaSamuraiArm` `zaSamuraiLeg` | A · CC0 1.0 | `GLB/samurai__*.glb` | 상동 |
+| 치비 바이킹 머리/몸통/팔/다리 `zaVikingHead` `zaVikingTorso` `zaVikingArm` `zaVikingLeg` | A · CC0 1.0 | `GLB/viking__*.glb` | 상동 |
+| 치비 도적 머리/몸통/팔/다리 `zaRogueHead` `zaRogueTorso` `zaRogueArm` `zaRogueLeg` | A · CC0 1.0 | `GLB/rogue__*.glb` | 상동 |
+| 치비 수도승 머리/몸통/팔/다리 `zaMonkHead` `zaMonkTorso` `zaMonkArm` `zaMonkLeg` | A · CC0 1.0 | `GLB/monk__*.glb` | 상동 |
+| 치비 강령술사 머리/몸통/팔/다리 `zaNecromancerHead` `zaNecromancerTorso` `zaNecromancerArm` `zaNecromancerLeg` | A · CC0 1.0 | `GLB/necromancer__*.glb` | 상동 |
+| 치비 주술사 머리/몸통/팔/다리 `zaShamanHead` `zaShamanTorso` `zaShamanArm` `zaShamanLeg` | A · CC0 1.0 | `GLB/shaman__*.glb` | 상동 |
+| 치비 연금술사 머리/몸통/팔/다리 `zaAlchemistHead` `zaAlchemistTorso` `zaAlchemistArm` `zaAlchemistLeg` | A · CC0 1.0 | `GLB/alchemist__*.glb` | 상동 |
+| 치비 기술자 머리/몸통/팔/다리 `zaEngineerHead` `zaEngineerTorso` `zaEngineerArm` `zaEngineerLeg` | A · CC0 1.0 | `GLB/engineer__*.glb` | 상동 |
 
 ### 치비 손 장비·장식 잔여분 (A, 9종)
 
