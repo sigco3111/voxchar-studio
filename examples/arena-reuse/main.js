@@ -71,6 +71,8 @@ sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -8; sun.shadow.camera.right = 8;
 sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -8;
+sun.shadow.bias = -.00055;
+sun.shadow.normalBias = .014;
 scene.add(sun);
 scene.add(new THREE.HemisphereLight('#bcd6a8', '#2a3620', 0.8));
 
@@ -87,10 +89,11 @@ function spawn(spec) {
   return rig;
 }
 
+let invalidUrlCode = false;
 function specFromUrl() {
   const code = params.get('code');
   if (code) {
-    try { return normalizeSpec(decodeSpec(code)); } catch { /* fall through */ }
+    try { return normalizeSpec(decodeSpec(code)); } catch { invalidUrlCode = true; }
   }
   const preset = params.get('preset');
   if (preset && PRESETS[preset]) return normalizeSpec(cloneSpec(PRESETS[preset]));
@@ -174,7 +177,8 @@ if (captureMode) {
     }
   };
 
-  status(`lib/ 만으로 캐릭터 생성됨: ${currentSpec.name}\n제작기에서 발급한 코드를 붙여넣어 보세요.`);
+  if (invalidUrlCode) status('URL 외형 코드를 읽을 수 없어 기본 캐릭터를 표시합니다.');
+  else status(`lib/ 만으로 캐릭터 생성됨: ${currentSpec.name}\n제작기에서 발급한 코드를 붙여넣어 보세요.`);
 
   let last = performance.now();
   const clock = { t: 0 };

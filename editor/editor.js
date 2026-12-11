@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { buildCharacter, CLIPS, poseIdle, poseWalk, poseHit, hitKnock, thrustLunge, chargeDash } from '../lib/voxchar.js';
 import {
   PRESETS, PART_DEFS, EXTRA_DEFS, CLIP_DEFS, ATTACK_CLIPS, PALETTE_KEYS, PALETTE_SWATCHES,
-  normalizeSpec, cloneSpec, validateSpec, encodeSpec, decodeSpec,
+  normalizeSpec, cloneSpec, validateSpec, encodeSpec, decodeSpec, VOXEL_MODULES, withExtra,
 } from '../lib/spec.js';
 import { buildBellTower, addLights } from './scene.js';
 
@@ -256,9 +256,8 @@ function delSlot(i) {
 }
 
 function toggleExtra(i, ex) {
-  const arr = slots[i].parts.extras || (slots[i].parts.extras = []);
-  const at = arr.indexOf(ex);
-  if (at >= 0) arr.splice(at, 1); else arr.push(ex);
+  const arr = slots[i].parts.extras || [];
+  slots[i].parts.extras = arr.includes(ex) ? arr.filter(x => x !== ex) : withExtra(arr, ex);
   respawn(i); saveSlots(); rebuildUI();
 }
 
@@ -358,6 +357,28 @@ function bootLive() {
 
 // ---------------------------------------------------------------------------
 // UI
+function libraryMenu(label, entries, selected, onPick, emptyRemoves = false) {
+  const select = document.createElement('select');
+  select.className = 'library-select';
+  select.setAttribute('aria-label', label);
+  const blank = new Option(emptyRemoves ? `${label} · 없음` : `보유 복셀 파츠 · ${entries.length}종`, '');
+  blank.disabled = !emptyRemoves;
+  select.add(blank);
+  const groups = new Map();
+  for (const [id, title] of entries) {
+    const source = VOXEL_MODULES[id].source;
+    if (!groups.has(source)) {
+      const group = document.createElement('optgroup');
+      group.label = source.split(' · ')[0];
+      groups.set(source, group); select.appendChild(group);
+    }
+    groups.get(source).appendChild(new Option(title, id));
+  }
+  select.value = selected;
+  select.onchange = () => { if (select.value || emptyRemoves) onPick(select.value); };
+  return select;
+}
+
 function rebuildUI() {
   // slots
   const slotsEl = $('#slots');
@@ -385,7 +406,7 @@ function rebuildUI() {
     row.innerHTML = `<div class="lbl">${PART_LABEL[part]}</div>`;
     const box = document.createElement('div');
     box.id = `part-${part}`;
-    for (const [val, label] of opts) {
+    for (const [val, label] of opts.filter(([id]) => !VOXEL_MODULES[id])) {
       const b = document.createElement('button');
       b.textContent = label;
       b.className = 'opt' + (slots[sel].parts[part] === val ? ' on' : '');
@@ -393,18 +414,35 @@ function rebuildUI() {
       box.appendChild(b);
     }
     row.appendChild(box);
+    const options = opts.filter(([id]) => VOXEL_MODULES[id]);
+    if (options.length) row.appendChild(libraryMenu(
+      `${PART_LABEL[part]}: 보유 복셀 파츠`, options,
+      VOXEL_MODULES[slots[sel].parts[part]] ? slots[sel].parts[part] : '',
+      id => { slots[sel].parts[part] = id; respawn(sel); saveSlots(); play('click'); rebuildUI(); },
+    ));
     partsEl.appendChild(row);
   }
 
   // extras
   const exEl = $('#part-extras');
   exEl.innerHTML = '';
-  for (const [val, label] of EXTRA_DEFS) {
+  for (const [val, label] of EXTRA_DEFS.filter(([id]) => !VOXEL_MODULES[id])) {
     const b = document.createElement('button');
     b.textContent = label;
     b.className = 'opt' + ((slots[sel].parts.extras || []).includes(val) ? ' on' : '');
     b.onclick = () => { toggleExtra(sel, val); play('click'); };
     exEl.appendChild(b);
+  }
+
+  const socketLabels = { back: '등', belt: '허리', chest: '가슴' };
+  const current = slots[sel].parts.extras;
+  for (const [socket, label] of Object.entries(socketLabels)) {
+    const options = EXTRA_DEFS.filter(([id]) => VOXEL_MODULES[id]?.socket === socket);
+    const active = current.find(id => VOXEL_MODULES[id]?.socket === socket) || '';
+    exEl.appendChild(libraryMenu(`장식: ${label}`, options, active, id => {
+      slots[sel].parts.extras = id ? withExtra(current, id) : current.filter(x => VOXEL_MODULES[x]?.socket !== socket);
+      respawn(sel); saveSlots(); play('click'); rebuildUI();
+    }, true));
   }
 
   // scale sliders

@@ -1,11 +1,21 @@
 # voxchar-studio — 복셀 캐릭터 제작기
 
-각진 복셀 판타지 게임 「스물여덟 번째 밤」의 캐릭터를 만들고, **다른 게임에서도 그대로 불러와 쓸 수 있는** 코드 기반 복셀 캐릭터 툴입니다. 외부 모델 에셋 없이 상자(box) 코드만으로 캐릭터를 조립하고, 절차형 애니메이션 클립으로 포즈를 잡습니다.
+각진 복셀 판타지 게임 「스물여덟 번째 밤」의 캐릭터를 만들고, **다른 게임에서도 그대로 불러와 쓸 수 있는** 코드 기반 복셀 캐릭터 툴입니다. 기본 상자 파츠와 보유 복셀 파츠를 조립하고, 절차형 애니메이션으로 포즈를 잡습니다.
 
 - **제작기 (Pages)**: https://sigco3111.github.io/voxchar-studio/editor/
 - **재사용 예제 (Pages)**: https://sigco3111.github.io/voxchar-studio/examples/arena-reuse/
 
-![제작기 화면](docs/screenshots/editor-ui.png)
+> 이 저장소에 보유 복셀 모듈의 출처와 재사용 예제가 포함되어 있습니다.
+
+## 보유 복셀 파츠 65종
+
+머리 7 · 몸통 7 · 팔 6 · 다리 7 · 손 장비 23 · 방패 1 · 장식 14. 기존 옵션은 그대로입니다. 손 장비 23종에는 같은 모양의 재질 변형 12종이 포함됩니다. 새 옵션은 각 파츠 아래 **보유 복셀 파츠** 메뉴에서 고르세요. 새 장식은 등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
+
+- [파츠별 출처·라이선스와 보류 사유](docs/voxel-module-sources.md)
+- [복사해서 쓸 외형 코드 7개](docs/voxel-example-codes.txt)
+- [제작기 걷기](docs/screenshots/voxel/studio-walk.png) · [같은 코드로 연습장 걷기](docs/screenshots/voxel/arena-walk.png) · [내려치기](docs/screenshots/voxel/arena-smash.png) · [뒷모습](docs/screenshots/voxel/arena-rear.png)
+
+![보유 파츠를 입힌 폐광 경비대](docs/screenshots/voxel/studio-walk.png)
 
 ## 구조 — 생성 코드와 편집 화면 분리
 
@@ -13,6 +23,8 @@
 lib/                 생성 코드 (게임이 가져가는 부분, UI 없음)
   voxchar.js           파츠 빌더 + buildCharacter(spec) + 모션 클립 (three.js)
   spec.js              스펙 스키마·프리셋·외형 코드 encode/decode (three.js 무의존)
+  voxel-module-*.js    보유 파츠 정의 및 메시·팔레트 데이터
+  voxel-modules.js     모델 데이터 로드·장착, 동기 실행/별도 다운로드 없음
 editor/              편집 화면 (lib를 소비하는 하나의 클라이언트)
   index.html, editor.js, scene.js
 examples/
@@ -24,7 +36,7 @@ capture/             헤드리스 검증·스크린샷 하네스 (puppeteer-core
 docs/screenshots/    README용 실제 화면
 ```
 
-게임이 필요로 하는 것은 `lib/` 두 파일뿐입니다. 에디터와 예제는 둘 다 그 위의 소비자입니다.
+게임에서는 `lib/` 전체와 three.js가 필요합니다. 에디터와 예제는 둘 다 그 위의 소비자입니다.
 
 ## 실행 (로컬)
 
@@ -39,7 +51,7 @@ python3 -m http.server 8000
 ## 제작기 기능
 
 - 캐릭터 슬롯: 추가·삭제·이름 변경, 브라우저 로컬 저장소에 자동 저장
-- 파츠: 머리 5 · 몸통 4 · 다리 2 · 팔 3 · 무기 3 · 방패 3 · 장식 4(복수 선택)
+- 기본 파츠 + 보유 복셀 파츠. 기본 장식은 복수 선택, 보유 장식은 등·허리·가슴에 한 개씩 장착.
 - 팔레트 11슬롯, 키(×0.7–1.6)·폭 슬라이더
 - 공격 모션 지정(찌르기/내려치기/돌진) + 전 모션 미리보기(대기/걷기/찌르기/내려치기/돌진/피격)
 - 전투 검증 시퀀스: 슬롯 1 vs 2가 걸어 들어와 공격→피격→돌진→피격 (결정적, 6.4초)
@@ -52,7 +64,7 @@ python3 -m http.server 8000
 
 ## 게임에서 재사용하기
 
-외형 코드 하나면 됩니다. `lib/` 두 파일을 프로젝트에 복사하고:
+이 저장소의 `lib/` 전체를 프로젝트에 복사하고 three.js를 준비하세요. 신규 ID를 포함한 코드는 이 모듈이 없는 기존 공개판에서 지원되지 않습니다. 기존 기본 파츠 코드 형식(v1)은 유지했습니다.
 
 ```js
 import { buildCharacter, CLIPS } from './lib/voxchar.js';
@@ -75,10 +87,13 @@ CLIPS.thrust(rig, u);        // 공격·피격은 클립 진행도 u(0~1) 기반
 
 ```bash
 npm install        # puppeteer-core (시스템 Chrome 사용)
-npm run verify     # node capture/capture.js
+npm run verify     # 기존 15개 동작 확인
+npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 ```
 
 헤드리스 Chrome으로 15개 항목을 검증합니다: 에디터 로드, 프리셋 슬롯, UI 파츠 변경, 슬롯 추가, 코드 발급, 로컬 저장소 유지, 프리셋·전투 스틸 캡처, **예제에서 에디터 발급 코드 불러오기(이름·파츠·팔레트 일치)**, 코드 왕복 변환 일치, 6개 모션 렌더. 마지막 실행: 15/15 통과.
+
+보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 65종의 메시 장착과 6개 동작의 각 21개 지점(총 8,190포즈), 기존 코드와 신규 코드의 재사용, 7개 조합의 코드 일치, 대표 조합의 두 화면 동작 렌더를 확인했습니다. 머리·복장·장식이 보이는 대표 조합의 화면을 직접 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 당기기 및 발사 동작, 실제 iPhone 입력은 검증 범위가 아닙니다.
 
 검증 모드(캡처) URL: `editor/?capture=1&mode=preview&slot=0&motion=walk&solo=1`,
 `?capture=1&mode=seq&t=2.95` 등. `window.__setTime/__setPreview/__setCam/__getCode/__loadCode` 훅 제공.
@@ -88,8 +103,8 @@ npm run verify     # node capture/capture.js
 - **Galmuri 비트맵 한글 폰트** (Galmuri9·Galmuri11, OFL) — UI 폰트. `assets-ui-icons` 수록분
 - **Kenney UI Audio** (CC0) — 버튼 효과음 3종. `assets-audio` 수록분, 라이선스: `assets/audio/KENNEY-LICENSE.txt`
 
-캐릭터·장면은 코드 생성이라 모델 에셋을 쓰지 않습니다.
+기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 65종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
 
 ## 라이선스
 
-코드: MIT (LICENSE). Galmuri 폰트: OFL 1.1. Kenney UI Audio: CC0.
+코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio 및 보유 복셀 파츠: CC0.
