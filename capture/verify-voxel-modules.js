@@ -23,7 +23,7 @@ const srv=http.createServer(async (req,res)=>{
 await new Promise(done=>srv.listen(0,'127.0.0.1',done));
 const BASE=`http://127.0.0.1:${srv.address().port}`;
 async function shot(page,path){for(let a=0;a<3;a++){try{await page.screenshot({path,captureBeyondViewport:false});return;}catch(e){if(a===2)throw e;await new Promise(r=>setTimeout(r,2000));}}}
-const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,protocolTimeout:600000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
+const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,protocolTimeout:120000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
 const errors=[];
 async function page(url,width=1180,height=810){
   const p=await B.newPage();p.on('pageerror',e=>errors.push(e.message));
@@ -39,7 +39,7 @@ const variants=[
   {name:'잿빛 파수꾼',head:'cwDemonHead',torso:'cwDemonBody',legs:'cwDemonLeg',arms:'cwDemonArm',weapon:'fmAxe',shield:'none',extras:['zdSackCoins','zdLantern']},
   {name:'묘지 수문장',head:'cwZombieHead',torso:'cwZombieBody',legs:'cwZombieLeg',arms:'cwZombieArm',weapon:'cwShovelWood',shield:'none',extras:['fmBook','zdPotionRed']},
   {name:'거인 산적',head:'cwGiantHead',torso:'cwGiantBody',legs:'cwGiantLeg',arms:'cwGiantArm',weapon:'zaBattleAxe',shield:'zaShieldTower',extras:['zaHatViking','zdBannerRed','fmBucket']},
-  {name:'치비 모험가',head:'hood',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
+  {name:'치비 모험가',head:'hair',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
 const clips=['idle','walk','thrust','smash','charge','hit'];
@@ -77,8 +77,8 @@ try {
   check('깨진 코드 시 기존 캐릭터 유지 및 오류 표시');
   await arena.close();
 
-  const studio=await page('/editor/?capture=1&mode=preview&slot=0&motion=idle&solo=1&face=0&cam=0.52,0.14,3.07,0.94',880,730);
-  const ap=await page('/examples/arena-reuse/?capture=1&motion=idle&cam=0.87,0.14,3.07,0.94',880,730);
+  let studio=await page('/editor/?capture=1&mode=preview&slot=0&motion=idle&solo=1&face=0&cam=0.52,0.14,3.07,0.94',880,730);
+  let ap=await page('/examples/arena-reuse/?capture=1&motion=idle&cam=0.87,0.14,3.07,0.94',880,730);
   const browserStats=await studio.evaluate(async ({ids,clips})=>{
     const {buildCharacter,CLIPS}=await import('/lib/voxchar.js');
     const {encodeSpec,decodeSpec,normalizeSpec,PRESETS,VOXEL_MODULES}=await import('/lib/spec.js');
@@ -108,6 +108,11 @@ try {
   },{ids:Object.keys(VOXEL_MODULES),clips});
   assert.deepEqual(browserStats.failures,[]);
   check('등록된 각 파츠의 메시 및 6개 클립 21지점 검사',`${Object.keys(VOXEL_MODULES).length}종 / ${browserStats.frames} 포즈`);
+
+  // heavy pose evaluation can wedge the swiftshader renderer; reopen pages for clean screenshots
+  await studio.close();await ap.close();
+  studio=await page('/editor/?capture=1&mode=preview&slot=0&motion=idle&solo=1&face=0&cam=0.52,0.14,3.07,0.94',880,730);
+  ap=await page('/examples/arena-reuse/?capture=1&motion=idle&cam=0.87,0.14,3.07,0.94',880,730);
 
   for(const [i,v] of variants.entries()){
     const spec=build(v),vCode=encodeSpec(spec);

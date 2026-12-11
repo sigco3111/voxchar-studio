@@ -208,31 +208,31 @@ for i,label,name,axes,s,anchor,socket in [
     mods[i]=[voxmesh(voxname[name],axes,s,anchor)]
     info(i,'extra',label,MEDIEVAL,'Models.vox / '+name,'착용 장식으로 크기 조정',socket)
 
-for label,file,socket,maxdim,rx,ry,rz in [
- ('던전 랜턴','lantern','belt',.26,0,.20,0),
- ('푸른 물약','potion_blue','belt',.20,0,.1,0),
- ('초록 물약','potion_green','belt',.20,0,.1,0),
- ('보라 물약','potion_purple','belt',.20,0,.1,0),
- ('붉은 물약','potion_red','belt',.20,0,.1,0),
- ('봉인 두루마리','scroll','back',.28,0,0,.66),
- ('열쇠 장식','key','chest',.17,math.pi/2,0,-.75),
- ('보석 브로치','gem','chest',.117,0,0,0),
- ('동전 보급낭','sack_coins','back',.22,0,.15,0),
- ('던전 왕관','crown','head',.36,0,0,0),
- ('붉은 깃발','banner_red','back',.62,0,0,0),
- ('푸른 깃발','banner_blue','back',.62,0,0,0),
- ('책 더미','book_stack','back',.26,0,.1,0),
-]:
+for label,file,socket,maxdim,rx,ry,rz,dy in [
+ ('던전 랜턴','lantern','belt',.26,0,.20,0,0),
+ ('푸른 물약','potion_blue','belt',.20,0,.1,0,0),
+ ('초록 물약','potion_green','belt',.20,0,.1,0,0),
+ ('보라 물약','potion_purple','belt',.20,0,.1,0,0),
+ ('붉은 물약','potion_red','belt',.20,0,.1,0,0),
+ ('봉인 두루마리','scroll','back',.28,0,0,.66,0),
+ ('열쇠 장식','key','chest',.17,math.pi/2,0,-.75,0),
+ ('보석 브로치','gem','chest',.117,0,0,0,0),
+ ('동전 보급낭','sack_coins','back',.22,0,.15,0,0),
+ ('던전 왕관','crown','head',.36,0,0,0,.41),
+ ('붉은 깃발','banner_red','back',.62,0,0,0,0),
+ ('푸른 깃발','banner_blue','back',.62,0,0,0,0),
+ ('책 더미','book_stack','back',.26,0,.1,0,0),
+  ]:
     j,b=glb(dungeon/(file+'.glb')); assert j['nodes']==[{'name':file,'mesh':0}]
     i='zd'+''.join(q.capitalize() for q in file.split('_'))
-    def accessory(pts):
+    def accessory(pts,dy=dy):
         _,_,c,w=dims(pts);s=maxdim/max(w);out=[]
         for pt in pts:
             x,y,z=[(p-t)*s for p,t in zip(pt,c)]
             y,z=y*math.cos(rx)-z*math.sin(rx),y*math.sin(rx)+z*math.cos(rx)
             x,z=x*math.cos(ry)+z*math.sin(ry),-x*math.sin(ry)+z*math.cos(ry)
             x,y=x*math.cos(rz)-y*math.sin(rz),x*math.sin(rz)+y*math.cos(rz)
-            out.append((x,y,z))
+            out.append((x,y+dy,z))
         return out,False
     mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],accessory)]
     info(i,'extra',label,DUNGEON,file+'.glb','원본 GLB의 팔레트와 메시, 착용 장식에 맞게 크기·각도 조정',socket)
@@ -244,14 +244,14 @@ def chibiglb(file):
     j,b=glb(chibi/(file+'.glb')); assert j['nodes']==[{'name':file,'mesh':0}]
     return j,b
 
-def scaled_centered(pts, maxdim, rx=0, ry=0, rz=0):
+def scaled_centered(pts, maxdim, rx=0, ry=0, rz=0, dy=0):
     _,_,c,w=dims(pts);s=maxdim/max(w);out=[]
     for pt in pts:
         x,y,z=[(p-t)*s for p,t in zip(pt,c)]
         y,z=y*math.cos(rx)-z*math.sin(rx),y*math.sin(rx)+z*math.cos(rx)
         x,z=x*math.cos(ry)+z*math.sin(ry),-x*math.sin(ry)+z*math.cos(ry)
         x,y=x*math.cos(rz)-y*math.sin(rz),x*math.sin(rz)+y*math.cos(rz)
-        out.append((x,y,z))
+        out.append((x,y+dy,z))
     return out,False
 
 # Hats ride the head pivot as 'head'-socket decorations, so they stack on any head.
@@ -259,14 +259,14 @@ for i,label,file,tw,yb in [
  ('zaHatCrown','치비 왕관','crown',.36,.295),
  ('zaHatAntler','뿔 왕관','antler_crown',.50,.275),
  ('zaHatHood','천 두건','cloth_hood',.44,-.01),
- ('zaHatCowboy','카우보이 모자','cowboy_hat',.52,.265),
+ ('zaHatCowboy','카우보이 모자','cowboy_hat',.52,.34),
  ('zaHatGreatHelm','큰 투구','great_helm',.40,-.04),
- ('zaHatJester','광대 모자','jester_hat',.46,.235),
+ ('zaHatJester','광대 모자','jester_hat',.46,.30),
  ('zaHatMiner','광부 헬멧','miner_helmet',.40,.20),
- ('zaHatPlague','역병의사 모자','plague_hat',.54,.255),
+ ('zaHatPlague','역병의사 모자','plague_hat',.54,.315),
  ('zaHatSamurai','사무라이 투구','samurai_helmet',.46,.16),
- ('zaHatStraw','밀짚모자','straw_hat',.56,.265),
- ('zaHatTricorn','삼각 모자','tricorn_hat',.50,.255),
+ ('zaHatStraw','밀짚모자','straw_hat',.56,.34),
+ ('zaHatTricorn','삼각 모자','tricorn_hat',.50,.315),
  ('zaHatViking','바이킹 투구','viking_helmet',.42,.175),
  ('zaHatWinged','날개 투구','winged_helmet',.46,.175),
  ('zaHatWolf','늑대 두건','wolf_hood',.44,-.06),
@@ -330,19 +330,19 @@ for i,label,file,h in [
     mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],shx)]
     info(i,'shield',label,CHIBI,file+'.glb','치비 비율 원본, 왼팔 방패로 크기·축 조정')
 
-for i,label,file,socket,maxdim,rx,ry,rz in [
- ('zaBackpack','모험가 배낭','adventurer_backpack','back',.34,0,0,0),
- ('zaCape','영웅 망토','hero_cape','back',.62,0,0,0),
- ('zaWings','깃털 날개','feather_wings','back',.72,0,0,0),
- ('zaQuiver','화살통','quiver','back',.34,0,.25,0),
- ('zaScrollCase','두루마리 통','scroll_case','back',.34,0,.2,0),
- ('zaPotionRack','물약 걸이','potion_rack','back',.26,0,0,0),
- ('zaSpellBook','주문서','spell_book','back',.24,0,0,0),
- ('zaPotionFlask','물약 플라스크','potion_flask','belt',.18,0,0,0),
- ('zaAlchemyBomb','연금 폭탄','alchemy_bomb','belt',.18,0,0,0),
+for i,label,file,socket,maxdim,rx,ry,rz,dy in [
+ ('zaBackpack','모험가 배낭','adventurer_backpack','back',.34,0,0,0,0),
+ ('zaCape','영웅 망토','hero_cape','back',.62,0,0,math.pi/2,-.24),
+ ('zaWings','깃털 날개','feather_wings','back',.72,0,0,0,0),
+ ('zaQuiver','화살통','quiver','back',.34,0,.25,0,0),
+ ('zaScrollCase','두루마리 통','scroll_case','back',.34,0,.2,0,0),
+ ('zaPotionRack','물약 걸이','potion_rack','back',.26,0,0,0,0),
+ ('zaSpellBook','주문서','spell_book','back',.24,0,0,0,0),
+ ('zaPotionFlask','물약 플라스크','potion_flask','belt',.18,0,0,0,0),
+ ('zaAlchemyBomb','연금 폭탄','alchemy_bomb','belt',.18,0,0,0,0),
 ]:
     j,b=chibiglb(file)
-    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],lambda pts,m=maxdim,x=rx,y=ry,z=rz:scaled_centered(pts,m,x,y,z))]
+    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],lambda pts,m=maxdim,x=rx,y=ry,z=rz,d=dy:scaled_centered(pts,m,x,y,z,d))]
     info(i,'extra',label,CHIBI,file+'.glb','치비 비율 원본, 착용 장식에 맞게 크기·각도 조정',socket)
 
 # Ensure display order groups by role, with cloth options first, then tools.
