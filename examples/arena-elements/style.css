@@ -1,0 +1,13 @@
+@font-face{font-family:Galmuri;src:url('../../vendor/Galmuri11.woff2') format('woff2');font-display:swap}
+:root{color-scheme:dark;font:14px/1.55 Galmuri,monospace;color:#e6e3ef;background:#171724}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.view{position:relative;overflow:hidden;min-height:0;background:#1b1b2c}.view canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.panel{padding:18px;background:#171724;border-left:1px solid #483b54;overflow:auto}.panel p{margin:0 0 12px}
+nav{display:flex;gap:12px;font-size:11px;margin-bottom:16px}a{color:#c5afe4;text-underline-offset:2px}
+.eyebrow{font-size:10px;letter-spacing:.12em;color:#a799bd}h1{font-size:20px;margin:-6px 0 8px;color:#f3d29f}
+.hint,footer{font-size:11px;color:#b4a9c3}.who strong{color:#f3d29f}.toolbar,.actions{display:flex;gap:6px;margin:8px 0 10px}
+button,textarea{font:inherit}button{font-size:12px;min-height:34px;padding:5px 8px;color:#efe8f6;background:#28243a;border:1px solid #5d4b73;border-radius:4px;cursor:pointer}
+button[aria-pressed=true],#cast{background:#54416d;border-color:#a78ac3;color:#fff}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #fad3a2;outline-offset:2px}
+label{font-size:11px;display:block;color:#bfb1cf;margin-top:16px}textarea{display:block;width:100%;resize:vertical;font-size:11px;padding:7px;margin:4px 0 6px;background:#211e31;border:1px solid #4b405d;border-radius:4px;color:#f4edf9}
+#status{margin:12px 0;padding:8px;background:#211e31;color:#d5c8e4;font-size:11px;overflow-wrap:anywhere}footer{border-top:1px solid #3c344c;padding-top:9px}
+@media(max-width:650px){body{grid-template-columns:1fr;grid-template-rows:minmax(46vh,1fr) minmax(123px,42vh)}.panel{border-left:0;border-top:1px solid #483b54;padding:10px 12px}nav{margin-bottom:7px}.panel .hint{display:none}}

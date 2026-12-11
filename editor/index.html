@@ -18,6 +18,11 @@
     padding: 12px 12px 20px; overflow-y: auto; z-index: 10;
     font-size: 13px;
   }
+  @media (max-width: 600px) {
+    body:not(.capture) #app { bottom: 46vh; }
+    #panel { top: auto; right: 0; width: auto; height: 46vh; border-right: 0; border-top: 2px solid #2c3547; }
+    body:not(.capture) #hint { bottom: calc(46vh + 8px); }
+  }
   #panel h1 { font-size: 15px; color: #c9a44a; margin-bottom: 2px; letter-spacing: 0.5px; }
   #panel .sub { font-family: 'Galmuri9', monospace; color: #8a94a8; margin-bottom: 12px; font-size: 11px; }
   .row { margin-bottom: 10px; }
@@ -168,6 +173,7 @@
   <div class="divider"></div>
   <div>
     <button class="mini-btn" id="btn-png">이미지 저장 (PNG)</button>
+    <button class="mini-btn" id="btn-pixels" aria-pressed="true">픽셀 효과: 켬</button>
     <button class="mini-btn" id="btn-sound">효과음: 켜짐</button>
     <button class="mini-btn warn" id="btn-reset">전체 초기화</button>
   </div>
