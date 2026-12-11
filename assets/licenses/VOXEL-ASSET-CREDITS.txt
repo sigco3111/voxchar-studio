@@ -30,3 +30,43 @@ Source: https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
 CC0 1.0 Universal (License_Standard.txt in the archive).
 Changes: selected glTF parts were voxelized to colored block meshes; single-shoulder
 pauldrons were mirrored into pairs; all were rescaled and fitted to Voxchar mount points.
+
+Kenney Blocky Characters (CC0 1.0): https://kenney.nl/assets/blocky-characters
+Quaternius CC0 1.0 packs:
+  https://quaternius.com/packs/ultimatemodularcharacters.html
+  https://quaternius.com/packs/ultimatemodularwomen.html
+  https://quaternius.com/packs/universalbasecharacters.html
+  https://quaternius.com/packs/knightcharacter.html
+  https://quaternius.com/packs/rpgcharacters.html
+  https://quaternius.com/packs/zombieapocalypsekit.html
+  https://quaternius.com/packs/cyberpunkgamekit.html
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Changes: selected meshes were isolated, cropped as needed, voxelized, rescaled and
+repositioned to fit the studio rig. Source surface colors are baked into the voxels.
+
+The Lost Storm helmets (ls-prefixed modules): CC BY 4.0 International.
+License: https://creativecommons.org/licenses/by/4.0/
+License text: CC-BY-4.0-The-Lost-Storm.txt
+Intermediate source and modification notes: https://github.com/sigco3111/the-lost-storm-ko/blob/main/ASSETS.md
+The Lost Storm adapted and rigged these helmet models and resized textures. Voxchar
+Studio removed the rig, sampled source colors into a voxel mesh, then rescaled and
+repositioned each helmet as a replacement head on the studio rig. This license
+applies to these six models, not the application code. Original credits:
+
+lsVisoredBarbute: "Visored Barbuta Helmet" by Multipainkiller Studio
+https://sketchfab.com/3d-models/visored-barbuta-helmet-8ce8003e097a4e30a5b96f612200f986
+
+lsGothicBascinet: "Gothic Bascinet asset" by Lessien
+https://sketchfab.com/3d-models/gothic-bascinet-asset-f6c5e9ee150342fa85c1ca36e5688625
+
+lsBarbute: "Barbuta Helmet" by Multipainkiller Studio
+https://sketchfab.com/3d-models/barbuta-helmet-69c05f5b114f4ec1a92eea3d36e1b078
+
+lsHorned: "Evil Helmet" by Pappak
+https://sketchfab.com/3d-models/evil-helmet-2291802f3d004ab69ffdf1e73edee848
+
+lsNorman: "Norman Helmet" by Johnpaul.boyle
+https://sketchfab.com/3d-models/norman-helmet-624fe4b3df49424eac3f55c6a051b7b5
+
+lsOrnamentedGreat: "Ornamented Great Helm" by Joan LP (joanlahots)
+https://sketchfab.com/3d-models/ornamented-great-helm-7b2e7f7c809b46dca7e90da810223dc9

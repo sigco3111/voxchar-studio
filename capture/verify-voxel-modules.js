@@ -46,6 +46,14 @@ const variants=[
   {name:'바시티 탐험가',head:'jm07Head',torso:'jm07Torso',legs:'jm06Legs',arms:'jm07Arms',weapon:'none',shield:'none',extras:[]},
   {name:'긴 머리 탐험가',head:'jm01Head',torso:'jm01Torso',legs:'jm01Legs',arms:'jm01Arms',weapon:'none',shield:'none',extras:[]},
   {name:'공포 기사',head:'zmDreadKnightHead',torso:'zmDreadKnightTorso',legs:'zmDreadKnightLegs',arms:'zmDreadKnightArms',weapon:'zlSwordFlamberge',shield:'zlShieldTower',extras:[]},
+  {name:'블록 로봇',head:'kbRobotHead',torso:'kbRobotTorso',arms:'plate',legs:'trousers',weapon:'none',shield:'none',extras:[]},
+  {name:'왕관 쓴 왕',head:'qmKingHead',torso:'qmKingTorso',arms:'plate',legs:'fmGreaves',weapon:'mwSword',shield:'none',extras:[]},
+  {name:'보라 모자 마녀',head:'qwWitchHead',torso:'qwWitchTorso',arms:'cloth',legs:'trousers',weapon:'none',shield:'none',extras:[]},
+  {name:'슈퍼히어로 정비공',head:'ubMaleHead',torso:'qmWorkerTorso',arms:'leather',legs:'trousers',weapon:'none',shield:'none',extras:[]},
+  {name:'십자 기사',head:'qkHelm3',torso:'qrWarriorTorso',arms:'plate',legs:'fmGreaves',weapon:'mwSword',shield:'none',extras:[]},
+  {name:'뿔 투구 검사',head:'lsHorned',torso:'qoRangerTorsoM',arms:'leather',legs:'trousers',weapon:'mwSword',shield:'none',extras:[]},
+  {name:'황무지 좀비',head:'qzBasicHead',torso:'qrRogueTorso',arms:'cwZombieArm',legs:'trousers',weapon:'none',shield:'none',extras:[]},
+  {name:'사이버 방호 로봇',head:'qcRobotHead',torso:'qcRunnerTorso',arms:'plate',legs:'fmGreaves',weapon:'none',shield:'none',extras:[]},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
 const clips=['idle','walk','run','jump','thrust','smash','charge','bow','cast','slash','uppercut','throw','whirlwind','shieldbash','kick','block','hit','die','greet','wave','cheer','dance','stagger','sleep'];
@@ -128,14 +136,14 @@ try {
     await studio.evaluate(c=>{window.__loadCode(0,c);window.__setPreview(0,'idle');window.__setTime(.24);},vCode);
     await ap.evaluate(c=>{window.__loadCode(c);window.__setMotion('idle');window.__setTime(.24);},vCode);
     assert.equal(await studio.evaluate(()=>window.__getCode(0)),await ap.evaluate(()=>window.__getCode()));
-    for(const [m,t] of (i===0 ? [['walk',.29],['smash',.48],['hit',.46],['charge',.37],['thrust',.53]] : [])){
+    for(const [m,t] of (i===0 ? [['walk',.29],['smash',.48],['hit',.46],['charge',.37],['thrust',.53]] : i>=15 ? [['walk',.27],['slash',.38]] : [])){
       await studio.evaluate(([m,t])=>{window.__setPreview(0,m);window.__setTime(t);},[m,t]);
       await ap.evaluate(([m,t])=>{window.__setMotion(m);window.__setTime(t);},[m,t]);
     }
     await studio.evaluate(()=>{window.__setPreview(0,'idle');window.__setTime(.24);});
     if(i>=9) await ap.evaluate(m=>{window.__setMotion(m);window.__setTime(.30);},i===9?'slash':'walk');
   }
-  check(`조합 코드 ${variants.length}종에서 편집기와 연습장 동일, 신규 6개 조합 동작 렌더`);
+  check(`조합 코드 ${variants.length}종에서 편집기와 연습장 동일, 8개 신규 조합의 걷기·베기 렌더`);
   const show=encodeSpec(build(variants[0]));
   await studio.evaluate(c=>{window.__loadCode(0,c);window.__setPreview(0,'walk');window.__setTime(.23);},show);
   if(process.env.VOXEL_ALL_SHOTS==='1') await shot(studio,resolve(SHOTS,'studio-walk.png'));

@@ -427,3 +427,60 @@ Standard(무료)판에는 Peasant·Ranger 두 의상뿐이고, 그중 기존 슬
 | 레인저 경갑 몸통 (여성형) `qoRangerTorsoF` | torso | glTF/Female_Ranger_Body.gltf (동일) |
 
 제외: 두 의상의 Arms/Legs/Feet(맨살·신발만 남아 기존 팔·다리 슬롯과 어울리지 않음), Universal Base Characters 결합용 전신 스킨 일체(외부 뼈대·스킨 웨이트 필요, 기존 보류 사유와 동일), Source(유료)판 전용 의상 전부.
+
+## 6차 확장: 얼굴·몸통 43종
+
+기존 316종을 유지하고 머리 26종(얼굴·투구)과 몸통 17종을 추가했다. 최종 359종.
+
+| 검토 순서 | 원본 팩 | ZIP 증거 | 머리 | 몸통 |
+|---:|---|---|---:|---:|
+| 1 | [Kenney Blocky Characters](https://kenney.nl/assets/blocky-characters) | `License.txt`: CC0 | 2 | 2 |
+| 2 | Quaternius [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html) / [Women](https://quaternius.com/packs/ultimatemodularwomen.html) | 각 팩 `License.txt`: CC0 | 11 (5+6) | 9 (5+4) |
+| 3 | [Quaternius Universal Base Characters Standard](https://quaternius.com/packs/universalbasecharacters.html) | `License_Standard.txt`: CC0 | 1 | 0 |
+| 4 | Quaternius [Knight Character](https://quaternius.com/packs/knightcharacter.html) / [RPG Characters](https://quaternius.com/packs/rpgcharacters.html) | 각 팩 `License.txt`: CC0 | 2 (1+1) | 5 (0+5) |
+| 5 | [The Lost Storm 투구](https://github.com/sigco3111/the-lost-storm-ko/blob/main/ASSETS.md) | `LICENSE-SOURCE.txt`와 `CREDITS.txt`: CC BY 4.0. [6개 원작자·링크·변경 내역](../assets/licenses/VOXEL-ASSET-CREDITS.txt) | 6 | 0 |
+| 6 | Quaternius [Zombie Apocalypse Kit](https://quaternius.com/packs/zombieapocalypsekit.html) / [Cyberpunk Game Kit](https://quaternius.com/packs/cyberpunkgamekit.html) | 각 팩 `License.txt`: CC0 | 4 (3+1) | 1 (0+1) |
+| | 합계 | | 26 | 17 |
+
+### 고르는 기준과 제외한 파츠
+
+- 67개 복셀 후보를 따로 렌더한 뒤 24개를 제외했다. 기존 316종 인덱스와 출처·역할을 비교했고, 컴파일 단계에서 기존 RGB 모듈과 신설 모듈을 정점·색 서명으로 대조했다. 눈으로 봤을 때 비슷한 형태와 재질만 바뀐 경우는 하나를 우선했다. 이는 모든 조합의 충돌 검사나 완전한 유사도 검색을 뜻하지 않는다.
+- Kenney: Basic과 Advanced의 머리·몸통은 같은 박스 실루엣이어서 Basic만 사용했다. 같은 큐브에 스킨을 모두 등록하지 않고 얼굴 두 개와 조끼·로봇 몸통만 남겼다.
+- Ultimate Modular: 후드티 얼굴은 다른 짧은 머리 얼굴과 비슷해 빼고 후드티 몸통은 남겼다. 남·여 모험가 상의는 기존 레인저 복장과 비교해 이점이 작고, 흰 반소매 상의는 단순한 흰색 덩어리처럼 보여 제외했다. Universal Base는 이 팩의 2022년 모듈과 원본 메시·재질·얼굴 형태가 다른 별도 소스다. 두 민머리는 작은 화면에서 비슷해 대표 1개만 남겼고, 노출된 기본 몸통 2개는 복장 슬롯과 다른 팔다리에 잘 어울리지 않아 제외했다.
+- Knight/RPG: 무장식 투구 2개는 기존 코가리개·각진 투구와 가까워 십자 무늬 1개만 남겼다. RPG 전사·수련승·성직자·마법사의 분리 머리는 얼굴 중앙이 가려지거나 잘린 표면이 드러나 보류했다. 레인저는 기존 레인저 후드·몸통과 역할이 겹쳐 새 후보를 만들지 않았다.
+- The Lost Storm: 남·여 파일은 같은 투구의 장착 규격만 다른 변형이라 각각 하나만 심사했다. 스팽겐·궁수 살레는 밑얼굴이 없는 상태에서 머리 교체용으로 부자연스럽고, 철가면 왕관·훈츠구겔·면갑 바시넷은 작은 미리보기에서 앞면이 밋밋하거나 다른 투구와 구분이 어려웠다. 무장식 대형 투구는 기존 대형 투구와 가까워 장식형만 남겼다.
+- Zombie/Cyberpunk: 통통 좀비 얼굴은 눈·턱이 분리되어 보였고, 내장 몸통은 조각이 튀어나왔으며, 매트·리스 몸통은 얼굴 일부까지 남았다. 러너 머리는 잘린 바이저만 남아 중장 로봇 얼굴을 채택했다. 별도 소품·장비·동물은 범위 밖이다.
+
+### 다시 빌드하는 법
+
+[에셋 카탈로그](https://github.com/sigco3111/game-asset-catalog/blob/main/assets-index.json)의 해당 팩 ZIP을 아래 폴더명으로 정리하고, 각 팩을 해당 폴더의 `files/` 아래에 푼다. Universal Base만 `.zip.part01`–`.zip.part09`를 순서대로 합친 후 푼다. Men, Women, Zombie, Cyberpunk의 `-partN.zip`은 독립 ZIP이므로 같은 폴더에 각각 푼다. Storm은 `models/helms/` 바로 아래의 파일을 사용하고 `woman/`은 푸는 과정에서 생략한다. `numpy`, `scipy`, `trimesh`, `rtree`, `Pillow`와 `npm install`이 필요하다. Meshopt는 Storm GLB 원본을 해독할 때만 쓰며 스튜디오 웹 런타임에는 필요하지 않다.
+
+```sh
+python3 tools/extend-voxel-modules-3.py /path/to/extracted-packs
+npm run verify
+npm run verify:voxel
+```
+
+glTF/GLB의 표면 위치와 색(텍스처 또는 재질 값)을 읽어 복셀을 만들고, 필요한 부분은 잘라 스튜디오 관절에 맞는 크기와 피벗으로 저장했다. 기존 외형 코드와 기존 파츠 ID는 바뀌지 않는다. 아래는 원본 ZIP SHA-256이다.
+
+- `01-kenney/files/` · `blocky-characters.zip` · `d5bbd5522f050a2355c28cd4570a5502271cb5b9dd0ff4998242855685b5f363`
+- `02-men/files/` · `ultimate-modular-men-pack-part1.zip` · `b6c2eb9e921175d402f8c4ab50d968a785df4b07923c7938e50e885ed9eb4176`
+- `02-men/files/` · `ultimate-modular-men-pack-part2.zip` · `52b8d03634112e62b6e8126272769ed3f2521615402844a326b4f6026eda3a27`
+- `02-men/files/` · `ultimate-modular-men-pack-part3.zip` · `5dbd5dc664d2348cf2ca90a62207d8b815060dd3e162e6a27d60d07be0384e38`
+- `02-men/files/` · `ultimate-modular-men-pack-part4.zip` · `f67ff0489af215352ea63cf56a84c2367d62e7aba153287fe569bac7effc0c8e`
+- `02-women/files/` · `ultimate-modular-women-pack-part1.zip` · `a7791bb1c672ec268330caf0b6580eca6d52081b224a93b8cb339cc6a26a2457`
+- `02-women/files/` · `ultimate-modular-women-pack-part2.zip` · `fdde30b78798bd1a56faac175ee5c82472833aed5963b895fb94fc02deb17fa6`
+- `02-women/files/` · `ultimate-modular-women-pack-part3.zip` · `dccc05c09bc3c6d288192f220f7c7aa336fb95a4d518686dbd13f687a25a3cb3`
+- `03-base/files/` · `joined.zip` · `fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40`
+- `04-knight/files/` · `quaternius-knight-character.zip` · `c774a8b9c1de3b5d1e58bf3fd9ddc4e73e5f23aed6966f255262be7a723314b9`
+- `04-rpg/files/` · `quaternius-rpg-characters.zip` · `27ddf4cd6cbe22110dbfb5d24068ba3d8e6687021ff024a283487e0001b51f48`
+- `05-storm/files/` · `the-lost-storm-ccby-models.zip` · `5ce03203fe97bc3107f4b4c0f42432636073e6bbdcb0cda5e8801ad1bb0db2e6`
+- `06-cyber/files/` · `cyberpunk-game-kit-part1.zip` · `95023a97999d62828d31455e100b7cf8a3956a3e7e4767207a8355ed2a398044`
+- `06-cyber/files/` · `cyberpunk-game-kit-part2.zip` · `5b94e1f1ee57f239d5102c19c823473ba00bb9a66f564abc5f3f6afed23f86e7`
+- `06-zombie/files/` · `zombie-apocalypse-kit-part1.zip` · `9172a8cc618ea531cf7d21b1447d614312d31991362f03943f4b7d59a5fca017`
+- `06-zombie/files/` · `zombie-apocalypse-kit-part2.zip` · `8e6d35aa545079a60500b9443cc48574144cc2dc1f53c526c33a11996fb2bf56`
+- `06-zombie/files/` · `zombie-apocalypse-kit-part3.zip` · `c33eceffff8b9f932b2dc065f8b4e3cf29f3f76f318093d66844437511b6dff9`
+
+### 조합 미리보기
+
+[블록 로봇](screenshots/expansion-6/blocky.png) · [왕관 쓴 왕](screenshots/expansion-6/men.png) · [보라 모자 마녀](screenshots/expansion-6/women.png) · [슈퍼히어로 정비공](screenshots/expansion-6/base.png) · [십자 기사](screenshots/expansion-6/rpg.png) · [뿔 투구 검사](screenshots/expansion-6/storm.png) · [황무지 좀비](screenshots/expansion-6/zombie.png) · [사이버 방호 로봇](screenshots/expansion-6/cyber.png).

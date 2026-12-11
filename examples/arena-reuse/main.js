@@ -179,7 +179,7 @@ if (captureMode) {
   };
 
   if (invalidUrlCode) status('URL 외형 코드를 읽을 수 없어 기본 캐릭터를 표시합니다.');
-  else status(`lib/ 만으로 캐릭터 생성됨: ${currentSpec.name}\n제작기에서 발급한 코드를 붙여넣어 보세요.`);
+  else status(`lib/ 만으로 캐릭터 생성됨: ${currentSpec.name}\n스튜디오에서 발급한 코드를 붙여넣어 보세요.`);
 
   let last = performance.now();
   const clock = { t: 0 };

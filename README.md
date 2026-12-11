@@ -1,19 +1,19 @@
-# Voxchar Studio — 복셀 캐릭터 제작기
+# Voxchar Studio — 복셀 캐릭터 스튜디오
 
-게임과 무관하게 범용으로 쓸 수 있는 코드 기반 복셀 캐릭터 제작기입니다. 기본 상자 파츠와 보유 복셀 파츠를 조립하고, 절차형 애니메이션으로 포즈를 잡습니다. 만든 캐릭터는 외형 코드로 **다른 게임에서도 그대로 불러와 쓸 수 있습니다**.
+게임과 무관하게 범용으로 쓸 수 있는 코드 기반 복셀 캐릭터 스튜디오입니다. 기본 상자 파츠와 보유 복셀 파츠를 조립하고, 절차형 애니메이션으로 포즈를 잡습니다. 만든 캐릭터는 외형 코드로 **다른 게임에서도 그대로 불러와 쓸 수 있습니다**.
 
-- **제작기 (Pages)**: https://sigco3111.github.io/voxchar-studio/editor/
+- **스튜디오 (Pages)**: https://sigco3111.github.io/voxchar-studio/editor/
 - **재사용 예제 (Pages)**: https://sigco3111.github.io/voxchar-studio/examples/arena-reuse/
 
 > 이 저장소에 보유 복셀 모듈의 출처와 재사용 예제가 포함되어 있습니다.
 
-## 보유 복셀 파츠 316종
+## 보유 복셀 파츠 359종
 
-머리 38 · 몸통 43 · 팔 33 · 다리 33 · 손 장비 93 · 방패 15 · 장식 61. 기존 옵션은 그대로입니다. 손 장비 93종에는 같은 모양의 재질 변형 12종이 포함됩니다. 치비 영웅 14인의 머리·몸통·팔·다리 세트와 치비 무기·모자·방패·장식도 포함합니다. 모든 파츠는 카테고리별 미리보기 선택기 하나에서 기본 파츠와 보유 복셀 파츠를 함께 고릅니다. 새 장식은 머리·등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
+머리 64 · 몸통 60 · 팔 33 · 다리 33 · 손 장비 93 · 방패 15 · 장식 61. 기존 옵션은 그대로입니다. 손 장비 93종에는 같은 모양의 재질 변형 12종이 포함됩니다. 치비 영웅 14인의 머리·몸통·팔·다리 세트와 치비 무기·모자·방패·장식도 포함합니다. 모든 파츠는 카테고리별 미리보기 선택기 하나에서 기본 파츠와 보유 복셀 파츠를 함께 고릅니다. 새 장식은 머리·등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
 
-- [파츠별 출처·라이선스와 보류 사유](docs/voxel-module-sources.md)
-- [복사해서 쓸 외형 코드 15개](docs/voxel-example-codes.txt)
-- [제작기 걷기](docs/screenshots/voxel/studio-walk.png) · [같은 코드로 연습장 걷기](docs/screenshots/voxel/arena-walk.png) · [내려치기](docs/screenshots/voxel/arena-smash.png) · [뒷모습](docs/screenshots/voxel/arena-rear.png)
+- [파츠별 출처·라이선스와 보류 사유](docs/voxel-module-sources.md) · [CC BY 귀속 및 변경 내역](assets/licenses/VOXEL-ASSET-CREDITS.txt)
+- [복사해서 쓸 외형 코드 23개](docs/voxel-example-codes.txt)
+- [스튜디오 걷기](docs/screenshots/voxel/studio-walk.png) · [같은 코드로 연습장 걷기](docs/screenshots/voxel/arena-walk.png) · [내려치기](docs/screenshots/voxel/arena-smash.png) · [뒷모습](docs/screenshots/voxel/arena-rear.png)
 
 [신규 룬 경비병](docs/screenshots/expansion-4/guard-walk.png) · [어인](docs/screenshots/expansion-4/fish-walk.png) · [해골](docs/screenshots/expansion-4/skeleton-walk.png) · [바시티 탐험가](docs/screenshots/expansion-4/varsity-walk.png)
 
@@ -30,7 +30,7 @@ lib/                 생성 코드 (게임이 가져가는 부분, UI 없음)
 editor/              편집 화면 (lib를 소비하는 하나의 클라이언트)
   index.html, editor.js, scene.js
 examples/
-  arena-reuse/         재사용 검증 예제: 제작기와 별개의 장면에서
+  arena-reuse/         재사용 검증 예제: 스튜디오와 별개의 장면에서
                        외형 코드를 실제로 불러와 캐릭터 생성
 vendor/              three.module.js, Galmuri 폰트 (OFL)
 assets/audio/        UI 효과음 — Kenney UI Audio (CC0, 게임 에셋 라이브러리 수록분)
@@ -44,13 +44,13 @@ docs/screenshots/    README용 실제 화면
 
 ```bash
 python3 -m http.server 8000
-# http://localhost:8000/editor/            제작기
+# http://localhost:8000/editor/            스튜디오
 # http://localhost:8000/examples/arena-reuse/  재사용 예제
 ```
 
 정적 서버면 충분합니다(file:// 는 ES 모듈 제한으로 안 열림).
 
-## 제작기 기능
+## 스튜디오 기능
 
 - 캐릭터 슬롯: 추가·삭제·이름 변경, 브라우저 로컬 저장소에 자동 저장
 - 기본 파츠 + 보유 복셀 파츠. 미리보기 썸네일 선택기로 통일된 파츠 선택. 기본 장식은 복수 선택, 보유 장식은 머리·등·허리·가슴에 한 개씩 장착.
@@ -72,7 +72,7 @@ python3 -m http.server 8000
 import { buildCharacter, CLIPS } from './lib/voxchar.js';
 import { decodeSpec, normalizeSpec } from './lib/spec.js';
 
-const spec = normalizeSpec(decodeSpec(외형_코드));   // 제작기에서 발급
+const spec = normalizeSpec(decodeSpec(외형_코드));   // 스튜디오에서 발급
 const rig = buildCharacter(spec);                     // three.js Group 포함
 scene.add(rig.root);
 
@@ -81,7 +81,7 @@ CLIPS.walk(rig, t);          // idle·walk는 시간 t(초) 기반 루프
 CLIPS.thrust(rig, u);        // 공격·피격은 클립 진행도 u(0~1) 기반
 ```
 
-실제 동작 예시는 `examples/arena-reuse/` (제작기와 별개의 연습장 장면에서 코드로 캐릭터를 불러옴)에 있습니다. URL에 `?code=...` 를 붙여 바로 확인할 수도 있습니다.
+실제 동작 예시는 `examples/arena-reuse/` (스튜디오와 별개의 연습장 장면에서 코드로 캐릭터를 불러옴)에 있습니다. URL에 `?code=...` 를 붙여 바로 확인할 수도 있습니다.
 
 ![재사용 예제](docs/screenshots/arena-reuse.png)
 
@@ -95,7 +95,7 @@ npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 
 헤드리스 Chrome으로 24개 항목을 검증합니다: 에디터 로드, 프리셋 슬롯, UI 파츠 변경, 슬롯 추가, 코드 발급, 로컬 저장소 유지, 프리셋·전투 스틸 캡처, **예제에서 에디터 발급 코드 불러오기(이름·파츠·팔레트 일치)**, 코드 왕복 변환 일치, 24개 모션 렌더. 마지막 실행: 24/24 통과.
 
-보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 316종의 메시 장착과 24개 동작의 각 21개 지점(총 159,264포즈), 외형 코드 15종(기존 9종 포함)의 재인코딩 일치, 편집기와 연습장 간 15개 조합의 코드 일치, 신규 대표 조합 6종의 동작 렌더를 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 쏘기의 화살 발사 연출(동작만 구현), 실제 iPhone 입력은 검증 범위가 아닙니다.
+보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 359종의 메시 장착과 24개 동작의 각 21개 지점(총 180,936포즈), 외형 코드 15종(기존 9종 포함)의 재인코딩 일치, 스튜디오와 연습장 간 23개 조합의 코드 일치, 신규 대표 조합 8종의 걷기·베기 동작 렌더를 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 쏘기의 화살 발사 연출(동작만 구현), 실제 iPhone 입력은 검증 범위가 아닙니다.
 
 검증 모드(캡처) URL: `editor/?capture=1&mode=preview&slot=0&motion=walk&solo=1`,
 `?capture=1&mode=seq&t=2.95` 등. `window.__setTime/__setPreview/__setCam/__getCode/__loadCode` 훅 제공.
@@ -105,8 +105,8 @@ npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 - **Galmuri 비트맵 한글 폰트** (Galmuri9·Galmuri11, OFL) — UI 폰트. `assets-ui-icons` 수록분
 - **Kenney UI Audio** (CC0) — 버튼 효과음 3종. `assets-audio` 수록분, 라이선스: `assets/audio/KENNEY-LICENSE.txt`
 
-기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 316종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
+기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 359종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
 
 ## 라이선스
 
-코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio와 대부분의 보유 복셀 파츠: CC0. John B. Marine의 Voxel Character Starter Pack 파츠는 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)이며, 정적 VOX 모델을 분리·재배치했습니다. [에셋 크레디트](assets/licenses/VOXEL-ASSET-CREDITS.txt).
+코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio와 대부분의 보유 복셀 파츠: CC0. John B. Marine의 Voxel Character Starter Pack 파츠는 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)이며, 정적 VOX 모델을 분리·재배치했습니다. The Lost Storm에서 가져온 투구 6종은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. [에셋 크레디트](assets/licenses/VOXEL-ASSET-CREDITS.txt).
