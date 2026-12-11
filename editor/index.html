@@ -25,9 +25,31 @@
   button { font-family: 'Galmuri11', monospace; cursor: pointer; }
   .library-select { width: 100%; display: block; padding: 4px 6px; margin: 3px 0 6px; background: #202c36; border: 1px solid #39574f; color: #b5d9c4; font: 11px 'Galmuri11', monospace; }
   .library-select:focus-visible { outline: 2px solid #c9a44a; }
-  .library-multi { height: auto; }
-  .library-multi option { padding: 3px 4px; }
-  .library-multi option:checked { background: #c9a44a; color: #1a150a; }
+  .picker-current {
+    display: flex; align-items: center; gap: 8px; width: 100%; margin: 3px 0 4px;
+    background: #232b3c; border: 1px solid #37415a; color: #dfe6ef;
+    padding: 4px 6px; font-size: 12px; text-align: left;
+  }
+  .picker-current img {
+    width: 36px; height: 36px; flex: none;
+    image-rendering: pixelated; border: 1px solid #2c3547; background: #1b2231;
+  }
+  .picker-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picker-caret { color: #8a94a8; font-size: 10px; }
+  .picker-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    margin: 2px 0 6px; padding: 6px; background: #151b28; border: 1px solid #2c3547;
+  }
+  .picker-grid[hidden] { display: none; }
+  .picker-opt {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: #1b2231; border: 1px solid #2c3547; color: #c6cfdd;
+    padding: 3px 2px 4px; font-size: 10px; font-family: 'Galmuri9', monospace;
+  }
+  .picker-opt img { width: 100%; max-width: 52px; aspect-ratio: 1; image-rendering: pixelated; }
+  .picker-opt span { word-break: keep-all; line-height: 1.25; text-align: center; }
+  .picker-opt.on { border-color: #c9a44a; background: #2a3147; color: #fff; }
+  .extras-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 3px 0 6px; }
   .sw {
     display: inline-block; width: 24px; height: 24px; margin: 0 5px 5px 0;
     border: 2px solid #37415a; cursor: pointer;
@@ -90,7 +112,16 @@
   <div class="divider"></div>
   <div id="part-rows"></div>
 
-  <div class="row"><div class="lbl">장식 (복수 선택)</div><div id="part-extras"></div></div>
+  <div class="row"><div class="lbl">장식 (복수 선택) — 눌러서 켜고 끄기</div><div id="part-extras"></div></div>
+
+  <div class="divider"></div>
+  <div class="row">
+    <div class="lbl">무작위 생성 (선택한 캐릭터에 적용)</div>
+    <div class="mo-row">
+      <button class="mo" id="btn-random-full">🎲 완전 랜덤</button>
+      <button class="mo" id="btn-random-theme">✨ 연관 랜덤</button>
+    </div>
+  </div>
 
   <div class="divider"></div>
   <div class="row">

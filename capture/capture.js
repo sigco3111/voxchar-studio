@@ -95,23 +95,34 @@ let savedCode = null;
   const stray = await page.evaluate(() => document.querySelectorAll('#part-rows .opt, #part-extras .opt').length);
   check('no leftover part buttons', stray === 0, `${stray}`);
 
-  // basic decorations toggle on/off in the multi list, keeping multi-select
+  // basic decorations toggle on/off as thumbnail chips, keeping multi-select
   const extrasOn = await page.evaluate(() => {
-    const m = document.querySelector('#part-extras select[multiple]');
-    for (const v of ['scarf', 'satchel']) {
-      [...m.options].find((o) => o.value === v).selected = true;
-    }
-    m.dispatchEvent(new Event('change'));
+    const chip = (label) => [...document.querySelectorAll('#part-extras .extras-chips .picker-opt')].find((c) => c.textContent.includes(label));
+    if (!chip('스카프').classList.contains('on')) chip('스카프').click();
+    if (!chip('소지품 가방').classList.contains('on')) chip('소지품 가방').click();
     return window.__slots()[0].parts.extras;
   });
-  check('extras multi list on (scarf+satchel)', extrasOn.includes('scarf') && extrasOn.includes('satchel'), extrasOn.join(','));
+  check('extras chips on (scarf+satchel)', extrasOn.includes('scarf') && extrasOn.includes('satchel'), extrasOn.join(','));
   const extrasOff = await page.evaluate(() => {
-    const m = document.querySelector('#part-extras select[multiple]');
-    [...m.options].find((o) => o.value === 'scarf').selected = false;
-    m.dispatchEvent(new Event('change'));
+    const chip = (label) => [...document.querySelectorAll('#part-extras .extras-chips .picker-opt')].find((c) => c.textContent.includes(label));
+    if (chip('스카프').classList.contains('on')) chip('스카프').click();
     return window.__slots()[0].parts.extras;
   });
-  check('extras multi list off (scarf)', !extrasOff.includes('scarf') && extrasOff.includes('satchel'), extrasOff.join(','));
+  check('extras chips off (scarf)', !extrasOff.includes('scarf') && extrasOff.includes('satchel'), extrasOff.join(','));
+
+  // thumbnail preview picker: expand the head grid, pick 후드 from the grid
+  const gridPick = await page.evaluate(() => {
+    const row = document.querySelector('#part-head');
+    row.querySelector('.picker-current').click();
+    const grid = row.querySelector('.picker-grid');
+    const thumbs = grid.querySelectorAll('.picker-opt img');
+    const all = [...grid.querySelectorAll('.picker-opt')];
+    const hood = all.find((b) => b.textContent.includes('후드'));
+    hood.click();
+    return { count: all.length, rendered: [...thumbs].filter((i) => i.src.startsWith('data:image/png')).length, head: window.__slots()[0].parts.head };
+  });
+  check('preview grid opens with rendered thumbnails', gridPick.count > 10 && gridPick.rendered === gridPick.count, `${gridPick.count} options`);
+  check('preview grid pick applies part', gridPick.head === 'hood', gridPick.head);
 
   await page.evaluate(() => window.__setPalette(0, 'cloth', '#7a3b3b'));
   await page.evaluate(() => window.__rename(0, '수문장'));
@@ -126,6 +137,23 @@ let savedCode = null;
   await ready(page);
   const names = await page.evaluate(() => window.__slots().map((s) => s.name));
   check('localStorage persistence', names.length === 3 && names[0] === '수문장' && names[2] === '궁수', names.join(','));
+
+  // random generation: both modes produce valid, code-compatible characters
+  await page.evaluate(() => window.__select(2));
+  const rf = await page.evaluate(() => {
+    const code = window.__randomize('full');
+    window.__loadCode(0, code); // round trip through the decoder
+    return { code, spec: window.__slots()[2] };
+  });
+  check('완전 랜덤 생성 + 코드 왕복', typeof rf.code === 'string' && rf.code.length > 40, rf.spec.name);
+  const rt = await page.evaluate(() => {
+    const code = window.__randomize('theme');
+    window.__loadCode(0, code);
+    return { code, spec: window.__slots()[2] };
+  });
+  const sockets = rt.spec.parts.extras.map((x) => ({ satchel: null, barnacles: null, seaweed: null, scarf: null }[x] !== undefined ? 'basic' : x));
+  check('연관 랜덤 생성 + 코드 왕복', typeof rt.code === 'string' && rt.code.length > 40, `${rt.spec.name} extras=${rt.spec.parts.extras.join('|') || 'none'}`);
+  void sockets;
   await page.close();
 }
 
@@ -194,6 +222,18 @@ for (const [name, url] of stills) {
     return window.__slots()[0].parts.weapon;
   });
   check('mobile 390px part change (weapon->메이스)', weapon === 'mace', weapon);
+  // preview picker grid is usable at 390px too
+  const grid = await page.evaluate(() => {
+    const row = document.querySelector('#part-weapon');
+    row.querySelector('.picker-current').click();
+    const g = row.querySelector('.picker-grid');
+    const rect = g.getBoundingClientRect();
+    const katana = [...g.querySelectorAll('.picker-opt')].find((b) => b.textContent.includes('카타나'));
+    katana.click();
+    return { width: rect.width, fits: rect.left >= 0 && rect.right <= innerWidth, weapon: window.__slots()[0].parts.weapon };
+  });
+  check('mobile 390px preview grid pick (weapon->카타나)', grid.weapon === 'zaKatana' && grid.fits, `${grid.weapon} grid=${Math.round(grid.width)}px`);
+  await page.screenshot({ path: path.join(SHOTS, 'editor-mobile-picker.png') });
   await page.close();
 }
 

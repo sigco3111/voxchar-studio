@@ -4,8 +4,9 @@ import * as THREE from 'three';
 import { buildCharacter, CLIPS, poseIdle, poseWalk, poseHit, hitKnock, thrustLunge, chargeDash } from '../lib/voxchar.js';
 import {
   PRESETS, PART_DEFS, EXTRA_DEFS, CLIP_DEFS, ATTACK_CLIPS, PALETTE_KEYS, PALETTE_SWATCHES,
-  normalizeSpec, cloneSpec, validateSpec, encodeSpec, decodeSpec, VOXEL_MODULES, withExtra,
+  normalizeSpec, cloneSpec, validateSpec, encodeSpec, decodeSpec, VOXEL_MODULES, withExtra, randomSpec,
 } from '../lib/spec.js';
+import { thumb, emptyThumb } from './thumbs.js';
 import { buildBellTower, addLights } from './scene.js';
 
 const PART_LABEL = { head: '머리', torso: '옷 (몸통)', legs: '다리', arms: '팔', weapon: '무기', shield: '방패' };
@@ -225,6 +226,7 @@ window.__loadCode = (i, code) => { loadCodeInto(i, code); return true; };
 window.__addSlot = (name) => { addSlot(name); return slots.length - 1; };
 window.__delSlot = (i) => { delSlot(i); return slots.length; };
 window.__rename = (i, name) => { slots[i].name = name; saveSlots(); rebuildUI(); return true; };
+window.__randomize = (mode) => { applyRandom(mode); return encodeSpec(slots[sel]); };
 
 function respawn(i) {
   const keep = rigs[i] ? { p: rigs[i].root.position.clone(), r: rigs[i].root.rotation.y } : null;
@@ -259,6 +261,18 @@ function toggleExtra(i, ex) {
   const arr = slots[i].parts.extras || [];
   slots[i].parts.extras = arr.includes(ex) ? arr.filter(x => x !== ex) : withExtra(arr, ex);
   respawn(i); saveSlots(); rebuildUI();
+}
+
+function applyRandom(mode) {
+  const spec = randomSpec(mode === 'theme' ? 'theme' : 'full');
+  slots[sel] = normalizeSpec({ ...spec, id: slots[sel].id });
+  respawn(sel);
+  saveSlots();
+  play('confirm');
+  rebuildUI();
+  setStatus(mode === 'theme'
+    ? `연관 랜덤: 「${slots[sel].name}」 테마로 생성 — 외형 코드로 저장·공유 가능`
+    : '완전 랜덤으로 생성 — 외형 코드로 저장·공유 가능');
 }
 
 function loadCodeInto(i, code) {
@@ -379,6 +393,54 @@ function libraryMenu(label, entries, selected, onPick, emptyRemoves = false) {
   return select;
 }
 
+// Thumbnail preview picker: shows the current part next to a thumbnail,
+// expands to a grid where every option is visible before picking. The native
+// select stays (keyboard/screen-reader access and the test harness); grid
+// picks drive the same onPick.
+const thumbOf = (slot, id) => (captureMode ? '' : (id ? thumb(slot, id) : emptyThumb()));
+function pickerWrap(slot, entries, selected, select, onPick, emptyLabel = null) {
+  const wrap = document.createElement('div');
+  wrap.className = 'picker';
+  const cur = document.createElement('button');
+  cur.type = 'button';
+  cur.className = 'picker-current';
+  const curImg = document.createElement('img');
+  curImg.alt = '';
+  curImg.src = thumbOf(slot, selected);
+  const name = document.createElement('span');
+  name.className = 'picker-name';
+  const entry = entries.find(([id]) => id === selected);
+  name.textContent = entry ? entry[1] : (emptyLabel || '없음');
+  const caret = document.createElement('span');
+  caret.className = 'picker-caret';
+  caret.textContent = '▾';
+  cur.append(curImg, name, caret);
+  const grid = document.createElement('div');
+  grid.className = 'picker-grid';
+  grid.hidden = true;
+  const opts = emptyLabel ? [['', emptyLabel], ...entries] : entries;
+  for (const [id, title] of opts) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'picker-opt' + (id === selected ? ' on' : '');
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = thumbOf(slot, id);
+    const span = document.createElement('span');
+    span.textContent = title;
+    b.append(img, span);
+    b.onclick = () => onPick(id);
+    grid.appendChild(b);
+  }
+  cur.onclick = () => {
+    grid.hidden = !grid.hidden;
+    caret.textContent = grid.hidden ? '▾' : '▴';
+    play('click');
+  };
+  wrap.append(cur, grid, select);
+  return wrap;
+}
+
 // Unified parts list: basic box parts and owned voxel modules in one
 // dropdown per category, grouped as 기본 파츠 + per-source groups.
 function partMenu(label, basicEntries, libEntries, selected, onPick) {
@@ -404,27 +466,29 @@ function partMenu(label, basicEntries, libEntries, selected, onPick) {
   return select;
 }
 
-// Multi-toggle list for the basic decorations: tap/click toggles each row,
-// so several can stay equipped at once (socket dropdowns stay separate).
-function extrasMulti(basicExtras, onChange) {
-  const multi = document.createElement('select');
-  multi.className = 'library-select library-multi';
-  multi.multiple = true;
-  multi.size = basicExtras.length;
-  multi.setAttribute('aria-label', '기본 장식 (복수 선택)');
+// Multi-toggle chips for the basic decorations: tap/click toggles each
+// thumbnail, so several can stay equipped at once (socket pickers stay separate).
+function extrasChips(basicExtras, onChange) {
+  const box = document.createElement('div');
+  box.className = 'extras-chips';
+  box.setAttribute('aria-label', '기본 장식 (복수 선택)');
   for (const [val, label] of basicExtras) {
-    const o = new Option(label, val);
-    o.selected = (slots[sel].parts.extras || []).includes(val);
-    multi.appendChild(o);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'picker-opt' + ((slots[sel].parts.extras || []).includes(val) ? ' on' : '');
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = thumbOf('extra', val);
+    const span = document.createElement('span');
+    span.textContent = label;
+    b.append(img, span);
+    b.onclick = () => {
+      const cur = slots[sel].parts.extras || [];
+      onChange(cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]);
+    };
+    box.appendChild(b);
   }
-  multi.addEventListener('mousedown', (e) => {
-    if (e.target.tagName !== 'OPTION') return;
-    e.preventDefault(); // keep native single-select behaviour out; toggle instead
-    e.target.selected = !e.target.selected;
-    multi.dispatchEvent(new Event('change'));
-  });
-  multi.addEventListener('change', () => onChange([...multi.selectedOptions].map((o) => o.value)));
-  return multi;
+  return box;
 }
 
 function rebuildUI() {
@@ -453,13 +517,15 @@ function rebuildUI() {
     row.className = 'row';
     row.id = `part-${part}`;
     row.innerHTML = `<div class="lbl">${PART_LABEL[part]}</div>`;
-    row.appendChild(partMenu(
+    const onPick = id => { slots[sel].parts[part] = id; respawn(sel); saveSlots(); play('click'); rebuildUI(); };
+    const select = partMenu(
       `${PART_LABEL[part]} 파츠 선택`,
       opts.filter(([id]) => !VOXEL_MODULES[id]),
       opts.filter(([id]) => VOXEL_MODULES[id]),
       slots[sel].parts[part],
-      id => { slots[sel].parts[part] = id; respawn(sel); saveSlots(); play('click'); rebuildUI(); },
-    ));
+      onPick,
+    );
+    row.appendChild(pickerWrap(part, opts, slots[sel].parts[part], select, onPick));
     partsEl.appendChild(row);
   }
 
@@ -467,22 +533,25 @@ function rebuildUI() {
   const exEl = $('#part-extras');
   exEl.innerHTML = '';
   const basicExtras = EXTRA_DEFS.filter(([id]) => !VOXEL_MODULES[id]);
-  exEl.appendChild(extrasMulti(basicExtras, (chosen) => {
-    const basicIds = basicExtras.map(([id]) => id);
-    const rest = (slots[sel].parts.extras || []).filter((x) => !basicIds.includes(x));
-    slots[sel].parts.extras = [...rest, ...chosen];
+  exEl.appendChild(extrasChips(basicExtras, (next) => {
+    slots[sel].parts.extras = next;
     respawn(sel); saveSlots(); play('click'); rebuildUI();
   }));
 
-  const socketLabels = { back: '등', belt: '허리', chest: '가슴' };
+  const socketLabels = { head: '머리', back: '등', belt: '허리', chest: '가슴' };
   const current = slots[sel].parts.extras;
   for (const [socket, label] of Object.entries(socketLabels)) {
     const options = EXTRA_DEFS.filter(([id]) => VOXEL_MODULES[id]?.socket === socket);
     const active = current.find(id => VOXEL_MODULES[id]?.socket === socket) || '';
-    exEl.appendChild(libraryMenu(`장식: ${label}`, options, active, id => {
+    const onPick = id => {
       slots[sel].parts.extras = id ? withExtra(current, id) : current.filter(x => VOXEL_MODULES[x]?.socket !== socket);
       respawn(sel); saveSlots(); play('click'); rebuildUI();
-    }, true));
+    };
+    const select = libraryMenu(`장식: ${label}`, options, active, onPick, true);
+    const row = document.createElement('div');
+    row.innerHTML = `<div class="lbl">장식: ${label}</div>`;
+    row.appendChild(pickerWrap('extra', options, active, select, onPick, '없음'));
+    exEl.appendChild(row);
   }
 
   // scale sliders
@@ -546,6 +615,8 @@ function rebuildUI() {
 }
 
 function bootUI() {
+  $('#btn-random-full').onclick = () => applyRandom('full');
+  $('#btn-random-theme').onclick = () => applyRandom('theme');
   $('#btn-rename').onclick = () => {
     const v = $('#char-name').value.trim();
     if (!v) return;

@@ -10,8 +10,9 @@ from PIL import Image
 CUBE = 'Quaternius · Cube World Kit (Aug 2023)'
 MEDIEVAL = 'FuzzyManStudios · Medieval Theme Voxels'
 DUNGEON = 'ZaddyFi · Voxel Dungeon Kit (Free Core)'
+CHIBI = 'ZaddyFi · Voxel Chibi Adventurers (Free)'
 root=Path(__file__).resolve().parents[1]
-cube=zipfile.ZipFile(sys.argv[1]); medieval=zipfile.ZipFile(sys.argv[2]); dungeon=Path(sys.argv[3]);
+cube=zipfile.ZipFile(sys.argv[1]); medieval=zipfile.ZipFile(sys.argv[2]); dungeon=Path(sys.argv[3]); chibi=Path(sys.argv[4]);
 mods={}; textures={}; register={}
 S16=10000
 
@@ -89,6 +90,7 @@ for enemy,ko,head_dims,torso_dims in [
   ('Yeti','설인',(.53,.36,.34),(.44,.51,.27)),
   ('Skeleton','해골',(.35,.35,.33),(.42,.51,.25)),
   ('Wizard','마법사',(.49,.65,.29),(.43,.51,.26)),
+  ('Giant','거인',(.54,.40,.40),(.46,.54,.28)),
 ]:
     path=f'Enemies/glTF/{enemy}.gltf';j,b=gltf(path);p=j['meshes'][0]['primitives'][0]
     for bone,slot,d,center,suffix in [
@@ -97,7 +99,7 @@ for enemy,ko,head_dims,torso_dims in [
     ]:
         i=f'cw{enemy}{bone}';mods[i]=[uvmesh(j,b,p,lambda v:normalized(v,d,center),bone)]
         info(i,slot,f'{ko} {suffix}',CUBE,path+' / '+bone,'원본 관절 단위로 분리, 기존 애니메이션 피벗에 다시 장착')
-    if enemy in ['Goblin','Zombie','Demon','Yeti','Skeleton','Wizard']:
+    if enemy in ['Goblin','Zombie','Demon','Yeti','Skeleton','Wizard','Giant']:
         for stem,slot,d,center,suffix in [
             ('Arm','arms',(.154,.466,.17),(0,-.197,0),'팔'),('Leg','legs',(.17,.52,.20),(0,-.26,.012),'다리'),
         ]:
@@ -166,6 +168,9 @@ weapons=[
  ('fmBroom','빗자루','Tool - Broom',(-2,-3,1),(.043,.033,.044),(.5,3.5,17.9)),
  ('fmBow','나무 활 (장식용)','Weapon - Bow',(1,3,-2),(.044,.034,.041),(.5,5.5,7.8)),
  ('fmTorch','횃불','Light - Player Torch',(1,3,-2),.040,(1,2,1.8)),
+ ('fmHoe','괭이','Tool - Hoe',(-2,-3,1),(.030,.030,.030),(.5,2,2)),
+ ('fmPickaxe2','날 곡괭이','Tool - Pickaxe',(-2,-3,1),(.045,.045,.045),(.5,2,2)),
+ ('fmFishingPole','낚싯대','Tool - Fishing Pole',(-3,-2,1),(.032,.032,.032),(.5,2,.5)),
 ]
 for i,label,name,axes,s,anchor in weapons:
     v=voxname[name]
@@ -178,6 +183,10 @@ for i,label,name,axes,s,anchor in weapons:
 name='Training - Range Target Target';i='fmTargetShield'
 mods[i]=[voxmesh(voxname[name],(-2,3,1),(.026,.030,.029),(7,1,6.5))]
 info(i,'shield','표적판 방패',MEDIEVAL,'Models.vox / '+name,'표적판만 분리, 왼팔 방패로 개조')
+# The melee target board is smaller and rounder; same conversion as a forearm shield.
+name='Training - Melee Target Target';i='fmMeleeShield'
+mods[i]=[voxmesh(voxname[name],(-2,3,1),(.030,.042,.036),(7.5,1,3.5))]
+info(i,'shield','근접 표적판 방패',MEDIEVAL,'Models.vox / '+name,'표적판만 분리, 왼팔 방패로 개조')
 
 # Turn the armor-table display objects into small armor plating, not full costumes.
 name='Crafting - Table - Armor - Chest';i='fmBreastplate';v=voxname[name]
@@ -193,34 +202,148 @@ for i,label,name,axes,s,anchor,socket in [
  ('fmBook','펼친 여행 일지','Decoration - Bookshelf - Book - Variant7',(1,2,3),.009,(14,10.5,1.5),'back'),
  ('fmPouch','천 보급 주머니','Decoration - Flour Bag',(1,2,3),.008,(11,8,3.5),'back'),
  ('fmLetter','전령 표식','Player - Mailbox - Mail Indicator',(1,3,2),.017,(4.5,.5,3.5),'chest'),
+ ('fmFlourSack','밀가루 자루','Decoration - Flour Bag - Standing Closed',(1,2,3),.009,(13,7.5,7),'back'),
+ ('fmBucket','양동이','Decoration - Bucket',(1,2,3),.022,(3,3.5,4.5),'belt'),
 ]:
     mods[i]=[voxmesh(voxname[name],axes,s,anchor)]
     info(i,'extra',label,MEDIEVAL,'Models.vox / '+name,'착용 장식으로 크기 조정',socket)
 
-for label,file,socket,maxdim,rx,ry,rz in [
- ('던전 랜턴','lantern','belt',.26,0,.20,0),
- ('푸른 물약','potion_blue','belt',.20,0,.1,0),
- ('초록 물약','potion_green','belt',.20,0,.1,0),
- ('보라 물약','potion_purple','belt',.20,0,.1,0),
- ('붉은 물약','potion_red','belt',.20,0,.1,0),
- ('봉인 두루마리','scroll','back',.28,0,0,.66),
- ('열쇠 장식','key','chest',.17,math.pi/2,0,-.75),
- ('보석 브로치','gem','chest',.117,0,0,0),
- ('동전 보급낭','sack_coins','back',.22,0,.15,0),
-]:
+for label,file,socket,maxdim,rx,ry,rz,dy in [
+ ('던전 랜턴','lantern','belt',.26,0,.20,0,0),
+ ('푸른 물약','potion_blue','belt',.20,0,.1,0,0),
+ ('초록 물약','potion_green','belt',.20,0,.1,0,0),
+ ('보라 물약','potion_purple','belt',.20,0,.1,0,0),
+ ('붉은 물약','potion_red','belt',.20,0,.1,0,0),
+ ('봉인 두루마리','scroll','back',.28,0,0,.66,0),
+ ('열쇠 장식','key','chest',.17,math.pi/2,0,-.75,0),
+ ('보석 브로치','gem','chest',.117,0,0,0,0),
+ ('동전 보급낭','sack_coins','back',.22,0,.15,0,0),
+ ('던전 왕관','crown','head',.36,0,0,0,.41),
+ ('붉은 깃발','banner_red','back',.62,0,0,0,0),
+ ('푸른 깃발','banner_blue','back',.62,0,0,0,0),
+ ('책 더미','book_stack','back',.26,0,.1,0,0),
+  ]:
     j,b=glb(dungeon/(file+'.glb')); assert j['nodes']==[{'name':file,'mesh':0}]
     i='zd'+''.join(q.capitalize() for q in file.split('_'))
-    def accessory(pts):
+    def accessory(pts,dy=dy):
         _,_,c,w=dims(pts);s=maxdim/max(w);out=[]
         for pt in pts:
             x,y,z=[(p-t)*s for p,t in zip(pt,c)]
             y,z=y*math.cos(rx)-z*math.sin(rx),y*math.sin(rx)+z*math.cos(rx)
             x,z=x*math.cos(ry)+z*math.sin(ry),-x*math.sin(ry)+z*math.cos(ry)
             x,y=x*math.cos(rz)-y*math.sin(rz),x*math.sin(rz)+y*math.cos(rz)
-            out.append((x,y,z))
+            out.append((x,y+dy,z))
         return out,False
     mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],accessory)]
     info(i,'extra',label,DUNGEON,file+'.glb','원본 GLB의 팔레트와 메시, 착용 장식에 맞게 크기·각도 조정',socket)
+
+# --- Voxel Chibi Adventurers (free tier, CC0): hats, weapons, shields, packs.
+# Chibi scale is 1 voxel = 0.1 m, front faces +Z, pivot at the bottom (y min = 0),
+# one unskinned mesh per GLB sharing a single palette texture.
+def chibiglb(file):
+    j,b=glb(chibi/(file+'.glb')); assert j['nodes']==[{'name':file,'mesh':0}]
+    return j,b
+
+def scaled_centered(pts, maxdim, rx=0, ry=0, rz=0, dy=0):
+    _,_,c,w=dims(pts);s=maxdim/max(w);out=[]
+    for pt in pts:
+        x,y,z=[(p-t)*s for p,t in zip(pt,c)]
+        y,z=y*math.cos(rx)-z*math.sin(rx),y*math.sin(rx)+z*math.cos(rx)
+        x,z=x*math.cos(ry)+z*math.sin(ry),-x*math.sin(ry)+z*math.cos(ry)
+        x,y=x*math.cos(rz)-y*math.sin(rz),x*math.sin(rz)+y*math.cos(rz)
+        out.append((x,y+dy,z))
+    return out,False
+
+# Hats ride the head pivot as 'head'-socket decorations, so they stack on any head.
+for i,label,file,tw,yb in [
+ ('zaHatCrown','치비 왕관','crown',.36,.295),
+ ('zaHatAntler','뿔 왕관','antler_crown',.50,.275),
+ ('zaHatHood','천 두건','cloth_hood',.44,-.01),
+ ('zaHatCowboy','카우보이 모자','cowboy_hat',.52,.34),
+ ('zaHatGreatHelm','큰 투구','great_helm',.40,-.04),
+ ('zaHatJester','광대 모자','jester_hat',.46,.30),
+ ('zaHatMiner','광부 헬멧','miner_helmet',.40,.20),
+ ('zaHatPlague','역병의사 모자','plague_hat',.54,.315),
+ ('zaHatSamurai','사무라이 투구','samurai_helmet',.46,.16),
+ ('zaHatStraw','밀짚모자','straw_hat',.56,.34),
+ ('zaHatTricorn','삼각 모자','tricorn_hat',.50,.315),
+ ('zaHatViking','바이킹 투구','viking_helmet',.42,.175),
+ ('zaHatWinged','날개 투구','winged_helmet',.46,.175),
+ ('zaHatWolf','늑대 두건','wolf_hood',.44,-.06),
+]:
+    j,b=chibiglb(file)
+    def hat(pts,tw=tw,yb=yb):
+        a,bb,c,w=dims(pts);f=tw/max(w[0],w[2])
+        return [((x-c[0])*f,(y-a[1])*f+yb,(z-c[2])*f) for x,y,z in pts],False
+    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],hat)]
+    info(i,'extra',label,CHIBI,file+'.glb','치비 모자를 기존 머리 위에 얹는 장식으로 크기·위치 조정','head')
+
+# Weapons hang from the right hand grip like the Cube World tools: flip the
+# source (blade-up) mesh so the blade points along -Y with the pommel at the hand.
+for i,label,file,span in [
+ ('zaBattleAxe','전투 도끼','battle_axe',.66),
+ ('zaBeardedAxe','수염 도끼','bearded_axe',.62),
+ ('zaBigWrench','큰 렌치','big_wrench',.55),
+ ('zaBoStaff','봉','bo_staff',.95),
+ ('zaCrossbow','석궁','crossbow',.55),
+ ('zaCutlass','커틀러스','cutlass',.60),
+ ('zaDruidStaff','드루이드 지팡이','druid_staff',.85),
+ ('zaGreatsword','대검','greatsword',.85),
+ ('zaKatana','카타나','katana',.70),
+ ('zaLongbow','장궁','longbow',.70),
+ ('zaLute','류트','lute',.55),
+ ('zaMorningStar','모닝스타','morning_star',.55),
+ ('zaOrbStaff','보주 지팡이','orb_staff',.80),
+ ('zaScythe','낫','scythe',.85),
+ ('zaSickle','소낫','sickle',.45),
+ ('zaSkullStaff','해골 지팡이','skull_staff',.85),
+ ('zaSpear2','치비 창','spear',.95),
+ ('zaStarWand','별 지팡이','star_wand',.40),
+ ('zaTrident','삼지창','trident',.90),
+ ('zaWarHammer','전쟁 망치','war_hammer',.62),
+]:
+    j,b=chibiglb(file)
+    if file=='crossbow':
+        def wx(pts,span=span):
+            pts2=[(x,z,-y) for x,y,z in pts] # length lies along Z; stand it up first
+            f=span/dims(pts2)[3][1]
+            return [(-x*f,-y*f+.05,z*f) for x,y,z in pts2],False
+    else:
+        def wx(pts,span=span):
+            f=span/dims(pts)[3][1]
+            return [(-x*f,-y*f+.03,z*f) for x,y,z in pts],False
+    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],wx)]
+    info(i,'weapon',label,CHIBI,file+'.glb','치비 비율 원본, 오른손 장착에 맞게 크기·피벗 조정')
+
+# Shields rotate so the plate faces outward (-X) on the left forearm.
+for i,label,file,h in [
+ ('zaShieldBuckler','치비 버클러','shield_buckler',.40),
+ ('zaShieldKite','치비 연 방패','shield_kite',.58),
+ ('zaShieldRound','치비 둥근 방패','shield_round',.50),
+ ('zaShieldSun','태양 문양 방패','shield_sun',.52),
+ ('zaShieldTower','치비 탑 방패','shield_tower',.66),
+]:
+    j,b=chibiglb(file)
+    def shx(pts,h=h):
+        a,bb,c,w=dims(pts);f=h/w[1]
+        return [((z-c[2])*f,(y-c[1])*f,-(x-c[0])*f) for x,y,z in pts],False
+    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],shx)]
+    info(i,'shield',label,CHIBI,file+'.glb','치비 비율 원본, 왼팔 방패로 크기·축 조정')
+
+for i,label,file,socket,maxdim,rx,ry,rz,dy in [
+ ('zaBackpack','모험가 배낭','adventurer_backpack','back',.34,0,0,0,0),
+ ('zaCape','영웅 망토','hero_cape','back',.62,0,0,math.pi/2,-.24),
+ ('zaWings','깃털 날개','feather_wings','back',.72,0,0,0,0),
+ ('zaQuiver','화살통','quiver','back',.34,0,.25,0,0),
+ ('zaScrollCase','두루마리 통','scroll_case','back',.34,0,.2,0,0),
+ ('zaPotionRack','물약 걸이','potion_rack','back',.26,0,0,0,0),
+ ('zaSpellBook','주문서','spell_book','back',.24,0,0,0,0),
+ ('zaPotionFlask','물약 플라스크','potion_flask','belt',.18,0,0,0,0),
+ ('zaAlchemyBomb','연금 폭탄','alchemy_bomb','belt',.18,0,0,0,0),
+]:
+    j,b=chibiglb(file)
+    mods[i]=[uvmesh(j,b,j['meshes'][0]['primitives'][0],lambda pts,m=maxdim,x=rx,y=ry,z=rz,d=dy:scaled_centered(pts,m,x,y,z,d))]
+    info(i,'extra',label,CHIBI,file+'.glb','치비 비율 원본, 착용 장식에 맞게 크기·각도 조정',socket)
 
 # Ensure display order groups by role, with cloth options first, then tools.
 for name,ob in [('voxel-module-index',register),('voxel-module-data',{'meshes':mods,'textures':{k:v for k,v in textures.items() if any(row[0]==k for module in mods.values() for row in module)}})]:

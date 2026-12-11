@@ -1,11 +1,12 @@
 # 보유 복셀 파츠 출처와 라이선스
 
-2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 등록 선택지 65종이며, 그중 12종은 동일한 손 장비 모양의 재질 변형이다.** 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
+2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 = 등록 선택지 127종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차 확장(아래 별도 절)은 같은 날 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
 
 | 코드 | 출처·권리 확인 | 추가 |
 | --- | --- | ---: |
 | Q | [Quaternius · Cube World Kit (Aug 2023)](https://quaternius.com/packs/cubeworldkit.html) · [보유 ZIP](https://github.com/sigco3111/assets-3d-lowpoly/raw/main/cube-world-kit/cube-world-kit.zip). 원작 페이지 License의 CC0 링크를 확인. | 41 |
 | F | [FuzzyManStudios · Medieval Theme Voxels](https://opengameart.org/content/medieval-theme-voxels-asset-pack) · [보유 ZIP](https://github.com/sigco3111/assets-3d-lowpoly-3/raw/main/medieval-theme-voxels/medieval-theme-voxels.zip). 원작 OpenGameArt 페이지의 CC0를 확인. | 15 |
+| A | [ZaddyFi · Voxel Chibi Adventurers (무료판)](https://zaddyfi.itch.io/chibi-adventurers) · itch.io 무료 다운로드 `chibi-adventurers-free.zip`(upload 20330985). ZIP 동봉 `LICENSE.txt`가 CC0 1.0임을 확인. 유료 프리미엄 6종은 무료 ZIP에 없고 사용하지 않았다. | 48 |
 | Z | [ZaddyFi · Voxel Dungeon Kit](https://zaddyfi.itch.io/dungeon-kit) · [보유 프로젝트의 Free Core 사본과 라이선스](https://github.com/sigco3111/od-defense/tree/35a499a3602e2676bbee74128e94d97d44ad5460/assets3d/dungeon). 원작 페이지에서 무료분 CC0 1.0 및 AI 보조 표시 확인. 사본과 [동봉 CC0 문서](../assets/licenses/ZaddyFi-CC0.txt) 대조. 라이브러리 색인의 ZIP 자체는 2바이트여서 사용하지 않았다. 유료분 제외. | 9 |
 
 공통 라이선스: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). 원본 ZIP/전체 캐릭터·관절·애니메이션은 복제하지 않았다. 편집에 쓰는 실행 데이터는 방문 시 별도 모델 URL을 요청하지 않는다.
@@ -18,7 +19,7 @@
 - **Cube World Kit**: 기존 인간 캐릭터의 메시에는 관절 경계를 가로지르는 트라이앵글이 있어 통째로 자르지 않았다. 동물·배경·건물·보석 광석 등은 착용 슬롯 용도 아님. 해골 기사 투구의 분리된 큰 깃털과 어깨 조각은 크기·접촉 때문에 보류.
 - **Medieval Theme Voxels**: 363개 중 대부분은 지형·상점·가구·환경 장식이다. 중복 색만 다른 책/두루마리, 평면 표식과 벽걸이 광원, 장착하면 어색한 작업 소품은 늘리지 않았다. 활은 외형만 추가했고 화살·당기기/발사 모션은 제외했다.
 - **Voxel Dungeon Kit**: 무료분으로 확인한 보유 사본에서 작은 부속물만 골랐다. 세트피스, 소품 무더기, 중복 보석/소품, 유료분은 제외했다.
-- **Voxel Chibi Adventurers**: [원작의 무료 CC0판](https://zaddyfi.itch.io/chibi-adventurers)은 후속 소스로 검토할 수 있으나 확인한 보유 색인에 없어서 이번 보유 자료 작업에는 넣지 않았다.
+- **Voxel Chibi Adventurers**: 1차에는 보유 색인에 없어 보류했으나, 2차에서 무료 CC0판 ZIP을 확보해 48종을 추가했다(아래 2차 확장 절 참고).
 
 ## 파츠별 원본 및 개조 기록
 
@@ -128,9 +129,56 @@
 작업 사본에 원본 ZIP은 포함하지 않았다. 위 링크에서 두 ZIP과 Z의 사용한 GLB를 구한 뒤 Python 3 + Pillow 환경에서 실행한다.
 
 ```sh
-python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.zip ./dungeon-glbs
+python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.zip ./dungeon-glbs ./chibi-glbs
 ```
+
+- `./chibi-glbs`는 무료판 ZIP의 `GLB/` 폴더(GLB 158개). 2차 확장 전의 1차 빌드는 앞의 3개 인자만으로 재현된다.
 
 - Cube World Kit ZIP SHA-256: `6eea2c3abf9c4e1b6ec4514b51d7d8c16f975022a6096a6788c6835483ac73e3`
 - Medieval Theme Voxels ZIP SHA-256: `eba18a8f6164149dd996c32ebe023d2a9a4d4a1383ff3bcc293e8d2d96e58550`
-- Z GLB 9개는 위에 고정한 커밋과 바이트 동일 확인.
+- Z GLB 9개는 위에 고정한 커밋과 바이트 동일 확인. 2차에서 `crown.glb`, `banner_red.glb`, `banner_blue.glb`, `book_stack.glb`를 같은 커밋에서 추가로 사용(총 13개).
+
+## 2차 확장 (2026-12-11, +62종)
+
+사용자 추가 요청으로 진행. 1차 잔여 후보(거인 세트·연장·방패·착용 소품) 14종과 Chibi Adventurers 무료판 48종. 총기류(권총·머스킷 등)는 판타지 톤과 맞지 않아 제외했다.
+
+### 머리·몸통·팔·다리 (Q, 거인 세트)
+
+| 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- |
+| 거인 머리 `cwGiantHead` | Q · CC0 1.0 | `Enemies/glTF/Giant.gltf / Head` | 원본 관절 단위로 분리, 기존 애니메이션 피벗에 다시 장착 |
+| 거인 몸통 `cwGiantBody` | Q · CC0 1.0 | `Enemies/glTF/Giant.gltf / Body` | 원본 관절 단위로 분리, 기존 애니메이션 피벗에 다시 장착 |
+| 거인 팔 `cwGiantArm` | Q · CC0 1.0 | `Enemies/glTF/Giant.gltf / Arm.R + Arm.L` | 두 팔 한 세트, 원래 자세를 풀어 Voxchar 관절에 장착 |
+| 거인 다리 `cwGiantLeg` | Q · CC0 1.0 | `Enemies/glTF/Giant.gltf / Leg.R + Leg.L` | 두 다리 한 세트, 원래 자세를 풀어 Voxchar 관절에 장착 |
+
+### 손 장비 추가분
+
+| 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- |
+| 괭이 `fmHoe` | F · CC0 1.0 | `Models.vox / Tool - Hoe` | 오른손용으로 축·크기 조정 |
+| 날 곡괭이 `fmPickaxe2` | F · CC0 1.0 | `Models.vox / Tool - Pickaxe` | 오른손용으로 축·크기 조정 |
+| 낚싯대 `fmFishingPole` | F · CC0 1.0 | `Models.vox / Tool - Fishing Pole` | 오른손용으로 축·크기 조정 |
+| 치비 무기 20종 `zaBattleAxe` `zaBeardedAxe` `zaBigWrench` `zaBoStaff` `zaCrossbow` `zaCutlass` `zaDruidStaff` `zaGreatsword` `zaKatana` `zaLongbow` `zaLute` `zaMorningStar` `zaOrbStaff` `zaScythe` `zaSickle` `zaSkullStaff` `zaSpear2` `zaStarWand` `zaTrident` `zaWarHammer` | A · CC0 1.0 | `GLB/<원본명>.glb` (battle_axe, bearded_axe, big_wrench, bo_staff, crossbow, cutlass, druid_staff, greatsword, katana, longbow, lute, morning_star, orb_staff, scythe, sickle, skull_staff, spear, star_wand, trident, war_hammer) | 치비 원본은 단일 메시·하단 피벗·+Z 전면·1복셀=0.1m. Voxchar 손 피벗에 맞게 크기·각도 조정 |
+
+### 방패 추가분
+
+| 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- |
+| 근접 표적 방패 `fmMeleeShield` | F · CC0 1.0 | `Models.vox / Training - Melee Target Target` | 표적판만 분리, 왼팔 방패로 개조 |
+| 치비 방패 5종 `zaShieldBuckler` `zaShieldKite` `zaShieldRound` `zaShieldSun` `zaShieldTower` | A · CC0 1.0 | `GLB/shield_{buckler,kite,round,sun,tower}.glb` | 왼팔 방패 피벗에 맞게 크기·각도 조정 |
+
+### 장식 추가분 (머리 소켓 신설 포함)
+
+2차에서 장식에 `head` 소켓을 추가했다(모자·왕관류). 기존 back·belt 소켓과 동일하게 동위치 교체로 동작한다.
+
+| 이름 / 파츠 ID | 소켓 | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- | --- |
+| 밀가루 자루 `fmFlourSack` | back | F · CC0 1.0 | `Models.vox / Decoration - Flour Bag - Standing Closed` | 착용 장식으로 크기 조정 |
+| 양동이 `fmBucket` | belt | F · CC0 1.0 | `Models.vox / Decoration - Bucket` | 착용 장식으로 크기 조정 |
+| 던전 왕관 `zdCrown` | head | Z · CC0 1.0 | `crown.glb` | 머리 소켓용 크기·위치 조정 |
+| 붉은 깃발 `zdBannerRed` | back | Z · CC0 1.0 | `banner_red.glb` | 등 소켓용 크기·각도 조정 |
+| 푸른 깃발 `zdBannerBlue` | back | Z · CC0 1.0 | `banner_blue.glb` | 등 소켓용 크기·각도 조정 |
+| 책 더미 `zdBookStack` | back | Z · CC0 1.0 | `book_stack.glb` | 등 소켓용 크기 조정 |
+| 치비 모자 14종 `zaHatCrown` `zaHatAntler` `zaHatHood` `zaHatCowboy` `zaHatGreatHelm` `zaHatJester` `zaHatMiner` `zaHatPlague` `zaHatSamurai` `zaHatStraw` `zaHatTricorn` `zaHatViking` `zaHatWinged` `zaHatWolf` | head | A · CC0 1.0 | `GLB/<원본명>.glb` (crown, antler_crown, cloth_hood, cowboy_hat, great_helm, jester_hat, miner_helmet, plague_hat, samurai_helmet, straw_hat, tricorn_hat, viking_helmet, winged_helmet, wolf_hood) | 머리 소켓용 크기·위치 조정 |
+| 치비 등 장식 7종 `zaBackpack` `zaCape` `zaWings` `zaQuiver` `zaScrollCase` `zaPotionRack` `zaSpellBook` | back | A · CC0 1.0 | `GLB/<원본명>.glb` (adventurer_backpack, hero_cape, feather_wings, quiver, scroll_case, potion_rack, spell_book) | 등 소켓용 크기·각도 조정 |
+| 치비 허리 장식 2종 `zaPotionFlask` `zaAlchemyBomb` | belt | A · CC0 1.0 | `GLB/potion_flask.glb`, `GLB/alchemy_bomb.glb` | 허리 소켓용 크기 조정 |
