@@ -1,0 +1,21 @@
+Voxchar Studio: Imported voxel part credits
+
+Voxel Character Starter Pack, by John B. Marine (JohnM25).
+Source: https://opengameart.org/content/voxel-character-starter-pack
+Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/
+Changes: selected static MagicaVoxel models were split into rigid body parts, reoriented,
+rescaled, fitted to Voxchar mount points, and converted to colored runtime meshes.
+This license applies to the parts with jm-prefixed IDs, not the application code.
+
+Voxel Skeleton Pack, by rubengc.
+Source: https://opengameart.org/content/voxel-skeleton-pack
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Changes: selected Collada meshes were separated, reoriented, resized, pivoted and converted.
+
+Voxel Weapons & Loot and Voxel Monsters & Bosses, by ZaddyFi (zaddy99999).
+Sources: https://zaddyfi.itch.io/weapons-loot and https://zaddyfi.itch.io/monsters-bosses
+Only files in the v1.1.0 free-tier archives, CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+Changes: selected GLB meshes were resized, reoriented, mounted, and converted.
+
+See docs/voxel-module-sources.md for the remaining sources and part-by-part details.

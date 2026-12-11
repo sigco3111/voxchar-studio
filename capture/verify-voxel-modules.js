@@ -23,7 +23,7 @@ const srv=http.createServer(async (req,res)=>{
 await new Promise(done=>srv.listen(0,'127.0.0.1',done));
 const BASE=`http://127.0.0.1:${srv.address().port}`;
 async function shot(page,path){for(let a=0;a<3;a++){try{await page.screenshot({path,captureBeyondViewport:false});return;}catch(e){if(a===2)throw e;await new Promise(r=>setTimeout(r,2000));}}}
-const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,protocolTimeout:120000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
+const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,protocolTimeout:25000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
 const errors=[];
 async function page(url,width=1180,height=810){
   const p=await B.newPage();p.on('pageerror',e=>errors.push(e.message));
@@ -40,13 +40,22 @@ const variants=[
   {name:'묘지 수문장',head:'cwZombieHead',torso:'cwZombieBody',legs:'cwZombieLeg',arms:'cwZombieArm',weapon:'cwShovelWood',shield:'none',extras:['fmBook','zdPotionRed']},
   {name:'거인 산적',head:'cwGiantHead',torso:'cwGiantBody',legs:'cwGiantLeg',arms:'cwGiantArm',weapon:'zaBattleAxe',shield:'zaShieldTower',extras:['zaHatViking','zdBannerRed','fmBucket']},
   {name:'치비 모험가',head:'hair',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
+  {name:'룬 갑옷 경비병',head:'zaPaladinHead',torso:'zlArmourChestplate',legs:'zaPaladinLeg',arms:'zaPaladinArm',weapon:'zlSwordRuneblade',shield:'zlShieldHeater',extras:['zlHelmetNasal','zlArrowBundle','zlFireFlask']},
+  {name:'어인 창병',head:'zmFishfolkHead',torso:'zmFishfolkTorso',legs:'zmFishfolkLegs',arms:'zmFishfolkArms',weapon:'zlHalberd',shield:'none',extras:['zlAmuletFang']},
+  {name:'모자 쓴 해골',head:'osSkull',torso:'osRibcage',legs:'osBoneLegs',arms:'osBoneArms',weapon:'osSword',shield:'osShield',extras:['osHat','osBreastplate']},
+  {name:'바시티 탐험가',head:'jm07Head',torso:'jm07Torso',legs:'jm06Legs',arms:'jm07Arms',weapon:'none',shield:'none',extras:[]},
+  {name:'긴 머리 탐험가',head:'jm01Head',torso:'jm01Torso',legs:'jm01Legs',arms:'jm01Arms',weapon:'none',shield:'none',extras:[]},
+  {name:'공포 기사',head:'zmDreadKnightHead',torso:'zmDreadKnightTorso',legs:'zmDreadKnightLegs',arms:'zmDreadKnightArms',weapon:'zlSwordFlamberge',shield:'zlShieldTower',extras:[]},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
 const clips=['idle','walk','run','jump','thrust','smash','charge','bow','cast','slash','uppercut','throw','whirlwind','shieldbash','kick','block','hit','die','greet','wave','cheer','dance','stagger','sleep'];
 const checks=[];
-const fullShots=process.env.VOXEL_ALL_SHOTS === '1';
 const check=(name, detail)=>{checks.push([name, detail]);console.log('PASS',name,detail ?? '');};
 try {
+  const previousCodes=(await readFile(resolve(ROOT,'docs/voxel-example-codes.txt'),'utf8')).split(/\r?\n/).filter(s=>s.startsWith('eyJ'));
+  assert.ok(previousCodes.length>0);
+  for (const code of previousCodes) assert.equal(encodeSpec(decodeSpec(code)),code);
+  check('기존 외형 코드 재인코딩 동일', `${previousCodes.length}종`);
   const ed=await page('/editor/');
   const demo=variants[0];
   for(const [slot,id] of Object.entries(demo).filter(([k])=>k!=='name'&&k!=='extras'&&k!=='arms')){
@@ -124,18 +133,18 @@ try {
       await ap.evaluate(([m,t])=>{window.__setMotion(m);window.__setTime(t);},[m,t]);
     }
     await studio.evaluate(()=>{window.__setPreview(0,'idle');window.__setTime(.24);});
-    if(fullShots || i===0 || i===1 || i===3) await shot(studio,resolve(SHOTS,`sample-${i+1}.png`));
+    if(i>=9) await ap.evaluate(m=>{window.__setMotion(m);window.__setTime(.30);},i===9?'slash':'walk');
   }
-  check('조합 코드 7종에서 편집기와 연습장 동일, 대표 조합은 양쪽에서 6개 클립 렌더');
+  check(`조합 코드 ${variants.length}종에서 편집기와 연습장 동일, 신규 6개 조합 동작 렌더`);
   const show=encodeSpec(build(variants[0]));
   await studio.evaluate(c=>{window.__loadCode(0,c);window.__setPreview(0,'walk');window.__setTime(.23);},show);
-  await shot(studio,resolve(SHOTS,'studio-walk.png'));
+  if(process.env.VOXEL_ALL_SHOTS==='1') await shot(studio,resolve(SHOTS,'studio-walk.png'));
   await ap.evaluate(c=>{window.__loadCode(c);window.__setMotion('walk');window.__setTime(.23);},show);
-  await shot(ap,resolve(SHOTS,'arena-walk.png'));
+  if(process.env.VOXEL_ALL_SHOTS==='1') await shot(ap,resolve(SHOTS,'arena-walk.png'));
   await ap.evaluate(()=>{window.__setCam(.92,.13,3.45,1.03);window.__setMotion('smash');window.__setTime(.54);});
-  await shot(ap,resolve(SHOTS,'arena-smash.png'));
+  if(process.env.VOXEL_ALL_SHOTS==='1') await shot(ap,resolve(SHOTS,'arena-smash.png'));
   await ap.evaluate(()=>{window.__setCam(Math.PI+.87,.11,2.5,.87);window.__setMotion('idle');window.__setTime(.24);});
-  await shot(ap,resolve(SHOTS,'arena-rear.png'));
+  if(process.env.VOXEL_ALL_SHOTS==='1') await shot(ap,resolve(SHOTS,'arena-rear.png'));
   await studio.close();await ap.close();
   assert.deepEqual(errors,[]);check('브라우저 JS/HTTP 오류 없음');
   await writeFile(resolve(SHOTS,'report.json'),JSON.stringify({checks,browserStats},null,2)+'\n');

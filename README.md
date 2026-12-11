@@ -7,13 +7,15 @@
 
 > 이 저장소에 보유 복셀 모듈의 출처와 재사용 예제가 포함되어 있습니다.
 
-## 보유 복셀 파츠 195종
+## 보유 복셀 파츠 293종
 
-머리 22 · 몸통 22 · 팔 21 · 다리 22 · 손 장비 54 · 방패 7 · 장식 47. 기존 옵션은 그대로입니다. 손 장비 54종에는 같은 모양의 재질 변형 12종이 포함됩니다. 치비 영웅 14인의 머리·몸통·팔·다리 세트와 치비 무기·모자·방패·장식도 포함합니다. 모든 파츠는 카테고리별 미리보기 선택기 하나에서 기본 파츠와 보유 복셀 파츠를 함께 고릅니다. 새 장식은 머리·등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
+머리 38 · 몸통 39 · 팔 33 · 다리 33 · 손 장비 81 · 방패 12 · 장식 57. 기존 옵션은 그대로입니다. 손 장비 81종에는 같은 모양의 재질 변형 12종이 포함됩니다. 치비 영웅 14인의 머리·몸통·팔·다리 세트와 치비 무기·모자·방패·장식도 포함합니다. 모든 파츠는 카테고리별 미리보기 선택기 하나에서 기본 파츠와 보유 복셀 파츠를 함께 고릅니다. 새 장식은 머리·등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
 
 - [파츠별 출처·라이선스와 보류 사유](docs/voxel-module-sources.md)
-- [복사해서 쓸 외형 코드 7개](docs/voxel-example-codes.txt)
+- [복사해서 쓸 외형 코드 15개](docs/voxel-example-codes.txt)
 - [제작기 걷기](docs/screenshots/voxel/studio-walk.png) · [같은 코드로 연습장 걷기](docs/screenshots/voxel/arena-walk.png) · [내려치기](docs/screenshots/voxel/arena-smash.png) · [뒷모습](docs/screenshots/voxel/arena-rear.png)
+
+[신규 룬 경비병](docs/screenshots/expansion-4/guard-walk.png) · [어인](docs/screenshots/expansion-4/fish-walk.png) · [해골](docs/screenshots/expansion-4/skeleton-walk.png) · [바시티 탐험가](docs/screenshots/expansion-4/varsity-walk.png)
 
 ![보유 파츠를 입힌 폐광 경비대](docs/screenshots/voxel/studio-walk.png)
 
@@ -93,7 +95,7 @@ npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 
 헤드리스 Chrome으로 24개 항목을 검증합니다: 에디터 로드, 프리셋 슬롯, UI 파츠 변경, 슬롯 추가, 코드 발급, 로컬 저장소 유지, 프리셋·전투 스틸 캡처, **예제에서 에디터 발급 코드 불러오기(이름·파츠·팔레트 일치)**, 코드 왕복 변환 일치, 24개 모션 렌더. 마지막 실행: 24/24 통과.
 
-보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 195종의 메시 장착과 24개 동작의 각 21개 지점(총 98,280포즈), 기존 코드와 신규 코드의 재사용, 7개 조합의 코드 일치, 대표 조합의 두 화면 동작 렌더를 확인했습니다. 머리·복장·장식이 보이는 대표 조합의 화면을 직접 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 쏘기의 화살 발사 연출(동작만 구현), 실제 iPhone 입력은 검증 범위가 아닙니다.
+보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 293종의 메시 장착과 24개 동작의 각 21개 지점(총 147,672포즈), 외형 코드 15종(기존 9종 포함)의 재인코딩 일치, 편집기와 연습장 간 15개 조합의 코드 일치, 신규 대표 조합 6종의 동작 렌더를 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 쏘기의 화살 발사 연출(동작만 구현), 실제 iPhone 입력은 검증 범위가 아닙니다.
 
 검증 모드(캡처) URL: `editor/?capture=1&mode=preview&slot=0&motion=walk&solo=1`,
 `?capture=1&mode=seq&t=2.95` 등. `window.__setTime/__setPreview/__setCam/__getCode/__loadCode` 훅 제공.
@@ -103,8 +105,8 @@ npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
 - **Galmuri 비트맵 한글 폰트** (Galmuri9·Galmuri11, OFL) — UI 폰트. `assets-ui-icons` 수록분
 - **Kenney UI Audio** (CC0) — 버튼 효과음 3종. `assets-audio` 수록분, 라이선스: `assets/audio/KENNEY-LICENSE.txt`
 
-기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 195종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
+기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 293종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
 
 ## 라이선스
 
-코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio 및 보유 복셀 파츠: CC0.
+코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio와 대부분의 보유 복셀 파츠: CC0. John B. Marine의 Voxel Character Starter Pack 파츠는 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)이며, 정적 VOX 모델을 분리·재배치했습니다. [에셋 크레디트](assets/licenses/VOXEL-ASSET-CREDITS.txt).

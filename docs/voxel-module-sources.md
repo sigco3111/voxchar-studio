@@ -1,6 +1,6 @@
 # 보유 복셀 파츠 출처와 라이선스
 
-2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 + 3차 68종 = 등록 선택지 195종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차·3차 확장(아래 별도 절)은 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
+2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 1~3차 모듈은 CC0 1.0이다. 4차에는 별도 CC BY 3.0 파츠도 추가했다. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 + 3차 68종 = 등록 선택지 195종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차·3차 확장(아래 별도 절)은 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
 
 | 코드 | 출처·권리 확인 | 추가 |
 | --- | --- | ---: |
@@ -239,3 +239,141 @@ python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.
 ```
 
 - `./chibi-glbs`는 무료판 ZIP(`chibi-adventurers-free.zip`, upload 20330985, v1.1.0)의 `GLB/` 폴더 158개. 1·2차 결과만 필요하면 앞의 3개 인자와 2차 절의 인자로 재현된다.
+
+## 4차 확장 (2026-12-11, +98종)
+
+| 소스 | 라이선스 | 적용 수 | 처리 |
+| --- | --- | ---: | --- |
+| [Voxel Weapons & Loot](https://zaddyfi.itch.io/weapons-loot), ZaddyFi | CC0 1.0, 무료 v1.1.0만 | 40 | 장비 GLB, 손잡이 방향/크기와 액세서리 소켓 보정 |
+| [Voxel Monsters & Bosses](https://zaddyfi.itch.io/monsters-bosses), ZaddyFi | CC0 1.0, 무료 v1.1.0만 | 22 | 사람이 쓰는 기존 뼈대에 맞는 분리 GLB만 사용 |
+| [Voxel Skeleton Pack](https://opengameart.org/content/voxel-skeleton-pack), rubengc | CC0 1.0 | 8 | Collada의 분리 메시를 읽고 축·피벗·크기를 보정 |
+| [Voxel Character Starter Pack](https://opengameart.org/content/voxel-character-starter-pack), John B. Marine (JohnM25) | [CC BY 3.0 Unported](https://creativecommons.org/licenses/by/3.0/) | 28 | 정적 VOX에서 부위를 분리하고 복셀색 유지, 축·치수·피벗 변경 |
+
+ZaddyFi 무료 ZIP 두 개의 LICENSE.txt, v1.1.0 다운로드별 README 끝부분, manifest.json의 `tier: free` 표기(장비 136건·몬스터 분리 포함 371건), 배포 페이지의 CC0 표기가 일치한다. 단 README 상단에 구버전 기준(장비 38개, 몬스터 10체)이 남아 있다. 2026-12-11 사용자 확인에 따라 무료 ZIP 자체의 라이선스 및 v1.1.0 manifest를 적용했다. 별도 프리미엄 ZIP은 사용하지 않았다. 두 소스는 원작 페이지에 AI 보조로 표시된다. OpenGameArt의 해골 ZIP에 별도 라이선스 문서가 없어 원작 페이지의 CC0 선언을 따랐다. 스타터 ZIP의 About.txt는 저자와 정적 모델을 확인하는 데 썼고, 배포 페이지의 CC BY 3.0을 적용했다. [배포용 크레디트](../assets/licenses/VOXEL-ASSET-CREDITS.txt)는 편집기와 연습장에서도 링크한다.
+
+선별: 이미 있는 카타나·장궁·석궁·대형 투구 등과 실루엣 또는 역할이 겹치는 장비, 색놀이와 무관한 상자·광석·재료, 맞는 손발 슬롯에 들어가지 않는 장갑/장화, 비인간형이나 기존 고블린·좀비·해골과 유사한 몸 세트, rubengc의 헬멧(기존 투구와 중복), 정적 몸의 중복 부위나 기존 관절을 가로지르는 옷자락은 제외했다. 좌우 팔과 다리는 각각 한 세트로 셌다. 던지거나 쏘는 도구를 장착해도 효과나 동작은 추가되지 않는다.
+
+기존 195개 데이터 생성 후 ZIP 4개를 받아 다음 명령을 실행한다. ZIP 해시와 무료 manifest를 재검증하며 기존 195개 ID·메시를 수정하지 않는다.
+
+```sh
+python3 tools/extend-voxel-modules.py --weapons weapons-loot-free.zip \
+  --monsters monsters-bosses-free.zip --skeleton skeleton.zip --starter VoxelCharacterStarterPack.zip
+```
+
+### ZaddyFi · Voxel Weapons & Loot (Free v1.1.0) (40종)
+
+| 파츠 | 슬롯 | 원본 |
+| --- | --- | --- |
+| 사막 시미터 `zlSwordScimitar` | weapon | sword_scimitar.glb |
+| 세검 `zlSwordRapier` | weapon | sword_rapier.glb |
+| 글라디우스 `zlSwordGladius` | weapon | sword_gladius.glb |
+| 팔시온 `zlSwordFalchion` | weapon | sword_falchion.glb |
+| 물결날 대검 `zlSwordFlamberge` | weapon | sword_flamberge.glb |
+| 룬 장검 `zlSwordRuneblade` | weapon | sword_runeblade.glb |
+| 크리스 단검 `zlDaggerKris` | weapon | dagger_kris.glb |
+| 사이 단검 `zlDaggerSai` | weapon | dagger_sai.glb |
+| 양날 도끼 `zlAxeDouble` | weapon | axe_double.glb |
+| 투척 손도끼 `zlAxeThrowing` | weapon | axe_throwing.glb |
+| 초승달 도끼 `zlAxeCrescent` | weapon | axe_crescent.glb |
+| 대형 육각 망치 `zlHammerMaul` | weapon | hammer_maul.glb |
+| 철가시 철퇴 `zlMaceSpiked` | weapon | mace_spiked.glb |
+| 전투 곡괭이 `zlWarpick` | weapon | warpick.glb |
+| 할버드 `zlHalberd` | weapon | halberd.glb |
+| 글레이브 `zlGlaive` | weapon | glaive.glb |
+| 나기나타 `zlNaginata` | weapon | naginata.glb |
+| 쌍날 낫 `zlScytheDouble` | weapon | scythe_double.glb |
+| 수정 지팡이 `zlStaffCrystal` | weapon | staff_crystal.glb |
+| 달의 지팡이 `zlStaffMoon` | weapon | staff_moon.glb |
+| 보석 마법봉 `zlWandGem` | weapon | wand_gem.glb |
+| 비틀린 마법봉 `zlWandTwisted` | weapon | wand_twisted.glb |
+| 새총 `zlSlingshot` | weapon | slingshot.glb |
+| 부메랑 `zlBoomerang` | weapon | boomerang.glb |
+| 차크람 `zlChakram` | weapon | chakram.glb |
+| 삼엽 부메랑 `zlBoomerangTri` | weapon | boomerang_tri.glb |
+| 문장 히터 방패 `zlShieldHeater` | shield | shield_heater.glb |
+| 긴 물방울 방패 `zlShieldKite` | shield | shield_kite.glb |
+| 문양 탑 방패 `zlShieldTower` | shield | shield_tower.glb |
+| 철심 버클러 `zlShieldBuckler` | shield | shield_buckler.glb |
+| 코가리개 투구 `zlHelmetNasal` | extra / head | helmet_nasal.glb |
+| 은빛 티아라 `zlTiara` | extra / head | tiara.glb |
+| 룬 금속 흉갑 `zlArmourChestplate` | torso | armour_chestplate.glb |
+| 버클 가죽 갑옷 `zlArmourLeatherChest` | torso | armour_leather_chest.glb |
+| 화살 묶음 `zlArrowBundle` | extra / back | arrow_bundle.glb |
+| 사슬 달린 마도서 `zlBookChained` | extra / back | book_chained.glb |
+| 송곳니 목걸이 `zlAmuletFang` | extra / chest | amulet_fang.glb |
+| 불꽃 플라스크 `zlFireFlask` | extra / belt | fire_flask.glb |
+| 가죽끈 볼라 `zlBola` | extra / belt | bola.glb |
+| 열쇠 고리 `zlKeyring` | extra / belt | keyring.glb |
+
+### ZaddyFi · Voxel Monsters & Bosses (Free v1.1.0) (22종)
+
+| 파츠 | 슬롯 | 원본 |
+| --- | --- | --- |
+| 오크 머리 `zmOrcHead` | head | orc__head.glb |
+| 오크 몸통 `zmOrcTorso` | torso | orc__body.glb |
+| 오크 팔 `zmOrcArms` | arms | orc__arm_l.glb + orc__arm_r.glb |
+| 오크 다리 `zmOrcLegs` | legs | orc__leg_l.glb + orc__leg_r.glb |
+| 미라 머리 `zmMummyHead` | head | mummy__head.glb |
+| 미라 몸통 `zmMummyTorso` | torso | mummy__body.glb |
+| 미라 팔 `zmMummyArms` | arms | mummy__arm_l.glb + mummy__arm_r.glb |
+| 미라 다리 `zmMummyLegs` | legs | mummy__leg_l.glb + mummy__leg_r.glb |
+| 어인 머리 `zmFishfolkHead` | head | fishfolk__head.glb |
+| 어인 몸통 `zmFishfolkTorso` | torso | fishfolk__body.glb |
+| 어인 팔 `zmFishfolkArms` | arms | fishfolk__arm_l.glb + fishfolk__arm_r.glb |
+| 어인 다리 `zmFishfolkLegs` | legs | fishfolk__leg_l.glb + fishfolk__leg_r.glb |
+| 살아있는 갑주 머리 `zmLivingArmorHead` | head | living_armor__head.glb |
+| 살아있는 갑주 몸통 `zmLivingArmorTorso` | torso | living_armor__body.glb |
+| 살아있는 갑주 팔 `zmLivingArmorArms` | arms | living_armor__arm_l.glb + living_armor__arm_r.glb |
+| 살아있는 갑주 다리 `zmLivingArmorLegs` | legs | living_armor__leg_l.glb + living_armor__leg_r.glb |
+| 공포 기사 머리 `zmDreadKnightHead` | head | dread_knight__head.glb |
+| 공포 기사 몸통 `zmDreadKnightTorso` | torso | dread_knight__body.glb |
+| 공포 기사 팔 `zmDreadKnightArms` | arms | dread_knight__arm_l.glb + dread_knight__arm_r.glb |
+| 공포 기사 다리 `zmDreadKnightLegs` | legs | dread_knight__leg_l.glb + dread_knight__leg_r.glb |
+| 해골 마도사 머리 `zmSkeletonMageHead` | head | skeleton_mage__head.glb |
+| 버섯 정령 몸통 `zmShroomlingTorso` | torso | shroomling__body.glb |
+
+### rubengc · Voxel Skeleton Pack (8종)
+
+| 파츠 | 슬롯 | 원본 |
+| --- | --- | --- |
+| 각진 해골 얼굴 `osSkull` | head | skeleton.dae / skeleton.head |
+| 해골 갈비뼈 `osRibcage` | torso | skeleton.dae / skeleton.body |
+| 앙상한 뼈 팔 `osBoneArms` | arms | skeleton.dae / skeleton.left_arm + skeleton.right_arm |
+| 앙상한 뼈 다리 `osBoneLegs` | legs | skeleton.dae / skeleton.left_leg + skeleton.right_leg |
+| 해골 챙모자 `osHat` | extra / head | hat.dae / hat.hat |
+| 해골 흉부 장갑 `osBreastplate` | extra / chest | armor.dae / armor.armor |
+| 해골 가로띠 방패 `osShield` | shield | shield.dae / shield.shield |
+| 해골 날검 `osSword` | weapon | sword.dae / sword.swordr |
+
+### John B. Marine · Voxel Character Starter Pack (28종)
+
+| 파츠 | 슬롯 | 원본 |
+| --- | --- | --- |
+| 기본 캐주얼 머리 `jm00Head` | head | Char000.vox |
+| 긴 머리·스카프 머리 `jm01Head` | head | Char001.vox |
+| 긴 머리·스카프 몸통 `jm01Torso` | torso | Char001.vox |
+| 긴 머리·스카프 팔 `jm01Arms` | arms | Char001.vox |
+| 긴 머리·스카프 다리 `jm01Legs` | legs | Char001.vox |
+| 스웨터 머리 `jm02Head` | head | Char002.vox |
+| 스웨터 몸통 `jm02Torso` | torso | Char002.vox |
+| 스웨터 팔 `jm02Arms` | arms | Char002.vox |
+| 재킷 머리 `jm03Head` | head | Char003.vox |
+| 재킷 몸통 `jm03Torso` | torso | Char003.vox |
+| 재킷 팔 `jm03Arms` | arms | Char003.vox |
+| 재킷 다리 `jm03Legs` | legs | Char003.vox |
+| 단발·원피스 머리 `jm04Head` | head | Char004.vox |
+| 단발·원피스 몸통 `jm04Torso` | torso | Char004.vox |
+| 풋볼 유니폼 머리 `jm05Head` | head | Char005.vox |
+| 풋볼 유니폼 몸통 `jm05Torso` | torso | Char005.vox |
+| 풋볼 유니폼 팔 `jm05Arms` | arms | Char005.vox |
+| 풋볼 유니폼 다리 `jm05Legs` | legs | Char005.vox |
+| 작업복·모자 머리 `jm06Head` | head | Char006.vox |
+| 작업복·모자 몸통 `jm06Torso` | torso | Char006.vox |
+| 작업복·모자 다리 `jm06Legs` | legs | Char006.vox |
+| 바시티 재킷 머리 `jm07Head` | head | Char007.vox |
+| 바시티 재킷 몸통 `jm07Torso` | torso | Char007.vox |
+| 바시티 재킷 팔 `jm07Arms` | arms | Char007.vox |
+| 스포츠웨어 머리 `jm08Head` | head | Char008.vox |
+| 스포츠웨어 몸통 `jm08Torso` | torso | Char008.vox |
+| 스포츠웨어 팔 `jm08Arms` | arms | Char008.vox |
+| 스포츠웨어 다리 `jm08Legs` | legs | Char008.vox |
