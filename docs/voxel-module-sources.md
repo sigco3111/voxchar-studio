@@ -377,3 +377,53 @@ python3 tools/extend-voxel-modules.py --weapons weapons-loot-free.zip \
 | 스포츠웨어 몸통 `jm08Torso` | torso | Char008.vox |
 | 스포츠웨어 팔 `jm08Arms` | arms | Char008.vox |
 | 스포츠웨어 다리 `jm08Legs` | legs | Char008.vox |
+
+## 5차 확장 (2026-12-11, +23종)
+
+사용자 지시(16:20)로 이전 조사에서 보류했던 두 소스를 추가했다. 둘 다 매끄러운 저폴리 메시라 표면을 복셀 격자로 변환(복셀화)해 기존 vox 파츠와 같은 'rgb' 메시로 저장했다. 색은 OBJ는 MTL의 Kd, glTF는 BaseColor 텍스처를 복셀 중심의 최근접 표면에서 샘플링했다. 총 파츠 316종.
+
+| 소스 | 라이선스 | 적용 수 | 처리 |
+| --- | --- | ---: | --- |
+| [LowPoly Medieval Weapons](https://opengameart.org/content/lowpoly-medieval-weapons), Quaternius | CC0(배포 페이지 선언; ZIP에 라이선스 문서 미동봉) | 15 | OBJ 24종 중 15종을 복셀화해 손 장비·방패로 등록 |
+| [Modular Character Outfits - Fantasy (Standard)](https://quaternius.com/packs/modularcharacteroutfitsfantasy.html), Quaternius | CC0(ZIP 동봉 License_Standard.txt 확인) | 8 | glTF 파츠를 복셀화해 두건·견갑·몸통으로 등록 |
+
+두 소스 모두 에셋 저장소 사본([무기](https://github.com/sigco3111/assets-3d-lowpoly/releases/tag/v5.0), [의상](https://github.com/sigco3111/assets-3d-lowpoly/releases/tag/v8.8), 19개 분할 ZIP 재결합 확인)과 대조했다. 재실행: `python3 tools/extend-voxel-modules-2.py --weapons-obj <OBJ 폴더> --outfits-gltf <glTF Modular Parts 폴더>`(trimesh+numpy 필요). 기존 293종 ID·메시는 바꾸지 않는다.
+
+### 중세 무기 (15종)
+
+| 파츠 | 슬롯 | 원본 |
+| --- | --- | --- |
+| 기사 롱소드 `mwSword` | weapon | OBJ/Sword.obj |
+| 기사 브로드소드 `mwSword2` | weapon | OBJ/Sword_2.obj |
+| 기사 대검 `mwSwordBig` | weapon | OBJ/Sword_Big.obj |
+| 황금 의식검 `mwSwordGolden` | weapon | OBJ/Sword_Golden.obj |
+| 클레이모어 `mwClaymore` | weapon | OBJ/Claymore.obj (붉은 검날은 원본 Red/LightRed 재질 그대로) |
+| 중세 단검 `mwDagger` | weapon | OBJ/Dagger.obj |
+| 룬 새긴 단검 `mwDagger2` | weapon | OBJ/Dagger_2.obj |
+| 중세 전투도끼 `mwAxe` | weapon | OBJ/Axe.obj |
+| 중세 양날도끼 `mwAxeDouble` | weapon | OBJ/Axe_Double.obj |
+| 중세 대형 전투망치 `mwHammerDouble` | weapon | OBJ/Hammer_Double.obj |
+| 중세 전투낫 `mwScythe` | weapon | OBJ/Scythe.obj |
+| 중세 투창 `mwSpear` | weapon | OBJ/Spear.obj |
+| 중세 히터 방패 `mwShieldHeater` | shield | OBJ/Shield_Heater.obj |
+| 중세 원형 방패 `mwShieldRound` | shield | OBJ/Shield_Round.obj |
+| 켈트 황금 방패 `mwShieldCeltic` | shield | OBJ/Shield_Celtic_Golden.obj |
+
+제외: `Arrow`(단독 장착 위치가 애매, 기존 판단과 동일), 활 4종(`Bow_Evil/Golden/Wooden/Wooden2`, 원거리 동작이 없어 장식용 `fmBow`와 역할 중복), `Shield_Heater_2`·`Shield_Round_2`(채택분과 형태가 거의 같은 변형), `Axe_Small`(전투도끼와 형태 중복), `Hammer_Small`(대형 전투망치와 형태 중복), `Dagger_2` 대비 단순 변형 없음.
+
+### 판타지 의상 (8종)
+
+Standard(무료)판에는 Peasant·Ranger 두 의상뿐이고, 그중 기존 슬롯에 자연스럽게 맞는 파츠만 골랐다.
+
+| 파츠 | 슬롯·소켓 | 원본 |
+| --- | --- | --- |
+| 레인저 두건 (남성형) `qoRangerHoodM` | extra / head | glTF/Male_Ranger_Head_Hood.gltf |
+| 레인저 두건 (여성형) `qoRangerHoodF` | extra / head | glTF/Female_Ranger_Head_Hood.gltf |
+| 레인저 견갑 (남성형) `qoPauldronM` | extra / chest | glTF/Male_Ranger_Acc_Pauldron.gltf (한쪽을 좌우 반전해 한 쌍으로) |
+| 레인저 견갑 (여성형) `qoPauldronF` | extra / chest | glTF/Female_Ranger_Acc_Pauldrons.gltf (동일) |
+| 농민 튜닉 몸통 (남성형) `qoPeasantTorsoM` | torso | glTF/Male_Peasant_Body.gltf |
+| 농민 드레스 몸통 (여성형) `qoPeasantTorsoF` | torso | glTF/Female_Peasant_Body.gltf |
+| 레인저 경갑 몸통 (남성형) `qoRangerTorsoM` | torso | glTF/Male_Ranger_Body.gltf (벨트 메시 포함) |
+| 레인저 경갑 몸통 (여성형) `qoRangerTorsoF` | torso | glTF/Female_Ranger_Body.gltf (동일) |
+
+제외: 두 의상의 Arms/Legs/Feet(맨살·신발만 남아 기존 팔·다리 슬롯과 어울리지 않음), Universal Base Characters 결합용 전신 스킨 일체(외부 뼈대·스킨 웨이트 필요, 기존 보류 사유와 동일), Source(유료)판 전용 의상 전부.

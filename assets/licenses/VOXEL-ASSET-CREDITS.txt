@@ -19,3 +19,14 @@ https://creativecommons.org/publicdomain/zero/1.0/
 Changes: selected GLB meshes were resized, reoriented, mounted, and converted.
 
 See docs/voxel-module-sources.md for the remaining sources and part-by-part details.
+
+LowPoly Medieval Weapons, by Quaternius.
+Source: https://opengameart.org/content/lowpoly-medieval-weapons
+CC0 1.0 Universal (declared on the source page): https://creativecommons.org/publicdomain/zero/1.0/
+Changes: selected OBJ models were voxelized to colored block meshes, rescaled, and pivoted.
+
+Modular Character Outfits - Fantasy (Standard), by Quaternius.
+Source: https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
+CC0 1.0 Universal (License_Standard.txt in the archive).
+Changes: selected glTF parts were voxelized to colored block meshes; single-shoulder
+pauldrons were mirrored into pairs; all were rescaled and fitted to Voxchar mount points.
