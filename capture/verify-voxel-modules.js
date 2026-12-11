@@ -42,7 +42,7 @@ const variants=[
   {name:'치비 모험가',head:'hair',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
-const clips=['idle','walk','thrust','smash','charge','hit'];
+const clips=['idle','walk','run','jump','thrust','smash','charge','bow','cast','block','hit','die','greet','wave','cheer','dance','stagger','sleep'];
 const checks=[];
 const fullShots=process.env.VOXEL_ALL_SHOTS === '1';
 const check=(name, detail)=>{checks.push([name, detail]);console.log('PASS',name,detail ?? '');};
@@ -107,7 +107,7 @@ try {
     return {counts,frames,vertices,failures};
   },{ids:Object.keys(VOXEL_MODULES),clips});
   assert.deepEqual(browserStats.failures,[]);
-  check('등록된 각 파츠의 메시 및 6개 클립 21지점 검사',`${Object.keys(VOXEL_MODULES).length}종 / ${browserStats.frames} 포즈`);
+  check(`등록된 각 파츠의 메시 및 ${clips.length}개 클립 21지점 검사`,`${Object.keys(VOXEL_MODULES).length}종 / ${browserStats.frames} 포즈`);
 
   // heavy pose evaluation can wedge the swiftshader renderer; reopen pages for clean screenshots
   await studio.close();await ap.close();

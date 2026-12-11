@@ -3,7 +3,7 @@
 // (?preset=militia|watcher), spawns it in a training-ground scene that shares
 // no code with the editor, and cycles its motion clips.
 import * as THREE from 'three';
-import { buildCharacter, CLIPS, poseIdle, hitKnock, thrustLunge, chargeDash } from '../../lib/voxchar.js';
+import { buildCharacter, CLIPS, LOOPING_CLIPS, poseIdle, hitKnock, thrustLunge, chargeDash } from '../../lib/voxchar.js';
 import { PRESETS, CLIP_DEFS, normalizeSpec, cloneSpec, encodeSpec, decodeSpec } from '../../lib/spec.js';
 
 const params = new URLSearchParams(location.search);
@@ -105,14 +105,15 @@ spawn(specFromUrl());
 // Motion cycling
 let motion = params.get('motion') || 'walk';
 if (!CLIP_DEFS.some(([m]) => m === motion)) motion = 'walk';
-const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9 };
+const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9, jump: 1.3, bow: 1.8, cast: 1.4, block: 1.6, greet: 1.6, die: 2.6 };
 
 function applyMotion(t) {
   rig.root.position.set(0, 0, 0);
   rig.root.rotation.y = 0.35;
+  rig.root.rotation.x = 0;
+  rig.root.rotation.z = 0;
   const m = motion;
-  if (m === 'idle') poseIdle(rig, t);
-  else if (m === 'walk') CLIPS.walk(rig, t);
+  if (LOOPING_CLIPS.includes(m)) CLIPS[m](rig, t);
   else {
     const u = (t % MOTION_DUR[m]) / MOTION_DUR[m];
     CLIPS[m](rig, u);

@@ -187,11 +187,12 @@ for (const [name, url] of stills) {
   await page.screenshot({ path: path.join(SHOTS, 'arena-reuse.png') });
   check('arena screenshot', true);
 
-  // all six clips render without errors
-  for (const m of ['idle', 'walk', 'thrust', 'smash', 'charge', 'hit']) {
+  // every registered clip renders without errors
+  const clipIds = await page.evaluate(async () => (await import('/lib/spec.js')).CLIP_DEFS.map(([m]) => m));
+  for (const m of clipIds) {
     await page.evaluate((mm) => { window.__setMotion(mm); window.__setTime(0.45); }, m);
   }
-  check('all clips render', true);
+  check('all clips render', clipIds.length === 18, `${clipIds.length} clips`);
   await page.close();
 }
 

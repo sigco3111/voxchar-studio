@@ -1,7 +1,7 @@
 // editor.js — voxel character maker UI. All character generation lives in
 // ../lib/voxchar.js + ../lib/spec.js; this file only binds UI to that library.
 import * as THREE from 'three';
-import { buildCharacter, CLIPS, poseIdle, poseWalk, poseHit, hitKnock, thrustLunge, chargeDash } from '../lib/voxchar.js';
+import { buildCharacter, CLIPS, LOOPING_CLIPS, poseIdle, poseWalk, poseHit, hitKnock, thrustLunge, chargeDash } from '../lib/voxchar.js';
 import {
   PRESETS, PART_DEFS, EXTRA_DEFS, CLIP_DEFS, ATTACK_CLIPS, PALETTE_KEYS, PALETTE_SWATCHES,
   normalizeSpec, cloneSpec, validateSpec, encodeSpec, decodeSpec, VOXEL_MODULES, withExtra, randomSpec,
@@ -76,6 +76,8 @@ function homeFor(i) {
 function placeAt(rig, x, z, faceY) {
   rig.root.position.set(x, 0, z);
   rig.root.rotation.y = faceY;
+  rig.root.rotation.x = 0;
+  rig.root.rotation.z = 0;
 }
 function homes() {
   for (let i = 0; i < slots.length; i++) {
@@ -153,7 +155,7 @@ function applySequence(t) {
 // ---------------------------------------------------------------------------
 // Preview mode: selected slot loops a chosen motion; the rest idle.
 let preview = { slot: 0, motion: 'idle' };
-const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9 };
+const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9, jump: 1.3, bow: 1.8, cast: 1.4, block: 1.6, greet: 1.6, die: 2.6 };
 
 function applyPreview(t) {
   homes();
@@ -161,8 +163,7 @@ function applyPreview(t) {
     const rig = rigs[i];
     if (i !== preview.slot) { poseIdle(rig, t + i * 1.7); continue; }
     const m = preview.motion;
-    if (m === 'idle') poseIdle(rig, t);
-    else if (m === 'walk') poseWalk(rig, t);
+    if (LOOPING_CLIPS.includes(m)) CLIPS[m](rig, t);
     else {
       const u = (t % MOTION_DUR[m]) / MOTION_DUR[m];
       CLIPS[m](rig, u);
