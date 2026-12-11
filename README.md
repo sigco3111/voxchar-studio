@@ -1,120 +1,161 @@
-# Voxchar Studio — 복셀 캐릭터 스튜디오
+# Voxchar Studio
 
-게임과 무관하게 범용으로 쓸 수 있는 코드 기반 복셀 캐릭터 스튜디오입니다. 기본 상자 파츠와 보유 복셀 파츠를 조립하고, 절차형 애니메이션으로 포즈를 잡습니다. 만든 캐릭터는 외형 코드로 **다른 게임에서도 그대로 불러와 쓸 수 있습니다**.
+복셀 캐릭터를 브라우저에서 조립하고, 모션과 효과를 확인한 뒤, 외형 코드를 복사해 다른 게임에서 다시 만드는 도구입니다. 외형 편집 화면과 캐릭터 생성 라이브러리가 분리되어 있어 게임 안에 스튜디오를 넣을 필요가 없습니다.
 
-- **스튜디오 (Pages)**: https://sigco3111.github.io/voxchar-studio/editor/
-- **재사용 예제 (Pages)**: https://sigco3111.github.io/voxchar-studio/examples/arena-reuse/
+[홈](https://sigco3111.github.io/voxchar-studio/) · [캐릭터 스튜디오](https://sigco3111.github.io/voxchar-studio/editor/) · [원소 마법](https://sigco3111.github.io/voxchar-studio/examples/arena-elements/) · [연습장](https://sigco3111.github.io/voxchar-studio/examples/arena-reuse/)
 
-> 이 저장소에 보유 복셀 모듈의 출처와 재사용 예제가 포함되어 있습니다.
+![캐릭터 스튜디오에서 물에 잠긴 파수꾼을 만든 화면](docs/screenshots/wrapup/studio.png)
 
-## 보유 복셀 파츠 359종
+## 목차
 
-머리 64 · 몸통 60 · 팔 33 · 다리 33 · 손 장비 93 · 방패 15 · 장식 61. 기존 옵션은 그대로입니다. 손 장비 93종에는 같은 모양의 재질 변형 12종이 포함됩니다. 치비 영웅 14인의 머리·몸통·팔·다리 세트와 치비 무기·모자·방패·장식도 포함합니다. 모든 파츠는 카테고리별 미리보기 선택기 하나에서 기본 파츠와 보유 복셀 파츠를 함께 고릅니다. 새 장식은 머리·등·허리·가슴에 하나씩 달 수 있습니다. 원본 색을 쓰는 파츠는 기존 팔레트 조절의 영향을 받지 않습니다. 각진 투구는 금속 색을 따라갑니다.
+- [사용 방법](#사용-방법)
+- [실제 실행 화면](#실제-실행-화면)
+- [구현된 시스템 상세](#구현된-시스템-상세)
+- [기술 상세](#기술-상세)
+- [로컬 설치와 실행](#로컬-설치와-실행)
+- [검증 상태](#검증-상태)
+- [알려진 한계](#알려진-한계)
+- [라이선스와 크레딧](#라이선스와-크레딧)
 
-- [파츠별 출처·라이선스와 보류 사유](docs/voxel-module-sources.md) · [CC BY 귀속 및 변경 내역](assets/licenses/VOXEL-ASSET-CREDITS.txt)
-- [복사해서 쓸 외형 코드 23개](docs/voxel-example-codes.txt)
-- [스튜디오 걷기](docs/screenshots/voxel/studio-walk.png) · [같은 코드로 연습장 걷기](docs/screenshots/voxel/arena-walk.png) · [내려치기](docs/screenshots/voxel/arena-smash.png) · [뒷모습](docs/screenshots/voxel/arena-rear.png)
+## 사용 방법
 
-[신규 룬 경비병](docs/screenshots/expansion-4/guard-walk.png) · [어인](docs/screenshots/expansion-4/fish-walk.png) · [해골](docs/screenshots/expansion-4/skeleton-walk.png) · [바시티 탐험가](docs/screenshots/expansion-4/varsity-walk.png)
+1. **캐릭터 스튜디오:** 슬롯을 골라 머리·복장·장비를 바꾸거나 `완전 랜덤` / `연관 랜덤`으로 새 조합을 만듭니다. 이 버튼들은 선택한 슬롯에 바로 적용됩니다. 기존 외형을 남기려면 먼저 다른 슬롯을 만들거나 코드를 복사하세요.
+2. **모션 확인:** 모션 버튼으로 캐릭터를 확인합니다. 슬롯 2개가 있으면 `전투 검증 시퀀스`로 두 캐릭터의 공격과 피격을 연달아 볼 수 있습니다.
+3. **재사용:** 외형 코드를 복사해 연습장의 `외형 코드 붙여넣기` 또는 원소 마법의 `외형 코드`에 넣고 불러옵니다. 프로젝트에서 먼저 시험할 수 있는 [외형 코드 예시](docs/voxel-example-codes.txt)도 있습니다.
+4. **효과 확인:** 연습장은 `3D 효과`를 켜고 목록에서 효과를 재생합니다. 원소 마법은 전체 주문에서 선택한 후 지면을 누르거나 `표적에 시전`을 누릅니다. `픽셀 효과 (244종)`은 별도 목록입니다.
 
-![보유 파츠를 입힌 폐광 경비대](docs/screenshots/voxel/studio-walk.png)
+## 실제 실행 화면
 
-## 구조 — 생성 코드와 편집 화면 분리
+공개 GitHub Pages를 실행해 직접 캡처했습니다. 아래 데스크톱 두 화면은 스튜디오에서 만든 같은 캐릭터를 별개 페이지에 외형 코드로 불러온 결과입니다.
 
-```
-lib/                 생성 코드 (게임이 가져가는 부분, UI 없음)
-  voxchar.js           파츠 빌더 + buildCharacter(spec) + 모션 클립 (three.js)
-  spec.js              스펙 스키마·프리셋·외형 코드 encode/decode (three.js 무의존)
-  voxel-module-*.js    보유 파츠 정의 및 메시·팔레트 데이터
-  voxel-modules.js     모델 데이터 로드·장착, 동기 실행/별도 다운로드 없음
-editor/              편집 화면 (lib를 소비하는 하나의 클라이언트)
-  index.html, editor.js, scene.js
-examples/
-  arena-reuse/         재사용 검증 예제: 스튜디오와 별개의 장면에서
-                       외형 코드를 실제로 불러와 캐릭터 생성
-vendor/              three.module.js, Galmuri 폰트 (OFL)
-assets/audio/        UI 효과음 — Kenney UI Audio (CC0, 게임 에셋 라이브러리 수록분)
-capture/             헤드리스 검증·스크린샷 하네스 (puppeteer-core)
-docs/screenshots/    README용 실제 화면
-```
+| 연습장: 외형 코드로 재생성 | 원소 마법: 같은 캐릭터로 표적 시전 |
+| --- | --- |
+| ![연습장에 불러온 물에 잠긴 파수꾼](docs/screenshots/wrapup/training-ground.png) | ![원소 마법에서 수정 표적에 시전하는 물에 잠긴 파수꾼](docs/screenshots/wrapup/elements.png) |
 
-게임에서는 `lib/` 전체와 three.js가 필요합니다. 에디터와 예제는 둘 다 그 위의 소비자입니다.
+[원소 마법 390px 모바일 화면](docs/screenshots/wrapup/elements-mobile.png)
 
-## 실행 (로컬)
+## 구현된 시스템 상세
 
-```bash
-python3 -m http.server 8000
-# http://localhost:8000/editor/            스튜디오
-# http://localhost:8000/examples/arena-reuse/  재사용 예제
-```
+### 슬롯, 파츠 및 체형
 
-정적 서버면 충분합니다(file:// 는 ES 모듈 제한으로 안 열림).
+- 첫 실행은 민병대원과 종탑 파수꾼으로 시작합니다. 슬롯을 추가·삭제하거나 이름을 변경할 수 있으며, 외형 편집은 선택 슬롯에 저장됩니다.
+- 기본 선택지와 보유 모델은 같은 카테고리의 썸네일 선택기에서 고릅니다. 아래 표의 359종은 보유 복셀 모듈 수로, 기본 생성 파츠와는 별도입니다.
 
-## 스튜디오 기능
+| 머리 | 몸통 | 팔 | 다리 | 손 장비 | 방패 | 장식 | 합계 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 60 | 33 | 33 | 93 | 15 | 61 | 359 |
 
-- 캐릭터 슬롯: 추가·삭제·이름 변경, 브라우저 로컬 저장소에 자동 저장
-- 기본 파츠 + 보유 복셀 파츠. 미리보기 썸네일 선택기로 통일된 파츠 선택. 기본 장식은 복수 선택, 보유 장식은 머리·등·허리·가슴에 한 개씩 장착.
-- 팔레트 11슬롯, 키(×0.7–1.6)·폭 슬라이더
-- 공격 모션 지정(찌르기/내려치기/돌진/활 쏘기/마법 시전/베기/올려치기/투척/회전 베기/방패 강타/발차기 11종) + 전 모션 미리보기(대기/걷기/달리기/점프/찌르기/내려치기/돌진/활 쏘기/마법 시전/베기/올려치기/투척/회전 베기/방패 강타/발차기/방어/피격/쓰러지기/절하기/인사/응원/춤/비틀거리기/잠들기 24종)
-- 전투 검증 시퀀스: 슬롯 1 vs 2가 걸어 들어와 공격→피격→돌진→피격 (결정적, 6.4초)
-- **외형 코드**: base64url(JSON) 문자열로 발급·복사·붙여넣기. 이름·체형·공격 모션까지 포함
-- 현재 화면 PNG 저장, UI 효과음(CC0) 온/오프
+- 손 장비에는 같은 모양의 재질 변형 12종이 포함됩니다. 기본 장식은 여러 개를 고를 수 있고, 모델 장식은 머리·등·허리·가슴 소켓마다 하나씩입니다. 같은 소켓의 장식을 고르면 이전 장식을 바꿉니다.
+- 색은 팔레트 11개 슬롯으로 관리합니다. 일부 가져온 파츠는 원본 색을 유지하고, 각진 투구처럼 스튜디오 팔레트를 쓰는 파츠도 있습니다. 키와 폭 UI는 각각 `0.70~1.60`, 간격은 `0.01`입니다.
 
-| 민병대원 프리셋 | 종탑 파수꾼 프리셋 | 전투 검증 |
+### 두 가지 랜덤 생성
+
+| 방식 | 파츠 선택 | 색·장식 |
 | --- | --- | --- |
-| ![민병대원](docs/screenshots/preset-militia.png) | ![종탑 파수꾼](docs/screenshots/preset-watcher.png) | ![전투](docs/screenshots/seq-attack.png) |
+| 완전 랜덤 | 카테고리별 전체 후보에서 선택 | 팔레트를 생성하고 장식은 최대 3개. 가져온 장식끼리 같은 소켓을 중복 사용하지 않음 |
+| 연관 랜덤 | 먼저 테마를 고른 후 머리·몸통·다리·팔·무기·방패를 테마 후보에서 선택 | 테마의 장식 조합과 색 후보를 사용. 지정되지 않은 색은 공통 랜덤 팔레트를 유지 |
 
-## 게임에서 재사용하기
+두 방식 모두 체형과 공격 모션을 선택하고 기존 슬롯 ID는 유지합니다. 랜덤 시드를 외형 코드에 담는 대신 완성된 파츠·팔레트 값을 담으므로, 코드로 불러올 때는 다시 추첨하지 않습니다.
 
-이 저장소의 `lib/` 전체를 프로젝트에 복사하고 three.js를 준비하세요. 신규 ID를 포함한 코드는 이 모듈이 없는 기존 공개판에서 지원되지 않습니다. 기존 기본 파츠 코드 형식(v1)은 유지했습니다.
+### 모션과 전투 검증
+
+- 대기·걷기·달리기와 공격·피격·인사 등 모션 24종을 미리 봅니다. 그중 찌르기, 내려치기, 돌진, 활 쏘기, 마법 시전, 베기, 올려치기, 투척, 회전 베기, 방패 강타, 발차기 11종을 캐릭터의 공격 모션으로 지정할 수 있습니다.
+- 전투 검증은 앞 두 슬롯이 접근하고, 순서대로 공격·피격·돌진을 보여 주는 6.4초 시퀀스입니다. 전투 AI나 체력·대미지 판정이 아니라 모션과 효과를 함께 보는 미리보기입니다.
+- 스튜디오의 `이미지 저장 (PNG)`은 UI 없이 렌더 캔버스만 저장합니다. 버튼 효과음은 화면에서 끌 수 있습니다.
+
+### 효과 미리보기
+
+| 화면 | 효과 | 작동 방식 |
+| --- | --- | --- |
+| 캐릭터 스튜디오 | PixelFX 244종 | 베기·피격·착지의 짧은 자동 효과와 별개로, 접이식 목록에서 카탈로그 효과를 캐릭터에 재생 |
+| 연습장 | Effekseer 33종 | `3D 효과`를 켤 때 런타임을 로드. 베기·피격·방어 모션에 연결된 효과를 보거나 33종을 개별 재생 |
+| 원소 마법 | Ultra Elements 39종, PixelFX 244종 | 주문 목록은 지면 또는 수정 표적에 시전. 픽셀 목록은 별도로 열며 표적형은 수정, 근접·버프형은 캐릭터 쪽에 재생 |
+
+316종은 서로 다른 세 목록 `244 + 33 + 39`의 합계입니다. 원소 마법의 PixelFX는 스튜디오 목록을 재사용하므로 다시 세지 않습니다. [효과 목록 및 설명](docs/effect-inventory.md)
+
+## 기술 상세
+
+### 파일과 실행 환경
+
+| 위치 | 역할 |
+| --- | --- |
+| `lib/spec.js` | 프리셋, 파츠·팔레트 스키마, 랜덤·테마 규칙, 정규화·검증, 외형 코드 변환. Three.js에 의존하지 않음 |
+| `lib/voxchar.js` | 파츠를 조립하고 애니메이션 가능한 리그와 절차형 모션 클립을 생성 |
+| `lib/voxel-modules.js`, `lib/voxel-module-*.js` | 가져온 모델의 정의와 메시 데이터, 재질·장착 처리 |
+| `editor/` | 편집·저장·미리보기, 전투 시퀀스, PNG 내보내기와 스튜디오 장면 |
+| `examples/arena-reuse/` | 동일 라이브러리와 코드를 별도 장면에서 사용. Effekseer 효과 연동 |
+| `examples/arena-elements/` | 주문 타이밍·표적·효과를 처리하는 별도 WebGL2 장면 |
+| `capture/` | Chrome/Puppeteer 기반 확인 스크립트 |
+
+HTML·CSS·JavaScript ES 모듈로 동작하며 배포에 번들링 서버가 필요하지 않습니다. 스튜디오와 연습장은 저장소에 포함된 Three.js r160, 원소 마법은 별도로 포함된 Three.js 0.186.1을 사용합니다. Effekseer 런타임은 1.80.8입니다. 실행 페이지는 GitHub Pages에 있습니다.
+
+### 외형 코드 v1과 브라우저 저장
+
+- 외형 코드는 UTF-8 JSON을 패딩 없는 base64url 문자열로 인코딩합니다. 암호화 형식이 아니므로 비공개 정보는 이름에 넣지 마세요.
+- 필수 키 `v`, `p`, `c`는 스키마 버전, 파츠, 팔레트입니다. 이름(`n`), 기본값과 다른 키(`s`)와 폭(`w`), 유효한 공격 모션(`a`)은 필요할 때 포함합니다. 슬롯 ID·현재 장면·카메라·재생 상태는 외형 코드에 담지 않습니다.
+- 디코더는 버전, 필드 타입, 색상의 6자리 16진수 형식과 파츠 ID를 확인합니다. 새 모듈을 사용한 코드는 같은 모듈이 없는 예전 라이브러리에서 불러올 수 없습니다.
+- 슬롯 목록은 브라우저 `localStorage`의 `voxchar-studio:v1`에 JSON으로 저장합니다. 브라우저나 기기를 바꿀 때는 외형 코드를 복사해 이동합니다. 서버 동기화나 로그인이 필요하지 않습니다.
+
+### 캐릭터 조립, 모션, 렌더링
+
+- `buildCharacter(spec)`은 Three.js 그룹 아래 몸·머리·팔·다리의 피벗을 구성합니다. 기본 파츠는 코드로 생성하고, 보유 파츠는 라이브러리의 메시와 팔레트를 사용합니다. 장식 소켓에 맞는 피벗에 장착하므로 모션을 재생해도 같이 움직입니다.
+- 모션은 리그의 피벗 위치·회전을 코드로 계산합니다. 예를 들어 `walk`는 초 단위 시간을 받는 루프, `thrust`는 `0~1`의 진행도를 받는 공격 포즈입니다. 스튜디오 미리보기는 공격 클립별 재생 시간을 진행도로 바꿔 반복합니다.
+- 스튜디오는 원근 카메라와 PCF 그림자를 사용하고, 캔버스의 PNG 변환을 위해 렌더 버퍼를 보존합니다. 기본 연습장은 장면 가운데를 기준으로 카메라 방위각과 고도를 계산합니다. 원소 마법은 데스크톱/좁은 화면 크기에 맞춘 고정 프레이밍으로 시작합니다.
+
+### 원소 마법의 시전 흐름
+
+1. 버튼은 수정 좌표를, 캔버스 클릭은 포인터 좌표를 정규화해 3D 장면에서 찾은 지면 좌표를 사용합니다.
+2. 준비된 주문을 시전할 때 캐릭터가 표적을 바라보도록 돌리고, 손에서 발사하는 시점에 효과 시작 좌표를 계산합니다. 준비·시전 중 입력이 겹치면 새 시전을 막습니다.
+3. 렌더링은 WebGL2와 `EXT_color_buffer_float`가 필요합니다. 지원되지 않는 환경에는 기본 연습장을 안내합니다. 픽셀 카탈로그는 펼칠 때 불러옵니다.
+
+### 게임 프로젝트에서 재사용하기
+
+`lib/` 전체를 복사하고 프로젝트에서 `three` 모듈을 해석할 수 있게 설정합니다. 스튜디오나 예제 HTML은 가져오지 않아도 됩니다.
 
 ```js
 import { buildCharacter, CLIPS } from './lib/voxchar.js';
 import { decodeSpec, normalizeSpec } from './lib/spec.js';
 
-const spec = normalizeSpec(decodeSpec(외형_코드));   // 스튜디오에서 발급
-const rig = buildCharacter(spec);                     // three.js Group 포함
+const spec = normalizeSpec(decodeSpec(appearanceCode));
+const rig = buildCharacter(spec);
 scene.add(rig.root);
 
-// 매 프레임: 클립으로 포즈 (idle/walk/thrust/smash/charge/hit)
-CLIPS.walk(rig, t);          // idle·walk는 시간 t(초) 기반 루프
-CLIPS.thrust(rig, u);        // 공격·피격은 클립 진행도 u(0~1) 기반
+// 렌더 루프에서 아래 중 현재 재생할 동작 하나를 호출합니다.
+CLIPS.walk(rig, elapsedSeconds);
+// CLIPS.thrust(rig, progress); // 0~1
 ```
 
-실제 동작 예시는 `examples/arena-reuse/` (스튜디오와 별개의 연습장 장면에서 코드로 캐릭터를 불러옴)에 있습니다. URL에 `?code=...` 를 붙여 바로 확인할 수도 있습니다.
+## 로컬 설치와 실행
 
-![재사용 예제](docs/screenshots/arena-reuse.png)
-
-## 검증
+저장소 루트에서 정적 서버를 실행합니다. `file://`로 직접 열면 ES 모듈 제한으로 작동하지 않습니다.
 
 ```bash
-npm install        # puppeteer-core (시스템 Chrome 사용)
-npm run verify     # 기존 24개 동작 확인
-npm run verify:voxel # 보유 파츠 및 별도 연습장 확인
+python3 -m http.server 8000
 ```
 
-헤드리스 Chrome으로 24개 항목을 검증합니다: 에디터 로드, 프리셋 슬롯, UI 파츠 변경, 슬롯 추가, 코드 발급, 로컬 저장소 유지, 프리셋·전투 스틸 캡처, **예제에서 에디터 발급 코드 불러오기(이름·파츠·팔레트 일치)**, 코드 왕복 변환 일치, 24개 모션 렌더. 마지막 실행: 24/24 통과.
+`http://localhost:8000/`에서 세 화면을 선택할 수 있습니다. 자동 확인이 필요하면 시스템 Chrome을 준비한 뒤 실행합니다.
 
-보유 파츠 검증은 [결과 JSON](docs/voxel-verification.json)에 기록했습니다. 359종의 메시 장착과 24개 동작의 각 21개 지점(총 180,936포즈), 외형 코드 15종(기존 9종 포함)의 재인코딩 일치, 스튜디오와 연습장 간 23개 조합의 코드 일치, 신규 대표 조합 8종의 걷기·베기 동작 렌더를 확인했습니다. 모든 파츠 조합의 물리 충돌, 활 쏘기의 화살 발사 연출(동작만 구현), 실제 iPhone 입력은 검증 범위가 아닙니다.
+```bash
+npm install
+npm run verify
+npm run verify:voxel
+npm run verify:effects
+```
 
-검증 모드(캡처) URL: `editor/?capture=1&mode=preview&slot=0&motion=walk&solo=1`,
-`?capture=1&mode=seq&t=2.95` 등. `window.__setTime/__setPreview/__setCam/__getCode/__loadCode` 훅 제공.
+## 검증 상태
 
-## 사용한 보유 에셋 (게임 에셋 라이브러리)
+- **공개판 확인(2026-12-11, `54be76e`):** 네 페이지 열기, 스튜디오 연관 랜덤 및 새로고침 후 슬롯 유지, 같은 외형 코드의 연습장·원소 마법 적용, 연습장 PC 드래그 회전, 원소 마법 39종 선택 목록 및 화염구 시전 입력을 확인했습니다. 모바일은 390px 에뮬레이션에서 두 연습장의 레이아웃을 확인했습니다.
+- **저장소의 검증 기록:** [복셀 검증 JSON](docs/voxel-verification.json)에 359종의 메시와 24개 모션 × 21지점(180,936포즈), 외형 코드 재인코딩 23종과 대표 조합 렌더 기록이 있습니다. 모든 파츠 조합을 전수 검사한 수치는 아닙니다.
+- **이번 로컬 재실행:** `verify:voxel`은 359종/180,936포즈 항목을 통과한 로그를 확인했습니다. `verify:effects`는 PixelFX 244종의 픽셀 출력, Effekseer 33종의 등록 및 일부 렌더·깊이·폭 제한 테스트를 통과한 로그를 확인했습니다. 두 실행의 전체 완료는 확인하지 못했습니다. `verify`는 이번 Chrome 환경에서 첫 스튜디오 준비 대기 시간 초과로 전체 완료를 확인하지 못했습니다.
 
-- **Galmuri 비트맵 한글 폰트** (Galmuri9·Galmuri11, OFL) — UI 폰트. `assets-ui-icons` 수록분
-- **Kenney UI Audio** (CC0) — 버튼 효과음 3종. `assets-audio` 수록분, 라이선스: `assets/audio/KENNEY-LICENSE.txt`
+## 알려진 한계
 
-기본 캐릭터·장면은 코드 생성입니다. 선택 파츠 359종은 [별도 출처 표](docs/voxel-module-sources.md)에서 확인할 수 있습니다.
+- 이 문서가 확인한 공개판의 원소 마법은 고정 시점입니다. 기본 연습장은 PC 드래그 회전만 지원합니다. 두 연습장에 카메라 휠 확대·축소나 핀치 줌은 없습니다.
+- 모바일 실제 기기의 Safari·터치·다운로드, 사용 가능한 모든 GPU에서의 효과 재생, 모든 파츠 조합의 메시 간 충돌은 확인하지 않았습니다. 390px 화면 에뮬레이션은 실기기 검증이 아닙니다.
+- 기본 활 쏘기 모션은 자세 미리보기입니다. 픽셀 효과 카탈로그에는 별도의 화살 효과가 있습니다.
 
-## 모션 효과 (VFX)
+## 라이선스와 크레딧
 
-- 편집기: 베기·피격·착지에 PixelFX를 자동으로 표시합니다. "PixelFX 전체 효과"를 펼치면 21개 분류에서 244종을 골라 현재 캐릭터로 재생할 수 있습니다. 픽셀 효과를 켠 상태의 PNG에는 보이는 효과가 포함됩니다.
-- 기본 연습장: "3D 효과"를 켜면 Effekseer가 로드됩니다. 베기/피격의 스파크와 막기의 보호막은 그대로이며, 목록에서 33종을 개별 재생할 수 있습니다. WebGL2 필요.
-- [원소 마법 연습장](examples/arena-elements/): 같은 외형 코드를 붙여넣거나 주소의 `?code=…`로 불러오고 전체 목록에서 화염구·낙뢰·빙결창을 포함한 주문 39종을 골라 시전할 수 있습니다. 별도 Three.js 0.186.1과 WebGL2/`EXT_color_buffer_float`가 필요합니다. 첫 시전 전에 해당 주문을 준비합니다. 처음 방문하면 준비 진행률을 표시합니다. `픽셀 효과 (244종)`을 펼치면 별도 목록이 불러와집니다. 표적형 효과는 수정에서, 근접·버프형 효과는 시전자 쪽에서 재생됩니다.
+Voxchar Studio 코드: [MIT](LICENSE). Three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio: [CC0](assets/audio/KENNEY-LICENSE.txt).
 
-외형 코드 v1과 캐릭터 생성 라이브러리는 변경하지 않습니다. [전체 효과 목록과 주문 설명](docs/effect-inventory.md) · [이펙트 출처 및 라이선스](assets/vfx/CREDITS.md)
-
-## 라이선스
-
-코드: MIT ([LICENSE](LICENSE)). three.js: [MIT](vendor/THREE-LICENSE.txt). Galmuri 폰트: [OFL 1.1](vendor/Galmuri-OFL.md). Kenney UI Audio와 대부분의 보유 복셀 파츠: CC0. John B. Marine의 Voxel Character Starter Pack 파츠는 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)이며, 정적 VOX 모델을 분리·재배치했습니다. The Lost Storm에서 가져온 투구 6종은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. [에셋 크레디트](assets/licenses/VOXEL-ASSET-CREDITS.txt).
+보유 복셀 파츠는 [파츠별 출처·라이선스](docs/voxel-module-sources.md)와 [귀속·변경 내역](assets/licenses/VOXEL-ASSET-CREDITS.txt)을 확인하세요. John B. Marine의 일부 복셀 캐릭터 파츠는 CC BY 3.0, The Lost Storm의 투구는 CC BY 4.0입니다. 가져온 효과의 원작자, 런타임·샘플별 라이선스, 변경 내역은 [효과 크레디트](assets/vfx/CREDITS.md)에 따로 적었습니다.
