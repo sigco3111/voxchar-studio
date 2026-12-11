@@ -1,0 +1,21 @@
+.arena-camera-surface { display:block; touch-action:none; }
+.arena-camera-surface:focus-visible { outline:2px solid var(--arena-camera-accent); outline-offset:-3px; }
+.arena-camera-tools {
+  position:absolute; top:10px; left:10px; z-index:2; max-width:calc(100% - 20px);
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  color:var(--arena-camera-text); pointer-events:none;
+}
+.arena-camera-tools button, .arena-camera-hint {
+  background:var(--arena-camera-bg); color:inherit; border:1px solid var(--arena-camera-border);
+  border-radius:4px; font:inherit; font-size:11px;
+}
+.arena-camera-tools button { padding:6px 10px; min-height:44px; cursor:pointer; pointer-events:auto; }
+.arena-camera-tools button:hover { border-color:var(--arena-camera-accent); }
+.arena-camera-tools button:focus-visible { outline:2px solid var(--arena-camera-accent); outline-offset:2px; }
+.arena-camera-hint { padding:4px 8px; line-height:1.45; }
+.arena-camera-touch { display:none; }
+@media (pointer:coarse) {
+  .arena-camera-mouse { display:none; }
+  .arena-camera-touch { display:inline; }
+}
+.capture .arena-camera-tools { display:none; }

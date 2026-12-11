@@ -3,6 +3,7 @@
 // (?preset=militia|watcher), spawns it in a training-ground scene that shares
 // no code with the editor, and cycles its motion clips.
 import * as THREE from 'three';
+import { bindArenaCamera, orbitPosition } from '../shared/arena-camera.js';
 import { arenaEffectCatalog, makeArenaVfx } from './effekseer-vfx.js';
 import { buildCharacter, CLIPS, LOOPING_CLIPS, poseIdle, hitKnock, thrustLunge, chargeDash } from '../../lib/voxchar.js';
 import { PRESETS, CLIP_DEFS, normalizeSpec, cloneSpec, encodeSpec, decodeSpec } from '../../lib/spec.js';
@@ -34,7 +35,8 @@ function resize() {
 resize();
 function applyCamera() {
   const { az, el, dist, ty } = camState;
-  camera.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
+  const [x, y, z] = orbitPosition(az, el, dist);
+  camera.position.set(x, ty + y, z);
   camera.lookAt(0, ty, 0);
 }
 applyCamera();
@@ -264,15 +266,14 @@ if (captureMode) {
   document.fonts.ready.then(() => { window.__ready = true; });
   requestAnimationFrame(frame);
 
-  let drag = null;
-  renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, az: camState.az, el: camState.el }; });
-  addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    camState.az = drag.az - (e.clientX - drag.x) * 0.006;
-    camState.el = Math.max(0.06, Math.min(1.2, drag.el + (e.clientY - drag.y) * 0.005));
-    applyCamera();
+  const canvas = renderer.domElement;
+  canvas.classList.add('arena-camera-surface');
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', '연습장 카메라: 방향키로 회전, 더하기와 빼기로 확대 및 축소');
+  bindArenaCamera(canvas, $('#camera-reset'), {
+    defaults: () => ({ az: 0.35, el: 0.3, dist: 5.2 }),
+    apply: ({ az, el, dist }) => { Object.assign(camState, { az, el, dist }); applyCamera(); },
   });
-  addEventListener('pointerup', () => { drag = null; });
 }
 
 addEventListener('resize', resize);

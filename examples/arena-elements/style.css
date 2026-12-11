@@ -1,7 +1,7 @@
 @font-face{font-family:Galmuri;src:url('../../vendor/Galmuri11.woff2') format('woff2');font-display:swap}
 :root{color-scheme:dark;font:14px/1.55 Galmuri,monospace;color:#e6e3ef;background:#171724}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{display:grid;grid-template-columns:minmax(0,1fr) 310px}
-.view{position:relative;overflow:hidden;min-height:0;background:#1b1b2c}.view canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.view{--arena-camera-bg:#211e31;--arena-camera-text:#efe8f6;--arena-camera-border:#5d4b73;--arena-camera-accent:#fad3a2;position:relative;overflow:hidden;min-height:0;background:#1b1b2c}.view canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
 .panel{padding:18px;background:#171724;border-left:1px solid #483b54;overflow:auto}.panel p{margin:0 0 12px}
 .panel{--studio-track:#211e31;--studio-thumb:#7d6898;--studio-thumb-hover:#a38cbd;--studio-nav-bg:#211e31;--studio-nav-border:#564667;--studio-nav-text:#ded0ed;--studio-nav-accent:#f3d29f}
 a{color:#c5afe4;text-underline-offset:2px}

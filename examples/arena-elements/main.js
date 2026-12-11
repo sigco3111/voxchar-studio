@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { bindArenaCamera, orbitFromOffset, orbitPosition } from '../shared/arena-camera.js';
 import { buildCharacter, CLIPS } from '../../lib/voxchar.js';
 import { PRESETS, cloneSpec, normalizeSpec, validateSpec, decodeSpec, encodeSpec } from '../../lib/spec.js';
 import { cuePoint, motionCues } from '../../effects/cues.js';
@@ -9,6 +10,7 @@ const spellLabelOverrides = { Thunderstrike: '낙뢰', 'Glacial Spike': '빙결�
 const $ = id => document.getElementById(id);
 const canvas = $('view'), status = msg => { $('status').textContent = msg; };
 const params = new URLSearchParams(location.search), capture = params.get('capture') === '1';
+if (capture) document.body.classList.add('capture');
 const target = new THREE.Vector3(2.2, 0.95, -0.35);
 const point = new THREE.Vector3();
 const positions = new THREE.Vector3(-1.9, 0, 1.0);
@@ -79,12 +81,29 @@ async function start() {
   Q.msaa = 0;
   camera = new THREE.PerspectiveCamera(39, 1, 0.1, 120);
   const aim = new THREE.Vector3(0.1, 0.65, 0.1);
+  const defaultOrbit = () => {
+    const compact = canvas.clientWidth / canvas.clientHeight < 1.15;
+    return orbitFromOffset((compact ? 0.5 : 0.3) - aim.x, (compact ? 4.7 : 3.2) - aim.y, (compact ? 12.2 : 7.75) - aim.z);
+  };
+  const refreshCamera = bindArenaCamera(canvas, $('camera-reset'), {
+    defaults: defaultOrbit,
+    elevation: [0.10, 1.12],
+    apply({ az, el, dist }) {
+      const [x, y, z] = orbitPosition(az, el, dist);
+      camera.position.set(aim.x + x, aim.y + y, aim.z + z);
+      camera.lookAt(aim);
+      camera.updateMatrixWorld(); // Picking can run before the next render.
+    },
+    onTap({ x, y }, rect) {
+      if (!elements || graphicsLost) return;
+      const hit = elements.pick((x - rect.left) / rect.width * 2 - 1, 1 - (y - rect.top) / rect.height * 2);
+      if (hit) castAt(hit.point);
+    },
+  });
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
-    const compact = width / height < 1.15;
-    camera.position.set(compact ? 0.5 : 0.3, compact ? 4.7 : 3.2, compact ? 12.2 : 7.75);
-    camera.lookAt(aim);
+    refreshCamera();
     elements.setSize(width, height, Math.min(devicePixelRatio, 1.25) * Q.resolution);
   }
   elements = await createElements({ renderer, camera, sky: 'dusk', onProgress: p => status(`연습장 준비 중… ${Math.round(p * 100)}%`) });
@@ -192,11 +211,6 @@ async function start() {
     try { const spec = loadCharacter($('code').value); clearEffects(); status(`외형 적용 완료: ${spec.name}`); }
     catch (error) { status(`외형 코드 확인: ${error.message}`); }
   };
-  canvas.addEventListener('click', e => {
-    const rect = canvas.getBoundingClientRect();
-    const hit = elements.pick((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2);
-    if (hit) castAt(hit.point);
-  });
   frame(0.016);
   if (capture) {
     window.__step = (frames = 1) => { for (let i = 0; i < frames; i++) frame(1 / 60); return castCount; };

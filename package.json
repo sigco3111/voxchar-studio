@@ -8,7 +8,8 @@
     "start": "python3 -m http.server 8000",
     "verify": "node capture/capture.js",
     "verify:effects": "node capture/verify-effects.js",
-    "verify:voxel": "node capture/verify-voxel-modules.js"
+    "verify:voxel": "node capture/verify-voxel-modules.js",
+    "verify:camera": "node capture/verify-arena-camera.js"
   },
   "devDependencies": {
     "meshoptimizer": "0.24.0",

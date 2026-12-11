@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원소 마법 연습장 · Voxchar Studio</title>
 <link rel="stylesheet" href="../../styles/studio-ui.css">
+<link rel="stylesheet" href="../shared/arena-camera.css">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main class="view" aria-label="원소 마법 장면"><canvas id="view"></canvas></main>
+<main class="view" aria-label="원소 마법 장면">
+  <canvas id="view" class="arena-camera-surface" tabindex="0" aria-label="원소 마법 카메라: 방향키로 회전, 더하기와 빼기로 확대 및 축소"></canvas>
+<div class="arena-camera-tools">
+  <button id="camera-reset" type="button" disabled>기본 시점</button>
+  <p class="arena-camera-hint" aria-hidden="true"><span class="arena-camera-mouse">드래그 회전 · 휠 확대/축소</span><span class="arena-camera-touch">한 손가락 회전 · 두 손가락 확대/축소</span></p>
+</div>
+</main>
 <aside class="panel studio-scroll">
   <header>
     <nav class="studio-nav" aria-label="Voxchar Studio 메뉴">
