@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "스물여덟 번째 밤 복셀 캐릭터 제작기 — 생성 코드(lib)와 편집 화면(editor) 분리, 재사용 예제 포함",
+  "description": "Voxchar Studio — 범용 복셀 캐릭터 제작기. 생성 코드(lib)와 편집 화면(editor) 분리, 재사용 예제 포함",
   "scripts": {
     "start": "python3 -m http.server 8000",
     "verify": "node capture/capture.js",

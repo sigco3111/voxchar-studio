@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>스물여덟 번째 밤 — 복셀 캐릭터 제작기</title>
+<title>Voxchar Studio — 복셀 캐릭터 제작기</title>
 <style>
   @font-face { font-family: 'Galmuri11'; src: url('../vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
   @font-face { font-family: 'Galmuri9'; src: url('../vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
@@ -25,6 +25,14 @@
   button { font-family: 'Galmuri11', monospace; cursor: pointer; }
   .library-select { width: 100%; display: block; padding: 4px 6px; margin: 3px 0 6px; background: #202c36; border: 1px solid #39574f; color: #b5d9c4; font: 11px 'Galmuri11', monospace; }
   .library-select:focus-visible { outline: 2px solid #c9a44a; }
+  /* The visible control is the thumbnail picker; the native select stays in
+     the DOM for keyboard/screen-reader access and the test harness, but is
+     taken out of the visual flow. */
+  .picker .library-select {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+    white-space: nowrap; border: 0;
+  }
   .picker-current {
     display: flex; align-items: center; gap: 8px; width: 100%; margin: 3px 0 4px;
     background: #232b3c; border: 1px solid #37415a; color: #dfe6ef;
@@ -96,7 +104,7 @@
 <body>
 <div id="app"></div>
 <div id="panel">
-  <h1>스물여덟 번째 밤</h1>
+  <h1>Voxchar Studio</h1>
   <div class="sub">복셀 캐릭터 제작기 · 보유 복셀 모듈 미리보기</div>
 
   <div class="lbl">캐릭터 슬롯</div>

@@ -1,6 +1,6 @@
 # 보유 복셀 파츠 출처와 라이선스
 
-2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 = 등록 선택지 127종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차 확장(아래 별도 절)은 같은 날 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
+2026-12-11 기준. Voxchar Studio `836f73a`를 바탕으로 만든 복셀 파츠 확장판. 라이브러리 색인 `715e595`(2,766팩)에서 후보를 고르고 ZIP/GLB 실물을 확인했다. 새 모듈 전부 CC0 1.0. 원본 작성자·파일·변경 사항은 아래에 기록했다. **새 파츠는 1차 65종 + 2차 62종 + 3차 28종 = 등록 선택지 155종이며, 1차의 12종은 동일한 손 장비 모양의 재질 변형이다.** 2차·3차 확장(아래 별도 절)은 사용자 추가 요청으로 진행했다. 왼팔·오른팔 세트와 왼다리·오른다리 세트는 각각 한 종으로 셌다.
 
 | 코드 | 출처·권리 확인 | 추가 |
 | --- | --- | ---: |
@@ -16,10 +16,10 @@
 - **Kenney Voxel Pack**: [실제 2D 타일과 스프라이트](https://kenney.nl/assets/voxel-pack). 이번 3D 관절에 장착할 메시가 없다.
 - **Voxel Low Poly Hybrid Cave Pack**: [원본](https://opengameart.org/content/voxel-low-poly-hybrid-cave-pack)은 동굴 환경 중심. 잘 맞는 착용물 없음.
 - **Modular RPG Characters / Ultimate Modular Men · Women / LowPoly Medieval Weapons / KayKit 기사 투구 샘플**: 기존 복셀 실루엣과 우선순위가 다르다. 특히 몸/옷은 외부 뼈대·스킨 웨이트를 별도로 맞춰야 하고, 앞선 KayKit 투구는 턱 가리개·둥근 면이 도드라졌다. 이번 묶음에는 일부러 추가하지 않았다.
-- **Cube World Kit**: 기존 인간 캐릭터의 메시에는 관절 경계를 가로지르는 트라이앵글이 있어 통째로 자르지 않았다. 동물·배경·건물·보석 광석 등은 착용 슬롯 용도 아님. 해골 기사 투구의 분리된 큰 깃털과 어깨 조각은 크기·접촉 때문에 보류.
-- **Medieval Theme Voxels**: 363개 중 대부분은 지형·상점·가구·환경 장식이다. 중복 색만 다른 책/두루마리, 평면 표식과 벽걸이 광원, 장착하면 어색한 작업 소품은 늘리지 않았다. 활은 외형만 추가했고 화살·당기기/발사 모션은 제외했다.
-- **Voxel Dungeon Kit**: 무료분으로 확인한 보유 사본에서 작은 부속물만 골랐다. 세트피스, 소품 무더기, 중복 보석/소품, 유료분은 제외했다.
-- **Voxel Chibi Adventurers**: 1차에는 보유 색인에 없어 보류했으나, 2차에서 무료 CC0판 ZIP을 확보해 48종을 추가했다(아래 2차 확장 절 참고).
+- **Cube World Kit**: 기존 인간 캐릭터의 메시에는 관절 경계를 가로지르는 트라이앵글이 있어 통째로 자르지 않았다. 동물·배경·건물·보석 광석 등은 착용 슬롯 용도 아님. 해골 기사 투구의 분리된 큰 깃털과 어깨 조각은 크기·접촉 때문에 보류. 3차에서 미사용분을 다시 확인: `Hedgehog`는 네발 동물이라 인간형 팔·다리 관절에 대응하지 않고, `Tools` 16종은 전부 등록됨. 신규 채택 없음.
+- **Medieval Theme Voxels**: 363개 중 대부분은 지형·상점·가구·환경 장식이다. 중복 색만 다른 책/두루마리, 평면 표식과 벽걸이 광원, 장착하면 어색한 작업 소품은 늘리지 않았다. 활은 외형만 추가했고 화살·당기기/발사 모션은 제외했다. 3차에서 363종 이름을 다시 훑어 착용 가능 후보만 추림: 채택은 `Decoration - Table - Mug`(맥주 잔) 1종. `Goblin Idol`(14×14×40의 큰 토템 조각), `Resource - Ingot`(광물 덩어리), `Weapon - Arrow`(단독 장착 위치가 애매), `Potion - Container/Contents`(던전 킷 물약 4종과 용도 중복), 횃불 변형 2종(`Light - Short/Tall Torch`, 기존 횃불과 중복), `Decoration - Armor Stand`(진열대 포함 소품)는 제외.
+- **Voxel Dungeon Kit**: 무료분으로 확인한 보유 사본에서 작은 부속물만 골랐다. 세트피스, 소품 무더기, 중복 보석/소품, 유료분은 제외했다. 3차에서 GLB 139종을 다시 훑어 `goblet`(성배)·`idol`(던전 우상) 2종을 추가. `armor_stand`(갑옷+거치대 일체형이라 관절 분리 불가), `torch_standing`/`candelabra`(세움 조명), `coin_pile`/`gold_bars`/`gem_pile`(바닥 소품), 가구·벽·바닥·함정 등 나머지는 착용물이 아니어서 제외.
+- **Voxel Chibi Adventurers**: 1차에는 보유 색인에 없어 보류했으나, 2차에서 무료 CC0판 ZIP을 확보해 48종을 추가했다(아래 2차 확장 절 참고). 3차에서 같은 ZIP의 잔여 후보를 전수 재검토해 25종을 더 추가했다(아래 3차 확장 절 참고).
 
 ## 파츠별 원본 및 개조 기록
 
@@ -182,3 +182,50 @@ python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.
 | 치비 모자 14종 `zaHatCrown` `zaHatAntler` `zaHatHood` `zaHatCowboy` `zaHatGreatHelm` `zaHatJester` `zaHatMiner` `zaHatPlague` `zaHatSamurai` `zaHatStraw` `zaHatTricorn` `zaHatViking` `zaHatWinged` `zaHatWolf` | head | A · CC0 1.0 | `GLB/<원본명>.glb` (crown, antler_crown, cloth_hood, cowboy_hat, great_helm, jester_hat, miner_helmet, plague_hat, samurai_helmet, straw_hat, tricorn_hat, viking_helmet, winged_helmet, wolf_hood) | 머리 소켓용 크기·위치 조정 |
 | 치비 등 장식 7종 `zaBackpack` `zaCape` `zaWings` `zaQuiver` `zaScrollCase` `zaPotionRack` `zaSpellBook` | back | A · CC0 1.0 | `GLB/<원본명>.glb` (adventurer_backpack, hero_cape, feather_wings, quiver, scroll_case, potion_rack, spell_book) | 등 소켓용 크기·각도 조정 |
 | 치비 허리 장식 2종 `zaPotionFlask` `zaAlchemyBomb` | belt | A · CC0 1.0 | `GLB/potion_flask.glb`, `GLB/alchemy_bomb.glb` | 허리 소켓용 크기 조정 |
+
+## 3차 확장 (2026-12-11, +28종)
+
+사용자 추가 요청("더 많은 파츠가 필요해")으로 4개 소스의 잔여분을 전수 재검토하고, 에셋 저장소 카탈로그에서 복셀 3D 팩을 다시 찾았다. 카탈로그의 3D 복셀 팩은 이번에 쓴 3종 외에 Kenney Voxel Pack(2D 스프라이트), Voxel Low Poly Hybrid Cave Pack(동굴 환경, BLEND/GOX), Wolf Mutant 3D(단일 몬스터 FBX)뿐이라 착용 파츠 후보가 없었다.
+
+### 치비 영웅 몸통 세트 (A, 16종)
+
+무료판 ZIP에는 영웅 14인의 관절 분할 파츠(`<hero>__head/__torso/__arm_l/__arm_r/__leg_l/__leg_r`)가 들어 있다. 다만 팩 README는 무료 샘플러를 "knight·wizard·cleric·ranger + sword·katana·round shield·crown·adventurer backpack 33종"으로 명기하고 나머지 영웅을 Paid로 표시한다. 같은 ZIP의 LICENSE.txt와 다운로드 표기("This download: FREE tier, 158 models, Licence: CC0 1.0")는 ZIP 전체를 CC0로 두지만, 저작자가 영웅별로 구분해 둔 의도를 존중해 몸통 세트는 무료 샘플러 4인만 사용했다. Paid 표시 10인(rogue·engineer·paladin·necromancer·monk·samurai·alchemist·viking·ninja·shaman)과 무료 ZIP에 없는 6인은 사용하지 않았다.
+
+| 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- |
+| 치비 기사 머리/몸통/팔/다리 `zaKnightHead` `zaKnightTorso` `zaKnightArm` `zaKnightLeg` | A · CC0 1.0 | `GLB/knight__head.glb` `__torso.glb` `__arm_r/l.glb` `__leg_r/l.glb` | 치비 비율 원본(큰 머리). 팔·다리는 어깨·엉덩이가 관절에 오도록 치수 조정 |
+| 치비 마법사 머리/몸통/팔/다리 `zaWizardHead` `zaWizardTorso` `zaWizardArm` `zaWizardLeg` | A · CC0 1.0 | `GLB/wizard__*.glb` | 상동 |
+| 치비 성직자 머리/몸통/팔/다리 `zaClericHead` `zaClericTorso` `zaClericArm` `zaClericLeg` | A · CC0 1.0 | `GLB/cleric__*.glb` | 상동 |
+| 치비 궁수 머리/몸통/팔/다리 `zaRangerHead` `zaRangerTorso` `zaRangerArm` `zaRangerLeg` | A · CC0 1.0 | `GLB/ranger__*.glb` | 상동 |
+
+### 치비 손 장비·장식 잔여분 (A, 9종)
+
+| 이름 / 파츠 ID | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- |
+| 플랜지 메이스 `zaFlangedMace` | A · CC0 1.0 | `GLB/flanged_mace.glb` | 오른손 장착에 맞게 크기·피벗 조정 |
+| 쿠나이 `zaKunai` | A · CC0 1.0 | `GLB/kunai.glb` | 상동 |
+| 치비 검 `zaSword2` | A · CC0 1.0 | `GLB/sword.glb` | 상동 |
+| 토템 지팡이 `zaTotemStaff` | A · CC0 1.0 | `GLB/totem_staff.glb` | 상동 |
+| 쌍단도 `zaTwinDaggers` | A · CC0 1.0 | `GLB/twin_daggers.glb` | 한 쌍을 오른손에 함께 쥐는 구성 |
+| 표창 `zaShuriken` | A · CC0 1.0 | `GLB/shuriken.glb` | 오른손 장착에 맞게 크기·피벗 조정 |
+| 망원경 `zaSpyglass` | A · CC0 1.0 | `GLB/spyglass.glb` | 석궁과 같은 방식으로 세워서 장착 |
+| 치비 횃불 `zaTorch` | A · CC0 1.0 | `GLB/torch.glb` | 불꽃이 손 위로 오도록 방향 조정 |
+| 치비 랜턴 `zaLantern` | A · CC0 1.0 | `GLB/lantern.glb` | 허리 소켓 장식으로 크기 조정 |
+
+총기 3종(`blunderbuss` `flintlock_pistol` `six_shooter`)은 2차와 같은 기준(판타지 톤 부적합)으로 다시 제외했다.
+
+### 중세·던전 소품 (F 1종, Z 2종)
+
+| 이름 / 파츠 ID | 소켓 | 출처·라이선스 | 원본 | 변경 |
+| --- | --- | --- | --- | --- |
+| 맥주 잔 `fmMug` | belt | F · CC0 1.0 | `Models.vox / Decoration - Table - Mug` | 착용 장식으로 크기 조정 |
+| 성배 `zdGoblet` | belt | Z · CC0 1.0 | `goblet.glb` | 착용 장식에 맞게 크기·각도 조정 |
+| 던전 우상 `zdIdol` | back | Z · CC0 1.0 | `idol.glb` | 상동 |
+
+### 모델 변환 다시 실행 (3차)
+
+```sh
+python3 tools/build-library-modules.py cube-world-kit.zip medieval-theme-voxels.zip ./dungeon-glbs ./chibi-glbs
+```
+
+- `./chibi-glbs`는 무료판 ZIP(`chibi-adventurers-free.zip`, upload 20330985, v1.1.0)의 `GLB/` 폴더 158개. 1·2차 결과만 필요하면 앞의 3개 인자와 2차 절의 인자로 재현된다.
