@@ -1,5 +1,5 @@
 import { Particles, P, Rng, fit, clamp, smooth, ease, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, Puffs, PK, Drops, floorPool, ringFast } from "./_lib.js";
+import { VOID, Puffs, PK, Drops, floorPool, ringFast } from "./shared.js";
 
 export const meta = {
   name: "Grasping hands",

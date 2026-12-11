@@ -2,7 +2,7 @@
 // floor, a fading afterimage) is adapted from Sprite Fusion's open-source blink
 // (https://www.spritefusion.com/pixel-art-vfx/movement), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, PAL, fit, band, flare, sparkle, clamp, ease, rand, TAU, WHITE, READY } from "../../core/index.js";
-import { shades, squeezed } from "./_lib.js";
+import { shades, squeezed } from "./shared.js";
 
 const OUT = 0.32, SQUEEZE = 0.12, COLLAPSE = 0.08, POP = OUT + SQUEEZE + COLLAPSE;
 

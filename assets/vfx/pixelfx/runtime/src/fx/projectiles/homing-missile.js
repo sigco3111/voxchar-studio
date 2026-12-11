@@ -2,7 +2,7 @@
 // from Sprite Fusion's open-source explosion (https://www.spritefusion.com/pixel-art-vfx/explosion),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, band, clamp, smooth, rand, mix, scale, hex, TAU, WHITE } from "../../core/index.js";
-import { cloud, Smoke, turnSprite } from "./_lib.js";
+import { cloud, Smoke, turnSprite } from "./shared.js";
 
 export const meta = {
   name: "Homing missile",

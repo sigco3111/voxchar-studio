@@ -2,7 +2,7 @@
 // flare where it leaves the source) follows Sprite Fusion's open-source energy beam
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, tileNoise, clamp, smooth, TAU, WHITE } from "../../core/index.js";
-import { WATER, bead } from "./_lib.js";
+import { WATER, bead } from "./shared.js";
 
 export const meta = {
   name: "Water jet",

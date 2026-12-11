@@ -2,7 +2,7 @@
 // latitude, sparks glancing off) is adapted from Sprite Fusion's open-source shield
 // (https://www.spritefusion.com/pixel-art-vfx/shield), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { P, Rng, fit, sparkle, band, bolt, forks, clamp, smooth, rand, hex, TAU, WHITE, READY } from "../../core/index.js";
-import { Ghosts, flash, since } from "./_lib.js";
+import { Ghosts, flash, since } from "./shared.js";
 
 export const meta = {
   name: "Force field",

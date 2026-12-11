@@ -1,5 +1,5 @@
 import { fit, clamp, wrap, lerp, rng, cycle, TAU } from "../../core/index.js";
-import { Grid, shift, shadow } from "./_lib.js";
+import { Grid, shift, shadow } from "./shared.js";
 
 export const meta = {
   name: "Ghost",

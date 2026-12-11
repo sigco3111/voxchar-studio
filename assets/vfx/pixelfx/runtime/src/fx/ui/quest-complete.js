@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, seg, ease, TAU, WHITE, scale } from "../../core/index.js";
-import { spell, drawWord, shake } from "./_lib.js";
+import { spell, drawWord, shake } from "./shared.js";
 
 export const meta = {
   name: "Quest complete",

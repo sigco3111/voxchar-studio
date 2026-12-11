@@ -1,7 +1,7 @@
 // The flame tail, puffs and embers are adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, wrap, lerp, cycle, fly, P, TAU } from "../../core/index.js";
-import { Swarm, shift, lnoise, tongue, firePuff, shadow } from "./_lib.js";
+import { Swarm, shift, lnoise, tongue, firePuff, shadow } from "./shared.js";
 
 export const meta = {
   name: "Wisp",

@@ -1,5 +1,5 @@
 import { Particles, Bits, Lights, P, B, Rng, fit, sparkle, clamp, seg, ease, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { panel, shake, HEART, heartPal } from "./_lib.js";
+import { panel, shake, HEART, heartPal } from "./shared.js";
 
 export const meta = {
   name: "Health bar hit",

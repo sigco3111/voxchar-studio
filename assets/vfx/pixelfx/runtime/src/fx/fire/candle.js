@@ -1,7 +1,7 @@
 // The layered flame tongue is adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, mix, hex, rand, clamp, smooth, WHITE } from "../../core/index.js";
-import { noiseFor, hotFirst, flameTongue, smokePuff, looped, drift, floorLight } from "./_lib.js";
+import { noiseFor, hotFirst, flameTongue, smokePuff, looped, drift, floorLight } from "./shared.js";
 
 export const meta = {
   name: "Candle",

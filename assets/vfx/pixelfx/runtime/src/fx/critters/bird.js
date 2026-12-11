@@ -1,5 +1,5 @@
 import { fit, hex, mix, clamp, wrap, lerp, smooth, ease, TAU } from "../../core/index.js";
-import { Grid, shift } from "./_lib.js";
+import { Grid, shift } from "./shared.js";
 
 export const meta = {
   name: "Bird",

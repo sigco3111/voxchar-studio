@@ -1,5 +1,5 @@
 import { cycle, fit, mix, luma, rand, Rng, clamp, smooth, sparkle, TAU, WHITE } from "../../core/index.js";
-import { shape, colorAt, eyes, travel } from "./_lib.js";
+import { shape, colorAt, eyes, travel } from "./shared.js";
 
 export const meta = {
   name: "Frozen",

@@ -2,7 +2,7 @@
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), and the column's levels, pulses and strands from its
 // holy light (https://www.spritefusion.com/pixel-art-vfx/holy-light), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, band, clamp, smooth, ease, noise, rand, TAU, WHITE, hex, mix, scale, rgb } from "../../core/index.js";
-import { hotFirst, flameTongue, simDraw, floorLight, LAYERS } from "./_lib.js";
+import { hotFirst, flameTongue, simDraw, floorLight, LAYERS } from "./shared.js";
 
 export const meta = {
   name: "Flame pillar",

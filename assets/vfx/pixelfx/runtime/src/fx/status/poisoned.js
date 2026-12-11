@@ -1,5 +1,5 @@
 import { fit, hex, mix, luma, rand, Rng, clamp, smooth, band, TAU, WHITE } from "../../core/index.js";
-import { shape, colorAt, eyes } from "./_lib.js";
+import { shape, colorAt, eyes } from "./shared.js";
 
 export const meta = {
   name: "Poisoned",

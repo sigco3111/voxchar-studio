@@ -2,7 +2,7 @@
 // thrown along the floor follow Sprite Fusion's open-source lightning and explosion
 // (https://www.spritefusion.com/pixel-art-vfx/lightning), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, band, flare, sparkle, clamp, smooth, ease, rng, TAU, WHITE, hex, mix, READY } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, stroke, crackle, scorch } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, stroke, crackle, scorch } from "./shared.js";
 
 export const meta = {
   name: "Thunderclap",

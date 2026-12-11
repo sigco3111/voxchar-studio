@@ -2,7 +2,7 @@
 // spinning rays, an end flare spraying rays and sparks) is adapted from Sprite Fusion's open-source energy beam
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, cycle, fly, flyV, loopNoise, fract, ease, sparkle, TAU, WHITE, READY } from "../../core/index.js";
-import { bayer, mote } from "./_lib.js";
+import { bayer, mote } from "./shared.js";
 
 const D = 1.2, HX = 15, HY = -24, L = 168, W = 6;
 

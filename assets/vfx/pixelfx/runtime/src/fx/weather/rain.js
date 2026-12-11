@@ -2,7 +2,7 @@
 // throw droplets, mist low on the ground) is adapted from Sprite Fusion's open-source rain
 // (https://www.spritefusion.com/pixel-art-vfx/rain), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, smooth, rand, wrap, mix, WHITE } from "../../core/index.js";
-import { clip, pass, field, sample, trips, crown, bayer } from "./_lib.js";
+import { clip, pass, field, sample, trips, crown, bayer } from "./shared.js";
 
 export const meta = {
   name: "Rain",

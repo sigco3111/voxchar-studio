@@ -1,7 +1,7 @@
 // The spark, star and light recipes are adapted from Sprite Fusion's open-source explosion and sparkle
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, mix, clamp, smooth, ease, rand, sparkle, flare as rays, TAU, WHITE } from "../../core/index.js";
-import { cloud, Smoke } from "./_lib.js";
+import { cloud, Smoke } from "./shared.js";
 
 export const meta = {
   name: "Signal flare",

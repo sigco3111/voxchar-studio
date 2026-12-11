@@ -2,7 +2,7 @@
 // as shards with ice dust and glints) is adapted from Sprite Fusion's open-source ice
 // (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, sparkle, flare, clamp, smooth, seg, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { Panes, endBy, inPoly, centroid, splitPoly, fractures, drawFractures } from "./_lib.js";
+import { Panes, endBy, inPoly, centroid, splitPoly, fractures, drawFractures } from "./shared.js";
 
 export const meta = {
   name: "Ice shatter",

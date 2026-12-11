@@ -1,5 +1,5 @@
 import { Particles, P, Rng, fit, clamp, smooth, ease, noise, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, Puffs, PK, Drops, floorPool } from "./_lib.js";
+import { VOID, Puffs, PK, Drops, floorPool } from "./shared.js";
 
 export const meta = {
   name: "Shadow tendrils",

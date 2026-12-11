@@ -1,7 +1,7 @@
 // The streaks falling in (a dim body, a bright head) follow Sprite Fusion's open-source rain
 // (https://www.spritefusion.com/pixel-art-vfx/rain), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, clamp, smooth, rand, TAU, WHITE } from "../../core/index.js";
-import { WATER, bead, ring } from "./_lib.js";
+import { WATER, bead, ring } from "./shared.js";
 
 export const meta = {
   name: "Rain splash",

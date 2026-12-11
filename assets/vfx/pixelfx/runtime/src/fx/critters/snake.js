@@ -1,5 +1,5 @@
 import { fit, hex, mix, clamp, wrap, lerp, smooth, cycle, P, TAU } from "../../core/index.js";
-import { Grid, Swarm, shift, shadow } from "./_lib.js";
+import { Grid, Swarm, shift, shadow } from "./shared.js";
 
 export const meta = {
   name: "Snake",

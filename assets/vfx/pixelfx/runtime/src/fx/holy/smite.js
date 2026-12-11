@@ -1,5 +1,5 @@
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, sparkle, band, bolt, clamp, smooth, seg, lerp, ease, TAU, WHITE, hex, mix, scale } from "../../core/index.js";
-import { GOLD, oval } from "./_lib.js";
+import { GOLD, oval } from "./shared.js";
 
 export const meta = {
   name: "Smite",

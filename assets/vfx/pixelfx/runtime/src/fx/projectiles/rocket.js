@@ -1,7 +1,7 @@
 // The spark and fire-ball recipes are adapted from Sprite Fusion's open-source explosion
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { clamp, smooth, rand, mix, fit, TAU, WHITE, hex } from "../../core/index.js";
-import { beat, wake, cloud, spark, pixelShape } from "./_lib.js";
+import { beat, wake, cloud, spark, pixelShape } from "./shared.js";
 
 export const meta = {
   name: "Rocket",

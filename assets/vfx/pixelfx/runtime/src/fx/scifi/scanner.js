@@ -1,5 +1,5 @@
 import { P, fit, sparkle, clamp, smooth, lerp, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { Ghosts, since } from "./_lib.js";
+import { Ghosts, since } from "./shared.js";
 
 export const meta = {
   name: "Scanner",

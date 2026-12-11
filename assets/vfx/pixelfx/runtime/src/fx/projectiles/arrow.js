@@ -1,5 +1,5 @@
 import { fit, rand, sparkle, mix, hex, TAU, WHITE } from "../../core/index.js";
-import { beat } from "./_lib.js";
+import { beat } from "./shared.js";
 
 export const meta = {
   name: "Arrow",

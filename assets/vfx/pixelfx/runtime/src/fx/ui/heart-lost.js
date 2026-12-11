@@ -1,5 +1,5 @@
 import { Particles, Bits, Lights, P, B, Rng, fit, sparkle, clamp, seg, ease, TAU, WHITE, hex } from "../../core/index.js";
-import { shake } from "./_lib.js";
+import { shake } from "./shared.js";
 
 export const meta = {
   name: "Heart lost",

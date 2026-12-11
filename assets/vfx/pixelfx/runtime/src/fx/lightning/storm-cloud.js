@@ -1,7 +1,7 @@
 // The bolt's forked shape, its halo-body-core inking and its flicker follow Sprite Fusion's open-source
 // lightning (https://www.spritefusion.com/pixel-art-vfx/lightning), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rng, cycle, smooth, WHITE, hex, loopNoise, tileNoise } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark } from "./shared.js";
 
 export const meta = {
   name: "Storm cloud",

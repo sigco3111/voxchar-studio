@@ -2,7 +2,7 @@
 // open-source energy orb and bolt (https://www.spritefusion.com/pixel-art-vfx/energy),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rng, cycle, TAU, WHITE, hex } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark } from "./shared.js";
 
 export const meta = {
   name: "Ball lightning",

@@ -1,7 +1,7 @@
 // The flame-puff, smoke and ember recipe is adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, mix, hex, clamp, WHITE, TAU } from "../../core/index.js";
-import { noiseFor, pnoise, hotFirst, flameTongue, firePuff, smokePuff, looped, drift, floorLight, LAYERS, BACK_LAYERS } from "./_lib.js";
+import { noiseFor, pnoise, hotFirst, flameTongue, firePuff, smokePuff, looped, drift, floorLight, LAYERS, BACK_LAYERS } from "./shared.js";
 
 export const meta = {
   name: "Fire tornado",

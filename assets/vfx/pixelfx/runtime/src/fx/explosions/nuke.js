@@ -1,7 +1,7 @@
 // The fire puffs, sparks and embers are adapted from Sprite Fusion's open-source explosion
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, band, clamp, smooth, ease, lerp, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { fireRamp, drawPs, draft, cull, fadeEdges, pool, haze, glowDome, Plume, Column } from "./_lib.js";
+import { fireRamp, drawPs, draft, cull, fadeEdges, pool, haze, glowDome, Plume, Column } from "./shared.js";
 
 export const meta = {
   name: "Nuke",

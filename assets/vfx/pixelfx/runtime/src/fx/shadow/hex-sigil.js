@@ -1,5 +1,5 @@
 import { Particles, Bits, P, B, Rng, rng, fit, sparkle, clamp, smooth, ease, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, Puffs, PK, ringFast } from "./_lib.js";
+import { VOID, Puffs, PK, ringFast } from "./shared.js";
 
 export const meta = {
   name: "Hex sigil",

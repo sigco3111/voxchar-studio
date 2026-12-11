@@ -1,7 +1,7 @@
 // The layered tongue, its noise-torn edges and the shed puffs are adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, mix, clamp, WHITE, TAU } from "../../core/index.js";
-import { noiseFor, hotFirst, looped, drift, soft } from "./_lib.js";
+import { noiseFor, hotFirst, looped, drift, soft } from "./shared.js";
 
 export const meta = {
   name: "Spirit flame",

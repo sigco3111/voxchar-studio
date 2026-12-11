@@ -2,7 +2,7 @@
 // splinters, glints and cold light of the burst are adapted from Sprite Fusion's open-source ice shatter
 // (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, hex, mix, clamp, smooth, sparkle, flare, TAU, WHITE } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, fillConvex, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, fillConvex, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "Shatter wipe",

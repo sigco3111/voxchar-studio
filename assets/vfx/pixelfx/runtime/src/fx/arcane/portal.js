@@ -1,7 +1,7 @@
 // The dithered light ramp and the streaked, knotted disc texture are adapted from Sprite Fusion's open-source
 // black hole (https://www.spritefusion.com/pixel-art-vfx/black-hole), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, cycle, tileNoise, smooth, ease, TAU, WHITE } from "../../core/index.js";
-import { tone, mote, streak } from "./_lib.js";
+import { tone, mote, streak } from "./shared.js";
 
 const D = 2.4;
 

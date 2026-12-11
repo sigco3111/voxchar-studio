@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source poison (https://www.spritefusion.com/pixel-art-vfx/poison),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rand, clamp, luma, mix, smooth, tileFbm, TAU } from "../../core/index.js";
-import { shape, colorAt, eyes, icon, bitmap } from "./_lib.js";
+import { shape, colorAt, eyes, icon, bitmap } from "./shared.js";
 
 export const meta = {
   name: "Cursed",

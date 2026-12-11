@@ -2,7 +2,7 @@
 // the rain (streaks with lit heads, splashes that throw droplets) are adapted from Sprite Fusion's open-source
 // lightning (https://www.spritefusion.com/pixel-art-vfx/lightning), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, P, Rng, fit, clamp, smooth, rand, wrap, TAU, WHITE, hex, mix, scale } from "../../core/index.js";
-import { clip, pass, box, field, sample, trips, tree, wave, bayer, splash } from "./_lib.js";
+import { clip, pass, box, field, sample, trips, tree, wave, bayer, splash } from "./shared.js";
 
 export const meta = {
   name: "Storm",

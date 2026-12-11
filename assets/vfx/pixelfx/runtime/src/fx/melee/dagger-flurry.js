@@ -1,7 +1,7 @@
 // The crescent, trace, glint and spark recipe is adapted from Sprite Fusion's open-source slash
 // (https://www.spritefusion.com/pixel-art-vfx/slash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, ease, WHITE, READY } from "../../core/index.js";
-import { swing, slash, slashEnd, shavings, sliver } from "./_lib.js";
+import { swing, slash, slashEnd, shavings, sliver } from "./shared.js";
 
 export const meta = {
   name: "Dagger flurry",

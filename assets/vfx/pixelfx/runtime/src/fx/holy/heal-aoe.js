@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, flare, band, clamp, smooth, seg, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { GREEN, plus, oval } from "./_lib.js";
+import { GREEN, plus, oval } from "./shared.js";
 
 export const meta = {
   name: "Healing ring",

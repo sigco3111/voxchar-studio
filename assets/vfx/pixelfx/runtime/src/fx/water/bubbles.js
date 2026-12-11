@@ -2,7 +2,7 @@
 // refraction fleck, 2x2 and 1 px forms when small) and the surface line are adapted from Sprite Fusion's
 // open-source bubbles (https://www.spritefusion.com/pixel-art-vfx/bubbles), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, clamp, smooth, rand, TAU, WHITE } from "../../core/index.js";
-import { WATER, rock } from "./_lib.js";
+import { WATER, rock } from "./shared.js";
 
 export const meta = {
   name: "Bubbles",

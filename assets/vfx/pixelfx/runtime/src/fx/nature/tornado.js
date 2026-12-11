@@ -1,5 +1,5 @@
 import { cycle, fit, rand, rng, smooth, clamp, lerp, TAU, WHITE, mix, tileNoise, bolt } from "../../core/index.js";
-import { drawRock, stoneShape, drawLeaf } from "./_lib.js";
+import { drawRock, stoneShape, drawLeaf } from "./shared.js";
 
 export const meta = {
   name: "Tornado",

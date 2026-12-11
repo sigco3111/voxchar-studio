@@ -1,7 +1,7 @@
 // The beam's slam, strands, rings and the sparks thrown along the floor are adapted from Sprite Fusion's
 // open-source holy-light (https://www.spritefusion.com/pixel-art-vfx/holy-light), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, band, sparkle, clamp, smooth, ease, rand, TAU, WHITE, mix, READY } from "../../core/index.js";
-import { bodyOf, rimOf } from "./_lib.js";
+import { bodyOf, rimOf } from "./shared.js";
 
 export const meta = {
   name: "Respawn beam",

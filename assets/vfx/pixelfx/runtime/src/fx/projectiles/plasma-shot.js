@@ -1,7 +1,7 @@
 // The layered head, rim rays and trail light follow Sprite Fusion's open-source energy bolt and orb
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { rng, fit, cycle, TAU, WHITE } from "../../core/index.js";
-import { beat, wake, spark } from "./_lib.js";
+import { beat, wake, spark } from "./shared.js";
 
 export const meta = {
   name: "Plasma shot",

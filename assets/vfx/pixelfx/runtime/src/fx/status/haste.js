@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source movement dash (https://www.spritefusion.com/pixel-art-vfx/movement),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, hex, luma, rand, TAU } from "../../core/index.js";
-import { shape, colorAt, travel } from "./_lib.js";
+import { shape, colorAt, travel } from "./shared.js";
 
 export const meta = {
   name: "Haste",

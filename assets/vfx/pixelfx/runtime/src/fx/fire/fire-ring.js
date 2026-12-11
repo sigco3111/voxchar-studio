@@ -2,7 +2,7 @@
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), and the tongue from its fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, band, clamp, smooth, ease, noise, rand, TAU, WHITE, hex, mix, rgb, READY } from "../../core/index.js";
-import { hotFirst, flameTongue, simDraw, LAYERS, BACK_LAYERS } from "./_lib.js";
+import { hotFirst, flameTongue, simDraw, LAYERS, BACK_LAYERS } from "./shared.js";
 
 export const meta = {
   name: "Fire ring",

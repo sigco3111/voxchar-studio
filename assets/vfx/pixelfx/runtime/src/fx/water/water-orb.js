@@ -2,7 +2,7 @@
 // on tilted orbits split behind and in front, a pulsing light) follows Sprite Fusion's open-source energy orb
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, clamp, smooth, TAU, WHITE } from "../../core/index.js";
-import { WATER, bead, ring } from "./_lib.js";
+import { WATER, bead, ring } from "./shared.js";
 
 export const meta = {
   name: "Water orb",

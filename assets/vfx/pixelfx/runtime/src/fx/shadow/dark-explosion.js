@@ -2,7 +2,7 @@
 // black-hole (https://www.spritefusion.com/pixel-art-vfx/black-hole), the sparks, rings and smoke from his explosion,
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, P, B, Rng, fit, sparkle, band, clamp, smooth, ease, noise, hex, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, Puffs, PK, halo, ringLight, ringFast, unlight, blackStar, attract, shard } from "./_lib.js";
+import { VOID, Puffs, PK, halo, ringLight, ringFast, unlight, blackStar, attract, shard } from "./shared.js";
 
 export const meta = {
   name: "Dark explosion",

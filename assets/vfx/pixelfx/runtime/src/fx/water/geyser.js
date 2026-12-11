@@ -2,7 +2,7 @@
 // floor ring follow Sprite Fusion's open-source holy-light (https://www.spritefusion.com/pixel-art-vfx/holy-light),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, clamp, smooth, ease, noise, noise2, rand, TAU, WHITE } from "../../core/index.js";
-import { WATER, Drops, Ripples, Mist, ring, lace, billow } from "./_lib.js";
+import { WATER, Drops, Ripples, Mist, ring, lace, billow } from "./shared.js";
 
 export const meta = {
   name: "Geyser",

@@ -2,7 +2,7 @@
 // head) is adapted from Sprite Fusion's open-source energy bolt (https://www.spritefusion.com/pixel-art-vfx/energy),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, fly, clamp, TAU, WHITE } from "../../core/index.js";
-import { blade } from "./_lib.js";
+import { blade } from "./shared.js";
 
 export const meta = {
   name: "Ice lance",

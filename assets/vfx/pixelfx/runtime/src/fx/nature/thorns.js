@@ -2,7 +2,7 @@
 // and glints, a line running along the floor ahead of them) is adapted from Sprite Fusion's open-source ice
 // spikes (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, clamp, smooth, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { drawRock, stoneShape, drawLeaf } from "./_lib.js";
+import { drawRock, stoneShape, drawLeaf } from "./shared.js";
 
 export const meta = {
   name: "Thorns",

@@ -2,7 +2,7 @@
 // from Sprite Fusion's open-source falling leaves (https://www.spritefusion.com/pixel-art-vfx/falling-leaves),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, rng, smooth, clamp, lerp, TAU, WHITE, READY } from "../../core/index.js";
-import { drawLeaf } from "./_lib.js";
+import { drawLeaf } from "./shared.js";
 
 export const meta = {
   name: "Leaf storm",

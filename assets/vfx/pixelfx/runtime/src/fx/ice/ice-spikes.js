@@ -2,7 +2,7 @@
 // and a glint, the floor frosting behind) is adapted from Sprite Fusion's open-source ice
 // (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, sparkle, clamp, smooth, seg, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { Panes, endBy, blade, splitPoly } from "./_lib.js";
+import { Panes, endBy, blade, splitPoly } from "./shared.js";
 
 export const meta = {
   name: "Ice spikes",

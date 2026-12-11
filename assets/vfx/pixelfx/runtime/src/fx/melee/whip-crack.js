@@ -1,7 +1,7 @@
 // The pop's star and slivers follow Sprite Fusion's open-source impact, and the sparks his slash
 // (https://www.spritefusion.com/pixel-art-vfx), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, clamp, smooth, ease, TAU, WHITE, READY } from "../../core/index.js";
-import { star, sliver } from "./_lib.js";
+import { star, sliver } from "./shared.js";
 
 export const meta = {
   name: "Whip crack",

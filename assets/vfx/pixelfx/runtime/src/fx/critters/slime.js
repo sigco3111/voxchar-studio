@@ -2,7 +2,7 @@
 // Sprite Fusion's open-source poison puddle (https://www.spritefusion.com/pixel-art-vfx/poison),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, wrap, smooth, seg, ease, lerp, rng, cycle, sparkle, TAU } from "../../core/index.js";
-import { Grid, shift, curve, spring, toss, lnoise } from "./_lib.js";
+import { Grid, shift, curve, spring, toss, lnoise } from "./shared.js";
 
 export const meta = {
   name: "Slime",

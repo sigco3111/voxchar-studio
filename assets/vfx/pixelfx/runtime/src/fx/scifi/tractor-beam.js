@@ -2,7 +2,7 @@
 // follow Sprite Fusion's open-source black hole (https://www.spritefusion.com/pixel-art-vfx/black-hole),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { P, Rng, fit, sparkle, cycle, clamp, smooth, lerp, ease, rand, mix, scale, TAU, WHITE } from "../../core/index.js";
-import { Ghosts, flash, since } from "./_lib.js";
+import { Ghosts, flash, since } from "./shared.js";
 
 export const meta = {
   name: "Tractor beam",

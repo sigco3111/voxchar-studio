@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source sparkle (https://www.spritefusion.com/pixel-art-vfx/sparkle),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, flare, sparkle, clamp, smooth, seg, ease, TAU, WHITE } from "../../core/index.js";
-import { flakeDesign, snowflake, endBy } from "./_lib.js";
+import { flakeDesign, snowflake, endBy } from "./shared.js";
 
 export const meta = {
   name: "Snowflake burst",

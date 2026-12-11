@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, seg, lerp, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { GOLD, Feathers, oval } from "./_lib.js";
+import { GOLD, Feathers, oval } from "./shared.js";
 
 export const meta = {
   name: "Holy pillar",

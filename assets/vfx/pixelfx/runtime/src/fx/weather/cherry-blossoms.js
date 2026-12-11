@@ -2,7 +2,7 @@
 // a rest on the ground and a fade) after Sprite Fusion's open-source falling leaves
 // (https://www.spritefusion.com/pixel-art-vfx/falling-leaves), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rand, wrap, mix, TAU, WHITE, hex } from "../../core/index.js";
-import { clip, rows, trips } from "./_lib.js";
+import { clip, rows, trips } from "./shared.js";
 
 export const meta = {
   name: "Cherry blossoms",

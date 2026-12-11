@@ -1,7 +1,7 @@
 // The orb's shading and its glow follow Sprite Fusion's open-source pickup orb
 // (https://www.spritefusion.com/pixel-art-vfx/pickup), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, cycle, TAU, WHITE, hex } from "../../core/index.js";
-import { glint, blobShadow, pool } from "./_lib.js";
+import { glint, blobShadow, pool } from "./shared.js";
 
 export const meta = {
   name: "XP orb",

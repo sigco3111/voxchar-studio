@@ -2,7 +2,7 @@
 // motes orbiting in front and behind) is adapted from Sprite Fusion's open-source energy orb
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, cycle, sparkle, TAU, WHITE } from "../../core/index.js";
-import { mote } from "./_lib.js";
+import { mote } from "./shared.js";
 
 const D = 2.4, RAD = 17, Y0 = -52;
 

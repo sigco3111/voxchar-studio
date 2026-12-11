@@ -1,5 +1,5 @@
 import { fit, sparkle, cycle, clamp, smooth, TAU, WHITE } from "../../core/index.js";
-import { GOLD, oval, shapeOf } from "./_lib.js";
+import { GOLD, oval, shapeOf } from "./shared.js";
 
 export const meta = {
   name: "Divine shield",

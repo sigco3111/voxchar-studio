@@ -2,7 +2,7 @@
 // is adapted from Sprite Fusion's open-source holy light (https://www.spritefusion.com/pixel-art-vfx/holy-light),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, mix, TAU, WHITE } from "../../core/index.js";
-import { clip, rows } from "./_lib.js";
+import { clip, rows } from "./shared.js";
 
 export const meta = {
   name: "God rays",

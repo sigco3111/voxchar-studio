@@ -1,7 +1,7 @@
 // The tint that floods the character and the gas round it are adapted from Sprite Fusion's open-source poison
 // aura (https://www.spritefusion.com/pixel-art-vfx/poison), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, P, B, Rng, fit, sparkle, smooth, ease, noise, TAU, WHITE, mix, luma, READY } from "../../core/index.js";
-import { VOID, Puffs, PK, attract, ringFast, unlight } from "./_lib.js";
+import { VOID, Puffs, PK, attract, ringFast, unlight } from "./shared.js";
 
 export const meta = {
   name: "Curse",

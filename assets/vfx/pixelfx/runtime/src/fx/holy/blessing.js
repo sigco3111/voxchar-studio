@@ -1,5 +1,5 @@
 import { fit, sparkle, cycle, rng, clamp, smooth, lerp, TAU, WHITE, mix, luma } from "../../core/index.js";
-import { GOLD, shapeOf } from "./_lib.js";
+import { GOLD, shapeOf } from "./shared.js";
 
 export const meta = {
   name: "Blessing",

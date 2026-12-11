@@ -2,7 +2,7 @@
 // follow Sprite Fusion's open-source ice crystals and pickup (https://www.spritefusion.com/pixel-art-vfx/ice),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, TAU, WHITE } from "../../core/index.js";
-import { Layer, drawGem, glint, blobShadow, pool } from "./_lib.js";
+import { Layer, drawGem, glint, blobShadow, pool } from "./shared.js";
 
 export const meta = {
   name: "Crystal shard",

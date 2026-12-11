@@ -2,7 +2,7 @@
 // crackling sparks) is adapted from Sprite Fusion's open-source energy charge
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, cycle, rng, loopNoise, smooth, ease, sparkle, TAU, WHITE, READY } from "../../core/index.js";
-import { mote, streak, arc, drawArc } from "./_lib.js";
+import { mote, streak, arc, drawArc } from "./shared.js";
 
 const D = 1.6, HX = 15, HY = -22, RINGS = 4, RT = 0.5;
 

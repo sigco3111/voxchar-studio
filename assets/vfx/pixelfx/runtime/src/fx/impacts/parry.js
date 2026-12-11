@@ -1,7 +1,7 @@
 // The star's key frames and the spark spray are adapted from Sprite Fusion's open-source impact
 // (https://www.spritefusion.com/pixel-art-vfx/impact), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, clamp, smooth, ease, TAU, WHITE } from "../../core/index.js";
-import { star, brokenRing } from "./_lib.js";
+import { star, brokenRing } from "./shared.js";
 
 export const meta = {
   name: "Parry",

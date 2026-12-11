@@ -1,7 +1,7 @@
 // The bead swelling at the tip and the falling drop's tail follow Sprite Fusion's open-source blood
 // (https://www.spritefusion.com/pixel-art-vfx/blood), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, smooth, ease, TAU, WHITE } from "../../core/index.js";
-import { WATER, bead, ring, rock } from "./_lib.js";
+import { WATER, bead, ring, rock } from "./shared.js";
 
 export const meta = {
   name: "Drip",

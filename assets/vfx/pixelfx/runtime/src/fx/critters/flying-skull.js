@@ -2,7 +2,7 @@
 // layered warm light) is adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, hex, mix, clamp, wrap, lerp, rand, rng, cycle, fly, P, PF, TAU } from "../../core/index.js";
-import { Grid, Swarm, shift, lnoise, tongue, firePuff, shadow, bounce } from "./_lib.js";
+import { Grid, Swarm, shift, lnoise, tongue, firePuff, shadow, bounce } from "./shared.js";
 
 export const meta = {
   name: "Flying skull",

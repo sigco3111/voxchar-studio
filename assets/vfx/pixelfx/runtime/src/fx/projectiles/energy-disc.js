@@ -1,7 +1,7 @@
 // The tangent spark streaks are adapted from Sprite Fusion's open-source energy and impact effects
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rng, TAU, WHITE } from "../../core/index.js";
-import { beat, wake, spark } from "./_lib.js";
+import { beat, wake, spark } from "./shared.js";
 
 export const meta = {
   name: "Energy disc",

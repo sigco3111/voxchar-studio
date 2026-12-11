@@ -1,7 +1,7 @@
 // The coin's pop (a white disc, then a ring and stars) and the trails of flying coins adapt Sprite Fusion's
 // open-source pickup (https://www.spritefusion.com/pixel-art-vfx/pickup), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, band, flare, sparkle, clamp, seg, ease, TAU, WHITE, hex } from "../../core/index.js";
-import { spell, drawWord, panel } from "./_lib.js";
+import { spell, drawWord, panel } from "./shared.js";
 
 export const meta = {
   name: "Coin collect",

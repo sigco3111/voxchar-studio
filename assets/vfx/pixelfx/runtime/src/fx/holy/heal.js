@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, seg, lerp, ease, TAU, WHITE, mix, luma, rgb, READY } from "../../core/index.js";
-import { shapeOf, recolor, oval } from "./_lib.js";
+import { shapeOf, recolor, oval } from "./shared.js";
 
 export const meta = {
   name: "Heal",

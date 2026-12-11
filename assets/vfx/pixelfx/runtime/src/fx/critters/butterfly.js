@@ -1,5 +1,5 @@
 import { fit, mix, clamp, wrap, lerp, cycle, sparkle, TAU } from "../../core/index.js";
-import { Grid, shift } from "./_lib.js";
+import { Grid, shift } from "./shared.js";
 
 export const meta = {
   name: "Butterfly",

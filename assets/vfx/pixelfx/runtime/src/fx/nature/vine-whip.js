@@ -2,7 +2,7 @@
 // crack burst at the tip, are adapted from Sprite Fusion's open-source slash (https://www.spritefusion.com/pixel-art-vfx/slash),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, lerp, TAU, WHITE, rand } from "../../core/index.js";
-import { Drops, drawLeaf, drawRock, stoneShape } from "./_lib.js";
+import { Drops, drawLeaf, drawRock, stoneShape } from "./shared.js";
 
 export const meta = {
   name: "Vine whip",

@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source ice freeze and shatter (https://www.spritefusion.com/pixel-art-vfx/ice),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, rand, clamp, luma, smooth, tileFbm, TAU, WHITE, READY } from "../../core/index.js";
-import { shape, colorAt } from "./_lib.js";
+import { shape, colorAt } from "./shared.js";
 
 export const meta = {
   name: "Petrified",

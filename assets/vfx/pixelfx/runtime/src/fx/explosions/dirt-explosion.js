@@ -2,7 +2,7 @@
 // the floor) is adapted from Sprite Fusion's open-source explosion (https://www.spritefusion.com/pixel-art-vfx/explosion),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, band, smooth, ease, TAU, WHITE, hex, mix, rgb } from "../../core/index.js";
-import { drawDirt, crater, rock, dome, pool, cull, fadeEdges } from "./_lib.js";
+import { drawDirt, crater, rock, dome, pool, cull, fadeEdges } from "./shared.js";
 
 export const meta = {
   name: "Dirt explosion",

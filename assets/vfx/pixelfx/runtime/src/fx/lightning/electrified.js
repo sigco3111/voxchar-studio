@@ -2,7 +2,7 @@
 // the periodic jolt that throws sparks follow Sprite Fusion's open-source lightning crackle
 // (https://www.spritefusion.com/pixel-art-vfx/lightning), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rng, cycle, TAU, WHITE, hex, luma } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, crackle, flight, spark } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, crackle, flight, spark } from "./shared.js";
 
 export const meta = {
   name: "Electrified",

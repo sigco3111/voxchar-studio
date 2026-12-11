@@ -2,7 +2,7 @@
 // Sprite Fusion's open-source ice crystals (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License,
 // Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, hex, clamp, smooth, ease, rand, WHITE } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, glint, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, glint, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "Diamond wipe",

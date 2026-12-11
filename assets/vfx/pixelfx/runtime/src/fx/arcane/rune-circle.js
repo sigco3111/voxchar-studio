@@ -1,7 +1,7 @@
 // The floor glow and the specks rising off it follow Sprite Fusion's open-source mana heal
 // (https://www.spritefusion.com/pixel-art-vfx/heal), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, cycle, smooth, ease, sparkle, TAU, WHITE } from "../../core/index.js";
-import { floorRing, glyph, mote } from "./_lib.js";
+import { floorRing, glyph, mote } from "./shared.js";
 
 // turning a quarter a loop keeps every part seamless: 16 ticks, a square, and 12 runes in a pattern of three
 const D = 4, R = 46, RR = 39, RI = 23, RC = 7, SY = 0.3, NR = 12;

@@ -2,7 +2,7 @@
 // drift for a while) is adapted from Sprite Fusion's open-source snow (https://www.spritefusion.com/pixel-art-vfx/snow),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, smooth, rand, wrap, mix, TAU, WHITE } from "../../core/index.js";
-import { clip, pass, trips } from "./_lib.js";
+import { clip, pass, trips } from "./shared.js";
 
 export const meta = {
   name: "Snow",

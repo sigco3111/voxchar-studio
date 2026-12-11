@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source movement (https://www.spritefusion.com/pixel-art-vfx/movement),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, band, sparkle, clamp, smooth, ease, rand, noise, noise2, TAU, WHITE, mix, scale, READY } from "../../core/index.js";
-import { bodyOf, rimOf } from "./_lib.js";
+import { bodyOf, rimOf } from "./shared.js";
 
 export const meta = {
   name: "Disintegrate",

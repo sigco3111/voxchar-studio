@@ -1,5 +1,5 @@
 import { Particles, P, Rng, fit, sparkle, clamp, smooth, ease, TAU, WHITE, mix, luma, READY } from "../../core/index.js";
-import { ringFast, Drops } from "./_lib.js";
+import { ringFast, Drops } from "./shared.js";
 
 export const meta = {
   name: "Life steal",

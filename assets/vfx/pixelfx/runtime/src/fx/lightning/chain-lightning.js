@@ -2,7 +2,7 @@
 // follow Sprite Fusion's open-source lightning (https://www.spritefusion.com/pixel-art-vfx/lightning),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, rng, lerp, TAU, WHITE, hex, mix, READY } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, bowed, stroke, crackle, trace, scorch } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, bowed, stroke, crackle, trace, scorch } from "./shared.js";
 
 export const meta = {
   name: "Chain lightning",

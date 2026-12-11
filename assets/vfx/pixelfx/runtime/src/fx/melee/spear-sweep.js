@@ -1,7 +1,7 @@
 // The crescent, trace and glint recipe is adapted from Sprite Fusion's open-source slash, and the rolling dust and
 // grit from his explosion (https://www.spritefusion.com/pixel-art-vfx), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, sparkle, clamp, ease, READY } from "../../core/index.js";
-import { swing, onSwing, travel, slash, slashEnd, stone } from "./_lib.js";
+import { swing, onSwing, travel, slash, slashEnd, stone } from "./shared.js";
 
 export const meta = {
   name: "Spear sweep",

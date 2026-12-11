@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source blood (https://www.spritefusion.com/pixel-art-vfx/blood),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rand, smooth } from "../../core/index.js";
-import { shape, travel } from "./_lib.js";
+import { shape, travel } from "./shared.js";
 
 export const meta = {
   name: "Bleeding",

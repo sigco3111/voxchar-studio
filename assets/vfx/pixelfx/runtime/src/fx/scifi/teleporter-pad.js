@@ -1,7 +1,7 @@
 // The rising band and the column of light it rides in follow Sprite Fusion's open-source heal
 // (https://www.spritefusion.com/pixel-art-vfx/heal), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { P, Rng, fit, band, sparkle, cycle, clamp, lerp, ease, rand, mix, TAU, WHITE } from "../../core/index.js";
-import { Ghosts, since } from "./_lib.js";
+import { Ghosts, since } from "./shared.js";
 
 export const meta = {
   name: "Teleporter pad",

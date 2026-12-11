@@ -1,5 +1,5 @@
 import { fit, hex, mix, clamp, wrap, lerp, ease, rng, TAU } from "../../core/index.js";
-import { Grid, shift, shadow, curve } from "./_lib.js";
+import { Grid, shift, shadow, curve } from "./shared.js";
 
 export const meta = {
   name: "Eyeball",

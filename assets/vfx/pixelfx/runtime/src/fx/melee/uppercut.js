@@ -1,7 +1,7 @@
 // The crescent recipe is adapted from Sprite Fusion's open-source slash, and the star from his impact
 // (https://www.spritefusion.com/pixel-art-vfx), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, hex, clamp, smooth, ease, TAU, WHITE, READY } from "../../core/index.js";
-import { swing, onSwing, slash, slashEnd, star } from "./_lib.js";
+import { swing, onSwing, slash, slashEnd, star } from "./shared.js";
 
 export const meta = {
   name: "Uppercut",

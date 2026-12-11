@@ -1,7 +1,7 @@
 // The swirl's texture (streaks laid along a differentially wound flow, light on the brightest pixels) is adapted
 // from Sprite Fusion's open-source black hole (https://www.spritefusion.com/pixel-art-vfx/black-hole), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, clamp, smooth, TAU, WHITE } from "../../core/index.js";
-import { WATER } from "./_lib.js";
+import { WATER } from "./shared.js";
 
 export const meta = {
   name: "Whirlpool",

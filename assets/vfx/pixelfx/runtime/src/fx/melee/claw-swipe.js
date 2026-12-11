@@ -1,7 +1,7 @@
 // The shaded smear, its light and the dotted trace follow Sprite Fusion's open-source slash
 // (https://www.spritefusion.com/pixel-art-vfx/slash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, B, Rng, fit, sparkle, clamp, smooth, ease, READY } from "../../core/index.js";
-import { through, onSwing, travel, smear, trace, glowAlong } from "./_lib.js";
+import { through, onSwing, travel, smear, trace, glowAlong } from "./shared.js";
 
 export const meta = {
   name: "Claw swipe",

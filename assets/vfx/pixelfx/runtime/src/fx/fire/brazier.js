@@ -1,7 +1,7 @@
 // The tongue, lick, flame-puff, smoke, ember and spark recipe is adapted from Sprite Fusion's open-source fire
 // (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, mix, rand, clamp, WHITE } from "../../core/index.js";
-import { noiseFor, hotFirst, burn, looped, drift, spark, ember, floorLight } from "./_lib.js";
+import { noiseFor, hotFirst, burn, looped, drift, spark, ember, floorLight } from "./shared.js";
 
 export const meta = {
   name: "Brazier",

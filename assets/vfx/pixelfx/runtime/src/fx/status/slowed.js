@@ -1,5 +1,5 @@
 import { cycle, fit, clamp, ease, TAU } from "../../core/index.js";
-import { shape } from "./_lib.js";
+import { shape } from "./shared.js";
 
 export const meta = {
   name: "Slowed",

@@ -2,7 +2,7 @@
 // keep burning, rocks, grit, dust, scorch) is adapted from Sprite Fusion's open-source explosion
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, Blazes, P, PF, B, Rng, fit, band, flare, clamp, smooth, ease, noise, rand, TAU, WHITE, hex, mix, scale, rgb } from "../../core/index.js";
-import { hotFirst, flameBlade, simDraw, floorLight, LAYERS } from "./_lib.js";
+import { hotFirst, flameBlade, simDraw, floorLight, LAYERS } from "./shared.js";
 
 export const meta = {
   name: "Meteor",

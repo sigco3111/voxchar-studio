@@ -1,7 +1,7 @@
 // The flash, spark and smoke recipes are adapted from Sprite Fusion's open-source muzzle-flash and explosion
 // (https://www.spritefusion.com/pixel-art-vfx/muzzle-flash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, mix, clamp, hex, WHITE } from "../../core/index.js";
-import { flash, cloud, Smoke } from "./_lib.js";
+import { flash, cloud, Smoke } from "./shared.js";
 
 export const meta = {
   name: "Cannon shot",

@@ -1,7 +1,7 @@
 // The banded body, travelling pulses and spiralling sparks follow Sprite Fusion's open-source energy beam
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rand, sparkle, TAU, WHITE } from "../../core/index.js";
-import { beat } from "./_lib.js";
+import { beat } from "./shared.js";
 
 export const meta = {
   name: "Laser bolt",

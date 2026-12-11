@@ -2,7 +2,7 @@
 // zaps that strike the floor in a spray of sparks follow Sprite Fusion's open-source lightning and energy orb
 // (https://www.spritefusion.com/pixel-art-vfx/lightning), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rng, rand, TAU, WHITE, hex, mix, ease } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark, puff, scorch } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, stroke, crackle, flight, spark, puff, scorch } from "./shared.js";
 
 export const meta = {
   name: "Tesla coil",

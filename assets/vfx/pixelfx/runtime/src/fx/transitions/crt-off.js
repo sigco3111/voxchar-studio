@@ -2,7 +2,7 @@
 // Sprite Fusion's open-source lightning strike (https://www.spritefusion.com/pixel-art-vfx/lightning),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, hex, clamp, ease, noise, rand, WHITE } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, glint, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, glint, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "CRT off",

@@ -1,7 +1,7 @@
 // The bubbles (lit and shaded rims, a highlight, a dotted pop) follow Sprite Fusion's open-source bubbles
 // (https://www.spritefusion.com/pixel-art-vfx/bubbles), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, cycle, TAU, WHITE, hex, mix, scale } from "../../core/index.js";
-import { Layer, blobShadow, glint, pool } from "./_lib.js";
+import { Layer, blobShadow, glint, pool } from "./shared.js";
 
 export const meta = {
   name: "Potion",

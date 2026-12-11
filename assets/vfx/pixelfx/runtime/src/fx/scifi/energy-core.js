@@ -2,7 +2,7 @@
 // they land) follows Sprite Fusion's open-source energy orb (https://www.spritefusion.com/pixel-art-vfx/energy),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { P, Rng, fit, bolt, forks, tileFbm, clamp, smooth, lerp, ease, rand, rng, mix, TAU, WHITE } from "../../core/index.js";
-import { Ghosts, since, strokeArc } from "./_lib.js";
+import { Ghosts, since, strokeArc } from "./shared.js";
 
 export const meta = {
   name: "Energy core",

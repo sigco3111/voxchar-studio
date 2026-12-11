@@ -2,7 +2,7 @@
 // open-source fire (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 // Here the layers run the other way: a pale skin outside, violet within, a black heart at the core.
 import { cycle, fit, noise2, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID } from "./_lib.js";
+import { VOID } from "./shared.js";
 
 export const meta = {
   name: "Shadow flames",

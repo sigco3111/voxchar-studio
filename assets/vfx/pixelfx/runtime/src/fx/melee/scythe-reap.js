@@ -1,7 +1,7 @@
 // The crescent and trace recipe is adapted from Sprite Fusion's open-source slash, and the vapour from his
 // ice and poison (https://www.spritefusion.com/pixel-art-vfx), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, sparkle, clamp, smooth, ease, rand, WHITE, READY } from "../../core/index.js";
-import { swing, onSwing, travel, smear, glowAlong } from "./_lib.js";
+import { swing, onSwing, travel, smear, glowAlong } from "./shared.js";
 
 export const meta = {
   name: "Scythe reap",

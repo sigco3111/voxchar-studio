@@ -2,7 +2,7 @@
 // breaking into tumbling pieces) is adapted from Sprite Fusion's open-source ice spikes, and the grit and
 // rolling dust from his explosion (https://www.spritefusion.com/pixel-art-vfx/ice), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, sparkle, clamp, smooth, ease, lerp, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { stoneShape, drawRock, drawSpike, spikeLook, spikeCrack, floorCrack } from "./_lib.js";
+import { stoneShape, drawRock, drawSpike, spikeLook, spikeCrack, floorCrack } from "./shared.js";
 
 export const meta = {
   name: "Earth spike",

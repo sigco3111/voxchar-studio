@@ -1,5 +1,5 @@
 import { fit, cycle, clamp, smooth, lerp, rand, hex, TAU, WHITE } from "../../core/index.js";
-import { since } from "./_lib.js";
+import { since } from "./shared.js";
 
 export const meta = {
   name: "Hologram",

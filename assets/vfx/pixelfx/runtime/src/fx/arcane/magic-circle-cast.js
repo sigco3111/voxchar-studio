@@ -2,7 +2,7 @@
 // rings shocking out across the floor) is adapted from Sprite Fusion's open-source holy light
 // (https://www.spritefusion.com/pixel-art-vfx/holy-light), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, PAL, fit, band, flare, sparkle, clamp, smooth, ease, noise2, fract, TAU, WHITE } from "../../core/index.js";
-import { floorRing, bayer, glyph } from "./_lib.js";
+import { floorRing, bayer, glyph } from "./shared.js";
 
 // the circle on the floor (plane px; the floor squashes depth by SY), the column, the beats
 const R = 40, R2 = 35, RI = 24, RR = 30, SY = 0.3, TOP = 192, W = 11, NRUNE = 8;

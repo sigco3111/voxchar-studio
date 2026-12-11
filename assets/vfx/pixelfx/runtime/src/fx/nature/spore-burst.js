@@ -2,7 +2,7 @@
 // motes with light) is adapted from Sprite Fusion's open-source poison cloud (https://www.spritefusion.com/pixel-art-vfx/poison),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, lerp, TAU, WHITE } from "../../core/index.js";
-import { Gas } from "./_lib.js";
+import { Gas } from "./shared.js";
 
 export const meta = {
   name: "Spore burst",

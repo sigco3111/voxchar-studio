@@ -2,7 +2,7 @@
 // glinting) is adapted from Sprite Fusion's open-source heal (https://www.spritefusion.com/pixel-art-vfx/heal),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, band, clamp, smooth, ease, lerp, TAU, WHITE } from "../../core/index.js";
-import { drawLeaf } from "./_lib.js";
+import { drawLeaf } from "./shared.js";
 
 export const meta = {
   name: "Healing bloom",

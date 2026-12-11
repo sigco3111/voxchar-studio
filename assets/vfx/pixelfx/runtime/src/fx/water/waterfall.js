@@ -1,7 +1,7 @@
 // The pool's caustic light (two warped sine nets, light where they cross zero) is adapted from Sprite Fusion's
 // open-source bubbles (https://www.spritefusion.com/pixel-art-vfx/bubbles), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, cycle, tileNoise, rand, clamp, smooth, ease, TAU, WHITE } from "../../core/index.js";
-import { WATER, bead, ring, billow, rock } from "./_lib.js";
+import { WATER, bead, ring, billow, rock } from "./shared.js";
 
 export const meta = {
   name: "Waterfall",

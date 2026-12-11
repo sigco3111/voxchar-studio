@@ -1,5 +1,5 @@
 import { cycle, fit, clamp, smooth, rand, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, halo, unlight } from "./_lib.js";
+import { VOID, halo, unlight } from "./shared.js";
 
 export const meta = {
   name: "Eclipse",

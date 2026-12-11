@@ -1,7 +1,7 @@
 // The rocks, grit, rolling dust and floor ring are adapted from Sprite Fusion's open-source explosion, and the
 // dome from his ice nova (https://www.spritefusion.com/pixel-art-vfx), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, band, clamp, smooth, ease, rand, hex, TAU, WHITE, READY } from "../../core/index.js";
-import { swing, onSwing, smear, stone, rock, cracks, along } from "./_lib.js";
+import { swing, onSwing, smear, stone, rock, cracks, along } from "./shared.js";
 
 export const meta = {
   name: "Hammer smash",

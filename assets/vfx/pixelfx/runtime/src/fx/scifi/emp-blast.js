@@ -2,7 +2,7 @@
 // Sprite Fusion's open-source lightning impact (https://www.spritefusion.com/pixel-art-vfx/lightning),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, bolt, sparkle, band, clamp, smooth, lerp, ease, rand, hex, mix, TAU, WHITE } from "../../core/index.js";
-import { strokeArc } from "./_lib.js";
+import { strokeArc } from "./shared.js";
 
 export const meta = {
   name: "EMP blast",

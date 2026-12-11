@@ -1,7 +1,7 @@
 // The specks of white, cyan and magenta a body breaks into follow Sprite Fusion's open-source blink
 // (https://www.spritefusion.com/pixel-art-vfx/movement), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { PAL, fit, hex, clamp, ease, noise, rand, WHITE } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "Glitch wipe",

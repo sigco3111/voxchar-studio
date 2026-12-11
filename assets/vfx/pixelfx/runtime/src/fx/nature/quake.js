@@ -2,7 +2,7 @@
 // dust rolling out along the floor and climbing) is adapted from Sprite Fusion's open-source explosion
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, clamp, smooth, ease, rand, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { stoneShape, drawRock } from "./_lib.js";
+import { stoneShape, drawRock } from "./shared.js";
 
 export const meta = {
   name: "Quake",

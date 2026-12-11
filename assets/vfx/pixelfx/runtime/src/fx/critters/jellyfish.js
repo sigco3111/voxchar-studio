@@ -1,7 +1,7 @@
 // The bubbles are adapted from Sprite Fusion's open-source bubbles (https://www.spritefusion.com/pixel-art-vfx/bubbles),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, mix, clamp, wrap, lerp, seg, ease, rng, cycle, TAU } from "../../core/index.js";
-import { Grid, shift, bubble } from "./_lib.js";
+import { Grid, shift, bubble } from "./shared.js";
 
 export const meta = {
   name: "Jellyfish",

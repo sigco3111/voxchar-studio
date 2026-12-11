@@ -2,7 +2,7 @@
 // tip glint, the sparks off the end and the shavings flung off the line are adapted from Sprite Fusion's
 // open-source slash (https://www.spritefusion.com/pixel-art-vfx/slash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, hex, clamp, smooth, ease, sparkle, WHITE } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, fillConvex, halfPlane, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, fillConvex, halfPlane, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "Slash wipe",

@@ -3,7 +3,7 @@
 // Sprite Fusion's open-source fireflies (https://www.spritefusion.com/pixel-art-vfx/fireflies), MIT License,
 // Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, mix, TAU, WHITE, loopNoise } from "../../core/index.js";
-import { clip, rows } from "./_lib.js";
+import { clip, rows } from "./shared.js";
 
 export const meta = {
   name: "Fireflies",

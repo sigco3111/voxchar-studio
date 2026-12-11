@@ -1,7 +1,7 @@
 // The spark and streak recipes are adapted from Sprite Fusion's open-source impact ricochet
 // (https://www.spritefusion.com/pixel-art-vfx/impact), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, rand, noise, smooth, TAU, WHITE } from "../../core/index.js";
-import { beat, wake, spark, cloud } from "./_lib.js";
+import { beat, wake, spark, cloud } from "./shared.js";
 
 export const meta = {
   name: "Bullet tracer",

@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { Feathers } from "./_lib.js";
+import { Feathers } from "./shared.js";
 
 export const meta = {
   name: "Feather burst",

@@ -2,7 +2,7 @@
 // it) and the release (flash, rings, a spray of motes and stars) follow Sprite Fusion's open-source energy charge
 // (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, flare, sparkle, clamp, smooth, ease, rng, TAU, WHITE, hex, mix, READY } from "../../core/index.js";
-import { VOLT, PLASMA, zigzag, stroke, crackle } from "./_lib.js";
+import { VOLT, PLASMA, zigzag, stroke, crackle } from "./shared.js";
 
 export const meta = {
   name: "Charge up",

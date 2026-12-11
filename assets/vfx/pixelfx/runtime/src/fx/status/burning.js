@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source fire (https://www.spritefusion.com/pixel-art-vfx/fire),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, hex, mix, rand, Rng, clamp, WHITE } from "../../core/index.js";
-import { shape, colorAt, tnoise, travel, tongue, smoke, ember } from "./_lib.js";
+import { shape, colorAt, tnoise, travel, tongue, smoke, ember } from "./shared.js";
 import { luma } from "../../core/index.js";
 
 export const meta = {

@@ -2,7 +2,7 @@
 // (https://www.spritefusion.com/pixel-art-vfx/holy-light), and the streaks rushing in its power-up
 // (https://www.spritefusion.com/pixel-art-vfx/power-up), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, band, flare, sparkle, clamp, seg, smooth, ease, noise2, fract, rand, scale, TAU, WHITE, READY } from "../../core/index.js";
-import { spell, drawWord, tintActor, lightActor, haloActor } from "./_lib.js";
+import { spell, drawWord, tintActor, lightActor, haloActor } from "./shared.js";
 
 export const meta = {
   name: "Level up",

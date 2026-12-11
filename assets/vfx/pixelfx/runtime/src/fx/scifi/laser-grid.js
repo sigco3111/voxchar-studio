@@ -1,7 +1,7 @@
 // The beam's build (the ramp across it, a hot core, light along it) is adapted from Sprite Fusion's open-source
 // energy beam (https://www.spritefusion.com/pixel-art-vfx/energy), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { P, Rng, fit, sparkle, tileFbm, clamp, lerp, rand, hex, mix, TAU, WHITE } from "../../core/index.js";
-import { Ghosts } from "./_lib.js";
+import { Ghosts } from "./shared.js";
 
 export const meta = {
   name: "Laser grid",

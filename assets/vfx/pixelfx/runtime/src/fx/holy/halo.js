@@ -1,5 +1,5 @@
 import { fit, sparkle, cycle, TAU, WHITE, mix, luma } from "../../core/index.js";
-import { GOLD } from "./_lib.js";
+import { GOLD } from "./shared.js";
 
 export const meta = {
   name: "Halo",

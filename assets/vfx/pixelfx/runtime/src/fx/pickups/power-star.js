@@ -1,7 +1,7 @@
 // The rays and the white-hearted glints follow Sprite Fusion's open-source sparkle
 // (https://www.spritefusion.com/pixel-art-vfx/sparkle), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, fly, TAU, WHITE, hex } from "../../core/index.js";
-import { Layer, glint, blobShadow } from "./_lib.js";
+import { Layer, glint, blobShadow } from "./shared.js";
 
 export const meta = {
   name: "Power star",

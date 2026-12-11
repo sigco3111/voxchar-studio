@@ -1,5 +1,5 @@
 import { cycle, fit, clamp, smooth, tileNoise, TAU, WHITE, mix } from "../../core/index.js";
-import { halo } from "./_lib.js";
+import { halo } from "./shared.js";
 
 export const meta = {
   name: "Necro skulls",

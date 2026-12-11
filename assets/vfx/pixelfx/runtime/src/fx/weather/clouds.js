@@ -2,7 +2,7 @@
 // after Sprite Fusion's open-source fog (https://www.spritefusion.com/pixel-art-vfx/fog), MIT License,
 // Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, rand, wrap, mix, TAU, WHITE } from "../../core/index.js";
-import { clip, box, bayer } from "./_lib.js";
+import { clip, box, bayer } from "./shared.js";
 
 export const meta = {
   name: "Clouds",

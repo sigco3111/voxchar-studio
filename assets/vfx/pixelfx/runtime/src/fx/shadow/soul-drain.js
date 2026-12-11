@@ -1,5 +1,5 @@
 import { cycle, fit, smooth, ease, rand, TAU, WHITE } from "../../core/index.js";
-import { VOID, ringFast, halo } from "./_lib.js";
+import { VOID, ringFast, halo } from "./shared.js";
 
 export const meta = {
   name: "Soul drain",

@@ -1,7 +1,7 @@
 // The rocks, grit, rolling floor dust and dust column are adapted from Sprite Fusion's open-source explosion
 // (https://www.spritefusion.com/pixel-art-vfx/explosion), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Bits, Lights, P, PF, B, Rng, fit, band, clamp, smooth, ease, TAU, WHITE, mix } from "../../core/index.js";
-import { stone, star, makeCracks, drawCracks, frontCrescent, rock, rockShape, SOOT } from "./_lib.js";
+import { stone, star, makeCracks, drawCracks, frontCrescent, rock, rockShape, SOOT } from "./shared.js";
 
 export const meta = {
   name: "Ground slam",

@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source heal and fire (https://www.spritefusion.com/pixel-art-vfx/heal),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, hex, mix, luma, rand, Rng, clamp, TAU } from "../../core/index.js";
-import { shape, colorAt, eyes, icon, bitmap, travel, ember } from "./_lib.js";
+import { shape, colorAt, eyes, icon, bitmap, travel, ember } from "./shared.js";
 
 export const meta = {
   name: "Rage",

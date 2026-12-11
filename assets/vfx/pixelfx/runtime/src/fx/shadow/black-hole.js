@@ -1,7 +1,7 @@
 // The dithered tone ramp and the brighter, bluer approaching side are adapted from Sprite Fusion's open-source
 // black-hole (https://www.spritefusion.com/pixel-art-vfx/black-hole), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, clamp, smooth, TAU, WHITE, hex, mix } from "../../core/index.js";
-import { VOID, halo, unlight } from "./_lib.js";
+import { VOID, halo, unlight } from "./shared.js";
 
 export const meta = {
   name: "Black hole",

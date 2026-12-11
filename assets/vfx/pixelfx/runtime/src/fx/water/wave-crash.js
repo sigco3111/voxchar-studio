@@ -2,7 +2,7 @@
 // follows Sprite Fusion's open-source slash (https://www.spritefusion.com/pixel-art-vfx/slash),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, noise, noise2, TAU, WHITE } from "../../core/index.js";
-import { WATER, Drops, Ripples, Mist, billow } from "./_lib.js";
+import { WATER, Drops, Ripples, Mist, billow } from "./shared.js";
 
 export const meta = {
   name: "Wave crash",

@@ -1,7 +1,7 @@
 // The flash lobes, spark, smoke wisp and casing recipes are adapted from Sprite Fusion's open-source
 // muzzle-flash (https://www.spritefusion.com/pixel-art-vfx/muzzle-flash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { clamp, rand, rng, wrap, fit, fly, flyV, hex, mix, TAU, WHITE } from "../../core/index.js";
-import { flashShape, flash, spark, cloud, casing, drawCasing } from "./_lib.js";
+import { flashShape, flash, spark, cloud, casing, drawCasing } from "./shared.js";
 
 export const meta = {
   name: "SMG burst",

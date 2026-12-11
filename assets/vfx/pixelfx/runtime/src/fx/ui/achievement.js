@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, sparkle, star, clamp, seg, ease, rand, TAU, WHITE, hex } from "../../core/index.js";
-import { spell, drawWord, panel } from "./_lib.js";
+import { spell, drawWord, panel } from "./shared.js";
 
 export const meta = {
   name: "Achievement",

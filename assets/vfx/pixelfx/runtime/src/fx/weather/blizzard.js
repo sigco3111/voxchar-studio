@@ -1,7 +1,7 @@
 // Snow driven near-flat by the wind (depth layers of streaks, a gusty wind) after Sprite Fusion's open-source snow
 // (https://www.spritefusion.com/pixel-art-vfx/snow), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fit, clamp, smooth, rand, wrap, mix, TAU, WHITE } from "../../core/index.js";
-import { clip, rows, field, sample, trips } from "./_lib.js";
+import { clip, rows, field, sample, trips } from "./shared.js";
 
 export const meta = {
   name: "Blizzard",

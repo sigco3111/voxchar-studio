@@ -2,7 +2,7 @@
 // adapted from Sprite Fusion's open-source heal (https://www.spritefusion.com/pixel-art-vfx/heal),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { cycle, fit, hex, mix, sparkle, flare, rand, TAU } from "../../core/index.js";
-import { icon, bitmap, shaped, starShape } from "./_lib.js";
+import { icon, bitmap, shaped, starShape } from "./shared.js";
 
 export const meta = {
   name: "Stunned",

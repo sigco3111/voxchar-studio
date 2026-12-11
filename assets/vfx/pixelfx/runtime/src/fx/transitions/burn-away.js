@@ -1,7 +1,7 @@
 // The layered flame tongues and the licks, embers and smoke shed off a burning edge follow Sprite Fusion's
 // open-source fire (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, hex, mix, clamp, smooth, ease, fbm, noise, noise2, rand, TAU, WHITE, SMOKE_RAMP } from "../../core/index.js";
-import { W, H, screenMeta, clipTo, field, pixels, lifeLeft, rect } from "./_lib.js";
+import { W, H, screenMeta, clipTo, field, pixels, lifeLeft, rect } from "./shared.js";
 
 export const meta = screenMeta({
   name: "Burn away",

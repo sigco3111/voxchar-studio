@@ -1,7 +1,7 @@
 // The flames that cool into smoke, the embers and the smouldering glow are adapted from Sprite Fusion's
 // open-source fire (https://www.spritefusion.com/pixel-art-vfx/fire), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, PF, Rng, fit, clamp, smooth, ease, rand, noise, WHITE, hex, mix, READY } from "../../core/index.js";
-import { bodyOf } from "./_lib.js";
+import { bodyOf } from "./shared.js";
 
 export const meta = {
   name: "Dissolve burn",

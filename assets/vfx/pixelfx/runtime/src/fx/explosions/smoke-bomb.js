@@ -1,5 +1,5 @@
 import { Particles, Lights, P, Rng, fit, flare, clamp, smooth, TAU, WHITE, hex } from "../../core/index.js";
-import { lobe, cull, fadeEdges, pool, OUTLINE } from "./_lib.js";
+import { lobe, cull, fadeEdges, pool, OUTLINE } from "./shared.js";
 
 export const meta = {
   name: "Smoke bomb",

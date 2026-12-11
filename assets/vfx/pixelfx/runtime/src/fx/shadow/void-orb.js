@@ -1,5 +1,5 @@
 import { cycle, fit, clamp, smooth, ease, fbm, TAU, WHITE, mix } from "../../core/index.js";
-import { VOID, halo, ringLight, ringFast, unlight } from "./_lib.js";
+import { VOID, halo, ringLight, ringFast, unlight } from "./shared.js";
 
 export const meta = {
   name: "Void orb",

@@ -2,7 +2,7 @@
 // pieces, mist and light) is adapted from Sprite Fusion's open-source ice freeze (https://www.spritefusion.com/pixel-art-vfx/ice),
 // MIT License, Copyright (c) 2026 Hugo Duprez.
 import { Particles, Lights, P, Rng, fit, sparkle, clamp, smooth, ease, lerp, rand, TAU, WHITE, READY } from "../../core/index.js";
-import { drawRock, stoneShape, drawLeaf, floorCrack } from "./_lib.js";
+import { drawRock, stoneShape, drawLeaf, floorCrack } from "./shared.js";
 
 export const meta = {
   name: "Root snare",
