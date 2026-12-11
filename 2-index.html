@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>복셀 캐릭터 제작기 — voxchar-studio</title>
+<style>
+  @font-face { font-family: 'Galmuri11'; src: url('vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Galmuri9'; src: url('vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #141a26; color: #dfe6ef; font-family: 'Galmuri11', monospace; padding: 40px 20px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { color: #c9a44a; font-size: 22px; margin-bottom: 6px; }
+  .sub { font-family: 'Galmuri9', monospace; color: #8a94a8; font-size: 12px; margin-bottom: 24px; }
+  .cards { display: grid; gap: 14px; }
+  a.card {
+    display: block; background: #1b2231; border: 1px solid #2c3547; padding: 18px;
+    color: #dfe6ef; text-decoration: none;
+  }
+  a.card:hover { border-color: #c9a44a; }
+  a.card b { color: #c9a44a; display: block; margin-bottom: 6px; font-size: 15px; }
+  a.card span { font-family: 'Galmuri9', monospace; font-size: 11px; color: #9fb0c8; line-height: 1.6; }
+  img { max-width: 100%; border: 1px solid #2c3547; margin-top: 18px; }
+  .repo { margin-top: 24px; font-family: 'Galmuri9', monospace; font-size: 11px; color: #66748c; }
+  .repo a { color: #7ab8d9; }
+</style>
+</head>
+<body>
+<main>
+  <h1>복셀 캐릭터 제작기</h1>
+  <div class="sub">스물여덟 번째 밤 · 다른 게임에서도 재사용 가능한 코드 기반 복셀 캐릭터 툴 (v1.0)</div>
+  <div class="cards">
+    <a class="card" href="editor/">
+      <b>캐릭터 제작기 열기</b>
+      <span>파츠·팔레트·체형을 고르고 모션을 미리 보며 캐릭터를 만듭니다. 외형 코드 발급·불러오기, 슬롯 저장(로컬), 전투 검증 시퀀스, PNG 저장.</span>
+    </a>
+    <a class="card" href="examples/arena-reuse/">
+      <b>재사용 예제: 연습장</b>
+      <span>제작기 없이 lib/ 코드만으로 외형 코드를 불러와 캐릭터를 생성하는 별개 예제입니다. 게임에서 쓰는 방식 그대로입니다.</span>
+    </a>
+  </div>
+  <img src="docs/screenshots/editor-ui.png" alt="제작기 화면">
+  <div class="repo">소스 · 사용법 · 검증: <a href="https://github.com/sigco3111/voxchar-studio">github.com/sigco3111/voxchar-studio</a></div>
+</main>
+</body>
+</html>
