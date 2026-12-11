@@ -22,7 +22,8 @@ const srv=http.createServer(async (req,res)=>{
 });
 await new Promise(done=>srv.listen(0,'127.0.0.1',done));
 const BASE=`http://127.0.0.1:${srv.address().port}`;
-const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
+async function shot(page,path){for(let a=0;a<3;a++){try{await page.screenshot({path,captureBeyondViewport:false});return;}catch(e){if(a===2)throw e;await new Promise(r=>setTimeout(r,2000));}}}
+const B=await puppeteer.launch({executablePath:process.env.CHROME_PATH||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync),headless:true,protocolTimeout:600000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars']});
 const errors=[];
 async function page(url,width=1180,height=810){
   const p=await B.newPage();p.on('pageerror',e=>errors.push(e.message));
@@ -37,6 +38,8 @@ const variants=[
   {name:'무덤 방랑자',head:'cwSkeletonHead',torso:'cwSkeletonBody',legs:'cwSkeletonLeg',arms:'cwSkeletonArm',weapon:'cwSwordStone',shield:'fmTargetShield',extras:['zdScroll','zdPotionGreen']},
   {name:'잿빛 파수꾼',head:'cwDemonHead',torso:'cwDemonBody',legs:'cwDemonLeg',arms:'cwDemonArm',weapon:'fmAxe',shield:'none',extras:['zdSackCoins','zdLantern']},
   {name:'묘지 수문장',head:'cwZombieHead',torso:'cwZombieBody',legs:'cwZombieLeg',arms:'cwZombieArm',weapon:'cwShovelWood',shield:'none',extras:['fmBook','zdPotionRed']},
+  {name:'거인 산적',head:'cwGiantHead',torso:'cwGiantBody',legs:'cwGiantLeg',arms:'cwGiantArm',weapon:'zaBattleAxe',shield:'zaShieldTower',extras:['zaHatViking','zdBannerRed','fmBucket']},
+  {name:'치비 모험가',head:'hood',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
 const clips=['idle','walk','thrust','smash','charge','hit'];
@@ -116,18 +119,18 @@ try {
       await ap.evaluate(([m,t])=>{window.__setMotion(m);window.__setTime(t);},[m,t]);
     }
     await studio.evaluate(()=>{window.__setPreview(0,'idle');window.__setTime(.24);});
-    if(fullShots || i===0 || i===1 || i===3) await studio.screenshot({path:resolve(SHOTS,`sample-${i+1}.png`)});
+    if(fullShots || i===0 || i===1 || i===3) await shot(studio,resolve(SHOTS,`sample-${i+1}.png`));
   }
   check('조합 코드 7종에서 편집기와 연습장 동일, 대표 조합은 양쪽에서 6개 클립 렌더');
   const show=encodeSpec(build(variants[0]));
   await studio.evaluate(c=>{window.__loadCode(0,c);window.__setPreview(0,'walk');window.__setTime(.23);},show);
-  await studio.screenshot({path:resolve(SHOTS,'studio-walk.png')});
+  await shot(studio,resolve(SHOTS,'studio-walk.png'));
   await ap.evaluate(c=>{window.__loadCode(c);window.__setMotion('walk');window.__setTime(.23);},show);
-  await ap.screenshot({path:resolve(SHOTS,'arena-walk.png')});
+  await shot(ap,resolve(SHOTS,'arena-walk.png'));
   await ap.evaluate(()=>{window.__setCam(.92,.13,3.45,1.03);window.__setMotion('smash');window.__setTime(.54);});
-  await ap.screenshot({path:resolve(SHOTS,'arena-smash.png')});
+  await shot(ap,resolve(SHOTS,'arena-smash.png'));
   await ap.evaluate(()=>{window.__setCam(Math.PI+.87,.11,2.5,.87);window.__setMotion('idle');window.__setTime(.24);});
-  await ap.screenshot({path:resolve(SHOTS,'arena-rear.png')});
+  await shot(ap,resolve(SHOTS,'arena-rear.png'));
   await studio.close();await ap.close();
   assert.deepEqual(errors,[]);check('브라우저 JS/HTTP 오류 없음');
   await writeFile(resolve(SHOTS,'report.json'),JSON.stringify({checks,browserStats},null,2)+'\n');
