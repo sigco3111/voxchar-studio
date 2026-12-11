@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스물여덟 번째 밤 — 복셀 캐릭터 제작기</title>
+<style>
+  @font-face { font-family: 'Galmuri11'; src: url('../vendor/Galmuri11.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Galmuri9'; src: url('../vendor/Galmuri9.woff2') format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #141a26; }
+  body { font-family: 'Galmuri11', monospace; color: #dfe6ef; }
+  #app { position: fixed; inset: 0; }
+  #panel {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 292px;
+    background: rgba(16, 20, 30, 0.92);
+    border-right: 2px solid #2c3547;
+    padding: 12px 12px 20px; overflow-y: auto; z-index: 10;
+    font-size: 13px;
+  }
+  #panel h1 { font-size: 15px; color: #c9a44a; margin-bottom: 2px; letter-spacing: 0.5px; }
+  #panel .sub { font-family: 'Galmuri9', monospace; color: #8a94a8; margin-bottom: 12px; font-size: 11px; }
+  .row { margin-bottom: 10px; }
+  .lbl { color: #8a94a8; font-family: 'Galmuri9', monospace; font-size: 11px; margin-bottom: 4px; }
+  button { font-family: 'Galmuri11', monospace; cursor: pointer; }
+  .opt {
+    display: inline-block; background: #232b3c; color: #c6cfdd;
+    border: 1px solid #37415a; padding: 4px 7px; margin: 0 4px 4px 0; font-size: 12px;
+  }
+  .opt.on { background: #c9a44a; color: #1a150a; border-color: #c9a44a; }
+  .sw {
+    display: inline-block; width: 24px; height: 24px; margin: 0 5px 5px 0;
+    border: 2px solid #37415a; cursor: pointer;
+  }
+  .sw.on { border-color: #fff; }
+  input[type="text"] {
+    width: 100%; background: #1b2231; color: #dfe6ef; border: 1px solid #37415a;
+    font-family: 'Galmuri11', monospace; font-size: 12px; padding: 5px 7px;
+  }
+  textarea {
+    width: 100%; height: 56px; background: #1b2231; color: #dfe6ef; border: 1px solid #37415a;
+    font-family: 'Galmuri9', monospace; font-size: 10px; padding: 5px 7px; resize: vertical;
+  }
+  input[type="range"] { width: 100%; accent-color: #c9a44a; }
+  .slots { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .slots button { padding: 6px 8px; font-size: 12px; background: #232b3c; color: #c6cfdd; border: 1px solid #37415a; }
+  .slots button.on { background: #3f6b4f; color: #fff; border-color: #5a8f6d; }
+  .slots button.add { background: #3b5a7a; border-color: #5a84b0; color: #fff; }
+  .mo-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .mo { flex: 1; min-width: 52px; padding: 6px 0; font-size: 12px; background: #232b3c; color: #c6cfdd; border: 1px solid #37415a; }
+  .mo.on { background: #7a3b3b; color: #fff; border-color: #a05a5a; }
+  .wide-btn {
+    width: 100%; margin-top: 8px; padding: 9px 0; font-size: 13px;
+    background: #3b5a7a; color: #fff; border: 1px solid #5a84b0;
+  }
+  .mini-btn {
+    padding: 5px 8px; font-size: 11px; background: #232b3c; color: #c6cfdd; border: 1px solid #37415a; margin: 0 4px 4px 0;
+  }
+  .mini-btn.warn { background: #5a2e2e; border-color: #8a4a4a; color: #e8c8c8; }
+  #status {
+    margin-top: 10px; padding: 8px; background: #1b2231; border: 1px solid #2c3547;
+    font-family: 'Galmuri9', monospace; font-size: 10px; color: #9fb0c8; line-height: 1.5;
+    word-break: keep-all; white-space: pre-wrap;
+  }
+  #hint {
+    position: fixed; right: 12px; bottom: 10px; z-index: 10;
+    font-family: 'Galmuri9', monospace; font-size: 10px; color: #66748c;
+    background: rgba(16,20,30,0.7); padding: 5px 8px; border: 1px solid #232b3c;
+  }
+  .divider { border-top: 1px solid #2c3547; margin: 12px 0; }
+  .slider-val { color: #c9a44a; font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="panel">
+  <h1>스물여덟 번째 밤</h1>
+  <div class="sub">복셀 캐릭터 제작기 v1.0 — 생성 코드와 편집 화면 분리(lib/ + editor/)</div>
+
+  <div class="lbl">캐릭터 슬롯</div>
+  <div class="slots" id="slots"></div>
+  <div class="row">
+    <input type="text" id="char-name" maxlength="20" placeholder="캐릭터 이름">
+    <div style="margin-top:5px">
+      <button class="mini-btn" id="btn-rename">이름 적용</button>
+      <button class="mini-btn warn" id="btn-delete">슬롯 삭제</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div id="part-rows"></div>
+
+  <div class="row"><div class="lbl">장식 (복수 선택)</div><div id="part-extras"></div></div>
+
+  <div class="divider"></div>
+  <div class="row">
+    <div class="lbl">키 <span class="slider-val" id="scale-val"></span></div>
+    <input type="range" id="scale" min="0.7" max="1.6" step="0.01">
+  </div>
+  <div class="row">
+    <div class="lbl">폭 <span class="slider-val" id="wide-val"></span></div>
+    <input type="range" id="wide" min="0.7" max="1.6" step="0.01">
+  </div>
+
+  <div class="divider"></div>
+  <div id="pal-rows"></div>
+
+  <div class="divider"></div>
+  <div class="row">
+    <div class="lbl">공격 모션</div>
+    <div class="mo-row" id="attack-row"></div>
+  </div>
+  <div class="row">
+    <div class="lbl">모션 미리보기 (선택한 캐릭터)</div>
+    <div class="mo-row" id="motion-row"></div>
+  </div>
+
+  <button class="wide-btn" id="play-seq">▶ 전투 검증 시퀀스 (슬롯 1 vs 2)</button>
+
+  <div class="divider"></div>
+  <div class="lbl">외형 코드 (저장·공유·게임에서 불러오기)</div>
+  <textarea id="code-box" spellcheck="false"></textarea>
+  <div>
+    <button class="mini-btn" id="btn-code-issue">코드 발급</button>
+    <button class="mini-btn" id="btn-code-copy">복사</button>
+    <button class="mini-btn" id="btn-code-load">코드 불러오기</button>
+  </div>
+
+  <div class="divider"></div>
+  <div>
+    <button class="mini-btn" id="btn-png">이미지 저장 (PNG)</button>
+    <button class="mini-btn" id="btn-sound">효과음: 켜짐</button>
+    <button class="mini-btn warn" id="btn-reset">전체 초기화</button>
+  </div>
+
+  <div id="status"></div>
+</div>
+<div id="hint">드래그: 회전 · 휠: 확대/축소</div>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three.module.js" } }
+</script>
+<script type="module" src="editor.js"></script>
+</body>
+</html>
