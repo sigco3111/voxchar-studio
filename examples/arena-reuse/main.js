@@ -105,7 +105,7 @@ spawn(specFromUrl());
 // Motion cycling
 let motion = params.get('motion') || 'walk';
 if (!CLIP_DEFS.some(([m]) => m === motion)) motion = 'walk';
-const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9, jump: 1.3, bow: 1.8, cast: 1.4, block: 1.6, greet: 1.6, die: 2.6 };
+const MOTION_DUR = { idle: 2.4, walk: 1.6, thrust: 1.15, smash: 1.2, charge: 1.15, hit: 0.9, jump: 1.3, bow: 1.8, cast: 1.4, block: 1.6, greet: 1.6, die: 2.6, slash: 1.1, uppercut: 1.15, throw: 1.3, whirlwind: 1.4, shieldbash: 1.1, kick: 1.15 };
 
 function applyMotion(t) {
   rig.root.position.set(0, 0, 0);

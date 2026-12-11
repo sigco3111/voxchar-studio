@@ -192,7 +192,7 @@ for (const [name, url] of stills) {
   for (const m of clipIds) {
     await page.evaluate((mm) => { window.__setMotion(mm); window.__setTime(0.45); }, m);
   }
-  check('all clips render', clipIds.length === 18, `${clipIds.length} clips`);
+  check('all clips render', clipIds.length === 24, `${clipIds.length} clips`);
   await page.close();
 }
 

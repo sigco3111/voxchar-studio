@@ -23,6 +23,8 @@ const SHOTS = [
   ['dance', 'dance', 0.4], ['stagger', 'stagger', 0.6], ['sleep', 'sleep', 1.0],
   ['jump', 'jump', 0.585], ['bow', 'bow', 0.86], ['cast', 'cast', 0.77],
   ['block', 'block', 0.8], ['greet', 'greet', 0.72], ['die', 'die', 1.82],
+  ['slash', 'slash', 0.55], ['uppercut', 'uppercut', 0.71], ['kick', 'kick', 0.63],
+  ['throw', 'throw', 0.78], ['whirlwind', 'whirlwind', 0.63], ['shieldbash', 'shieldbash', 0.61],
 ];
 for (const [name, motion, t] of SHOTS) {
   const page = await browser.newPage();

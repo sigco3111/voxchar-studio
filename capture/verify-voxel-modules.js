@@ -42,7 +42,7 @@ const variants=[
   {name:'치비 모험가',head:'hair',torso:'tunic',legs:'trousers',arms:'cloth',weapon:'zaKatana',shield:'zaShieldBuckler',extras:['zaHatStraw','zaCape','zaPotionFlask']},
 ];
 const build=({name,...parts})=>normalizeSpec({...PRESETS.militia,name,parts:{...PRESETS.militia.parts,...parts}});
-const clips=['idle','walk','run','jump','thrust','smash','charge','bow','cast','block','hit','die','greet','wave','cheer','dance','stagger','sleep'];
+const clips=['idle','walk','run','jump','thrust','smash','charge','bow','cast','slash','uppercut','throw','whirlwind','shieldbash','kick','block','hit','die','greet','wave','cheer','dance','stagger','sleep'];
 const checks=[];
 const fullShots=process.env.VOXEL_ALL_SHOTS === '1';
 const check=(name, detail)=>{checks.push([name, detail]);console.log('PASS',name,detail ?? '');};
