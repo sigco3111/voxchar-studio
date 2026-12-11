@@ -92,6 +92,8 @@
   .mini-btn {
     padding: 5px 8px; font-size: 11px; background: #232b3c; color: #c6cfdd; border: 1px solid #37415a; margin: 0 4px 4px 0;
   }
+  summary.mini-btn { cursor: pointer; }
+  .mini-btn:disabled { opacity: 0.55; cursor: default; }
   .mini-btn.warn { background: #5a2e2e; border-color: #8a4a4a; color: #e8c8c8; }
   #status {
     margin-top: 10px; padding: 8px; background: #1b2231; border: 1px solid #2c3547;
@@ -168,6 +170,13 @@
     <div class="mo-row" id="motion-row"></div>
   </div>
 
+  <details class="row" id="pixel-catalog">
+    <summary class="mini-btn">PixelFX 전체 효과 (244종)</summary>
+    <label class="lbl" for="pixel-pick">효과 선택</label>
+    <select id="pixel-pick" class="library-select" disabled><option value="">목록 불러오는 중…</option></select>
+    <button class="mini-btn" id="pixel-preview" disabled>효과 미리보기</button>
+    <p id="pixel-desc" class="lbl" aria-live="polite"></p>
+  </details>
   <button class="wide-btn" id="play-seq">▶ 전투 검증 시퀀스 (슬롯 1 vs 2)</button>
 
   <div class="divider"></div>

@@ -117,7 +117,8 @@ export class FxTarget {
       depthTest: true, depthWrite: true, depthFunc: THREE.AlwaysDepth, colorWrite: false,
     }));
     this.params = { smokeOccludesGlow: 0.5, distortion: 1, ca: 0.35 };
-    this.invert = new THREE.Vector4();
+    // Vector4 defaults to w=1. Zero the strength so ordinary casts are not inverted.
+    this.invert = new THREE.Vector4(0, 0, 0, 0);
     this.composite = new FullscreenQuad(rawPass(COMPOSITE, {
       ...U, uScene: { value: null }, uMedia: { value: this.rt.textures[0] }, uWeight: { value: this.rt.textures[1] }, uEmit: { value: this.rt.textures[2] },
       uFxDepth: { value: this.rt.depthTexture }, uPartState: { value: null },
@@ -139,7 +140,13 @@ export class FxTarget {
     timer?.begin('fx');
     r.setRenderTarget(this.rt);
     r.setClearColor(0x000000, 1);
-    r.clear(true, true, false);
+    // Revealage starts at one; the other two MRT attachments start at zero.
+    const gl = r.getContext();
+    r.state.buffers.color.setMask(true);
+    gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 1]);
+    gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]);
+    gl.clearBufferfv(gl.COLOR, 2, [0, 0, 0, 0]);
+    r.clear(false, true, false);
     this.prepass.render(r, this.rt);
     r.render(fxScene, camera);
     timer?.begin('fxComp');

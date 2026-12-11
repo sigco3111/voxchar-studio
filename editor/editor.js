@@ -218,10 +218,15 @@ loadSfx();
 // Modes & capture protocol
 let mode = captureMode ? (params.get('mode') || 'seq') : 'ui';
 let seqTime = 0;
+let pixelCatalog, catalogPreview;
+let catalogAge = 0;
+function getPixelCatalog() {
+  return pixelCatalog ??= import('./pixel-catalog.js');
+}
 
 function drawPixels(t, isSequence) {
   pixels.begin();
-  if (!pixelsOn) return;
+  if (!pixelsOn || catalogPreview?.active()) return;
   const cue = (key, rig, clip, age) => {
     const spec = motionCues[clip];
     if (spec) pixels.show(key, spec[1], rig, spec[2], age);
@@ -382,8 +387,13 @@ function bootLive() {
       else { applySequence(seqTime); drawPixels(seqTime, true); }
       if (mode !== 'seq') { applyPreview(clock.t); drawPixels(clock.t, false); }
     } else {
-      applyPreview(clock.t);
-      drawPixels(clock.t, false);
+      const t = catalogPreview?.active() ? catalogAge : clock.t;
+      applyPreview(t);
+      drawPixels(t, false);
+    }
+    if (catalogPreview?.active()) {
+      catalogAge += dt;
+      catalogPreview.draw(rigs[sel], catalogAge);
     }
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
@@ -640,6 +650,7 @@ function rebuildUI() {
     b.textContent = label;
     b.className = 'mo' + (mode === 'preview' && preview.motion === m && preview.slot === sel ? ' on' : '');
     b.onclick = () => {
+      catalogPreview?.clear();
       mode = 'preview';
       preview = { slot: sel, motion: m };
       play('click');
@@ -672,7 +683,7 @@ function bootUI() {
   };
   $('#play-seq').onclick = () => {
     if (slots.length < 2) { setStatus('전투 검증에는 슬롯 2개가 필요합니다'); return; }
-    mode = 'seq'; seqTime = 0; play('confirm');
+    catalogPreview?.clear(); mode = 'seq'; seqTime = 0; play('confirm');
     setStatus('전투 검증 시퀀스 재생 중 (슬롯 1 vs 2)');
   };
   $('#btn-code-issue').onclick = () => {
@@ -705,9 +716,39 @@ function bootUI() {
     setStatus('현재 화면을 PNG로 저장했습니다');
   };
   const pixelsButton = $('#btn-pixels');
-  const labelPixels = () => { pixelsButton.textContent = `픽셀 효과: ${pixelsOn ? '켬' : '끔'}`; pixelsButton.setAttribute('aria-pressed', pixelsOn); };
+  const pixelPick = $('#pixel-pick'), pixelPreview = $('#pixel-preview'), pixelDesc = $('#pixel-desc');
+  let loadedCatalog, pendingCatalog, played = 0;
+  function refreshPixelPicker() { pixelPreview.disabled = !pixelsOn || !loadedCatalog || !pixelPick.value; }
+  const labelPixels = () => { pixelsButton.textContent = `픽셀 효과: ${pixelsOn ? '켬' : '끔'}`; pixelsButton.setAttribute('aria-pressed', pixelsOn); refreshPixelPicker(); };
+  const loadCatalog = () => pendingCatalog ??= getPixelCatalog().then(mod => {
+    loadedCatalog = mod;
+    catalogPreview = mod.makeCatalogPreview(scene);
+    pixelPick.firstElementChild.textContent = '효과 선택';
+    pixelPick.disabled = false;
+    for (const [key, group] of Object.entries(mod.groups)) {
+      const opt = document.createElement('optgroup');
+      opt.label = group.name;
+      for (const item of mod.catalog.filter(item => item.group === key)) opt.append(new Option(item.name, item.id));
+      pixelPick.append(opt);
+    }
+    refreshPixelPicker();
+  }).catch(() => { pixelDesc.textContent = '효과 목록을 불러오지 못했습니다.'; });
+  $('#pixel-catalog').addEventListener('toggle', e => { if (e.target.open) loadCatalog(); });
+  pixelPick.onchange = () => {
+    refreshPixelPicker();
+    pixelDesc.textContent = loadedCatalog?.catalog.find(entry => entry.id === pixelPick.value)?.desc || '';
+  };
+  pixelPreview.onclick = () => {
+    if (!pixelsOn || !loadedCatalog || !pixelPick.value) return;
+    mode = 'preview'; preview = { slot: sel, motion: loadedCatalog.motionFor(pixelPick.value) };
+    catalogAge = 0;
+    if (catalogPreview.start(pixelPick.value)) {
+      pixelPreview.dataset.played = String(++played);
+      rebuildUI();
+    }
+  };
   labelPixels();
-  pixelsButton.onclick = () => { pixelsOn = !pixelsOn; labelPixels(); if (!pixelsOn) pixels.begin(); };
+  pixelsButton.onclick = () => { pixelsOn = !pixelsOn; labelPixels(); if (!pixelsOn) { pixels.begin(); catalogPreview?.clear(); } };
   pixels.ready.then(ok => { if (!ok) { pixelsButton.disabled = true; pixelsButton.textContent = '픽셀 효과: 로드 실패'; } });
   $('#btn-sound').onclick = () => {
     soundOn = !soundOn;

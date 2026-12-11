@@ -3,7 +3,7 @@
 // (?preset=militia|watcher), spawns it in a training-ground scene that shares
 // no code with the editor, and cycles its motion clips.
 import * as THREE from 'three';
-import { makeArenaVfx } from './effekseer-vfx.js';
+import { arenaEffectCatalog, makeArenaVfx } from './effekseer-vfx.js';
 import { buildCharacter, CLIPS, LOOPING_CLIPS, poseIdle, hitKnock, thrustLunge, chargeDash } from '../../lib/voxchar.js';
 import { PRESETS, CLIP_DEFS, normalizeSpec, cloneSpec, encodeSpec, decodeSpec } from '../../lib/spec.js';
 
@@ -211,10 +211,31 @@ if (captureMode) {
   let last = performance.now();
   const clock = { t: 0 };
   let motionStart = 0, priorMotion = motion, priorRig = rig;
-  const vfxButton = $('#btn-vfx');
+  const vfxButton = $('#btn-vfx'), fxPick = $('#arena-fx-pick'), fxPreview = $('#arena-fx-preview');
+  let played = 0, previewPending = false, turn = 0;
+  for (const group of new Set(arenaEffectCatalog.map(e => e.group))) {
+    const options = document.createElement('optgroup'); options.label = group;
+    for (const effect of arenaEffectCatalog.filter(e => e.group === group)) options.append(new Option(effect.label, effect.id));
+    fxPick.append(options);
+  }
+  function updatePreviewButton() { fxPreview.disabled = !effectsOn || !fxPick.value || previewPending; }
+  fxPick.onchange = () => { turn++; previewPending = false; updatePreviewButton(); };
+  fxPreview.onclick = async () => {
+    if (!effectsOn || !fxPick.value || previewPending) return;
+    const id = fxPick.value, token = ++turn;
+    const label = fxPick.selectedOptions[0].textContent;
+    previewPending = true; updatePreviewButton(); status(`${label} 불러오는 중…`);
+    try {
+      if (!await arenaVfx.prepare(id)) throw Error('효과 런타임을 시작하지 못했습니다.');
+      if (turn !== token || !effectsOn) return;
+      if (arenaVfx.playPreview(id, rig)) { fxPreview.dataset.played = String(++played); status(`효과 재생: ${label}`); }
+    } catch (error) { if (turn === token) status(`${label} 재생 실패: ${error.message}`); }
+    finally { if (turn === token) { previewPending = false; updatePreviewButton(); } }
+  };
   vfxButton.onclick = async () => {
     if (effectsOn) {
       effectsOn = false;
+      turn++; previewPending = false; updatePreviewButton();
       arenaVfx.clear();
       vfxButton.textContent = '3D 효과: 끔';
       vfxButton.setAttribute('aria-pressed', 'false');
@@ -226,6 +247,7 @@ if (captureMode) {
     vfxButton.textContent = effectsOn ? '3D 효과: 켬' : '3D 효과를 불러올 수 없음';
     vfxButton.setAttribute('aria-pressed', effectsOn);
     vfxButton.disabled = !effectsOn;
+    updatePreviewButton();
     if (effectsOn) { motion = 'slash'; motionStart = clock.t; markMotion(); }
   };
   function frame(now) {

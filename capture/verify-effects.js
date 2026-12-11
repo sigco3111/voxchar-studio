@@ -6,6 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
+import { effects as pixelEffects } from '../assets/vfx/pixelfx/runtime/src/fx/index.js';
+import { clearFrame, composite, createFrame, createFx } from '../assets/vfx/pixelfx/runtime/src/core/fx.js';
+import { EFFECTS as arenaEffects } from '../assets/vfx/effekseer/catalog.js';
+import { SPELL_KO } from '../examples/arena-elements/vendor/elements/names-ko.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const prefix = '/voxchar-studio/';
@@ -42,6 +46,23 @@ async function open(route, mobile = false) {
 const png = page => page.evaluate(() => document.querySelector('#app canvas').toDataURL('image/png'));
 const shot = (page, name) => page.screenshot({ path: path.join(shots, `${name}.png`) });
 try {
+  assert.equal(Object.keys(pixelEffects).length, 244);
+  for (const [id, mod] of Object.entries(pixelEffects)) {
+    const { size: [w, h], origin: [x, y], duration } = mod.meta;
+    const instance = createFx(mod, { x, y, seed: 71 });
+    const scene = createFrame(w, h), rgba = new Uint8Array(w * h * 4);
+    let visible = false;
+    for (let step = 0; step < 20 && !visible; step++) {
+      instance.update(duration / 20);
+      instance.draw(clearFrame(scene));
+      composite(scene, rgba);
+      for (let p = 3; p < rgba.length; p += 4) if (rgba[p] > 0) { visible = true; break; }
+    }
+    assert.ok(visible, `PixelFX effect did not paint: ${id}`);
+  }
+  assert.equal(arenaEffects.length, 33);
+  for (const effect of arenaEffects) assert.ok(existsSync(path.join(root, 'assets/vfx/effekseer/effects', effect.file)), effect.file);
+  pass('PixelFX: 244 effects painted visible pixels; Effekseer: 33 registered samples present');
   browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const editor = await open('editor/?capture=1&mode=preview&solo=1&motion=slash&t=.54');
   assert.deepEqual(await editor.evaluate(() => window.__activePixels()), ['sword-slash']);
@@ -70,8 +91,15 @@ try {
     finally { HTMLAnchorElement.prototype.click = click; }
   });
   assert.deepEqual(exportResult, ['민병대원.png', true]);
+  await view.click('#pixel-catalog summary');
+  await view.waitForFunction(() => document.querySelector('#pixel-pick').options.length === 245);
+  await view.select('#pixel-pick', 'moves/fireball-throw');
+  await view.click('#pixel-preview');
+  await view.waitForFunction(() => document.querySelector('#pixel-preview').dataset.played === '1');
+  await view.click('#btn-pixels');
+  assert.equal(await view.$eval('#pixel-preview', b => b.disabled), true);
   await view.close();
-  pass('PixelFX combat and PNG export');
+  pass('PixelFX combat, PNG export and full catalog preview/toggle');
 
   const arena = await open('examples/arena-reuse/?capture=1&fx=1&motion=slash&t=.72');
   assert.deepEqual(await arena.evaluate(() => window.__vfxStatus()), { load: 'ready', active: 'spark-hit' });
@@ -92,6 +120,10 @@ try {
   await mobileArena.tap('#btn-vfx');
   await mobileArena.waitForFunction("document.querySelector('#btn-vfx').getAttribute('aria-pressed') === 'true'", { timeout: 30000 });
   assert.ok(await mobileArena.$eval('#panel', p => p.getBoundingClientRect().height <= innerHeight * 0.41));
+  assert.deepEqual(await mobileArena.$$eval('#arena-fx-pick option[value]:not([value=""])', options => options.map(o => o.value)), arenaEffects.map(e => e.id));
+  await mobileArena.select('#arena-fx-pick', 'lightning-strike');
+  await mobileArena.tap('#arena-fx-preview');
+  await mobileArena.waitForFunction(() => document.querySelector('#arena-fx-preview').dataset.played === '1');
   await shot(mobileArena, 'effekseer-mobile');
   await mobileArena.close();
   pass('Effekseer: touch-width controls and lazy loading (emulated)');
@@ -99,11 +131,15 @@ try {
   const magic = await open(`examples/arena-elements/?capture=1&q=low&code=${encodeURIComponent(code)}`);
   assert.equal(await magic.evaluate(() => window.__code()), code);
   assert.equal(await magic.evaluate(() => window.__fx().revision), '186');
+  const activeSpells = await magic.$$eval('#spell-picker option', options => options.map(o => o.value));
+  assert.equal(activeSpells.length, 39);
+  assert.deepEqual(activeSpells.toSorted(), Object.keys(SPELL_KO).toSorted());
   let casts = 0;
-  for (const [spell, slug, n] of [['Thunderstrike', 'thunder', 85], ['Glacial Spike', 'ice', 75], ['Fireball', 'fire', 78]]) {
+  for (const [spell, slug, n] of [['Thunderstrike', 'thunder', 78], ['Glacial Spike', 'ice', 68], ['Fireball', 'fire', 71], ['Phoenix', 'phoenix', 83]]) {
     await magic.click('#clear');
     assert.equal(await magic.evaluate(() => window.__fx().sceneCasts), 0);
-    await magic.click(`[data-spell="${spell}"]`);
+    if (casts < 3) await magic.click(`[data-spell="${spell}"]`);
+    else await magic.select('#spell-picker', spell);
     assert.equal(await magic.evaluate(() => window.__queueCast()), true);
     await magic.evaluate(async count => {
       for (let i = 0; i < count; i += 15) { window.__step(Math.min(15, count - i)); await new Promise(r => setTimeout(r, 0)); }
@@ -112,7 +148,7 @@ try {
     await shot(magic, `elements-${slug}`);
   }
   await magic.close();
-  pass('Elements: editor code round trip, Three r186, 3 spells and clear');
+  pass('Elements: editor code round trip, Three r186, all 39 listed, 4 test casts and clear');
   assert.deepEqual(errors, []);
   console.log(`${completed.length}/${completed.length} effect groups passed`);
 } finally {

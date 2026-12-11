@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { buildCharacter, CLIPS } from '../../lib/voxchar.js';
 import { PRESETS, cloneSpec, normalizeSpec, validateSpec, decodeSpec, encodeSpec } from '../../lib/spec.js';
 import { cuePoint, motionCues } from '../../effects/cues.js';
+import { GROUP_KO, SPELL_KO } from './vendor/elements/names-ko.js';
+
+const quickNames = { Thunderstrike: '낙뢰', 'Glacial Spike': '빙결창' };
 
 const $ = id => document.getElementById(id);
 const canvas = $('view'), status = msg => { $('status').textContent = msg; };
@@ -71,8 +74,7 @@ async function start() {
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw Error('이 기기는 원소 마법에 필요한 WebGL2/부동소수점 렌더링을 지원하지 않습니다. 기본 연습장을 이용해 주세요.');
   const { createElements, Q } = await import('./vendor/elements/elements.js');
   renderer = new THREE.WebGLRenderer({ canvas, context: gl });
-  // The full upstream MRT compositor produces purple/black output on some drivers.
-  // The HDR scene pass keeps the original spell meshes, cores and emissive particles.
+  // Keep HDR targets single-sampled for WebGL2 compatibility.
   Q.msaa = 0;
   camera = new THREE.PerspectiveCamera(39, 1, 0.1, 120);
   const aim = new THREE.Vector3(0.1, 0.65, 0.1);
@@ -88,7 +90,6 @@ async function start() {
   Object.assign(elements.post.params, { tonemap: "neutral", autoExposure: false, motionBlur: 0, bloomStrength: 0.075 });
   if (reduced) { elements.rig.reduced = true; elements.fx.reduced = true; }
   elements.hideArena();
-  elements.view.coreOnly = true;
   elements.scenes.opaque.remove(elements.sky.background);
   elements.scenes.opaque.environment = null;
   elements.scenes.opaque.background = new THREE.Color('#222637');
@@ -140,10 +141,25 @@ async function start() {
   });
   $('cast').disabled = $('clear').disabled = $('load').disabled = false;
   status(badUrl ? '주소의 외형 코드를 읽지 못해 기본 캐릭터를 표시합니다.' : '준비 완료 · 주문을 고른 뒤 지면을 누르거나 표적에 시전하세요.');
+  const picker = $('spell-picker');
+  for (const group of elements.ELEMENTS) {
+    const options = document.createElement('optgroup');
+    options.label = GROUP_KO[group.id];
+    for (const entry of elements.ENTRIES.filter(e => e.element === group.id)) {
+      options.append(new Option(quickNames[entry.name] ?? SPELL_KO[entry.name] ?? entry.name, entry.name));
+    }
+    if (options.children.length) picker.append(options);
+  }
+  function selectSpell(name) {
+    selected = name;
+    picker.value = name;
+    for (const btn of $('spells').querySelectorAll('button')) btn.setAttribute('aria-pressed', btn.dataset.spell === name);
+  }
+  picker.disabled = false;
+  selectSpell(selected);
+  picker.onchange = () => selectSpell(picker.value);
   $('spells').addEventListener('click', e => {
-    if (!e.target.dataset.spell) return;
-    selected = e.target.dataset.spell;
-    for (const btn of $('spells').querySelectorAll('button')) btn.setAttribute('aria-pressed', btn === e.target);
+    if (e.target.dataset.spell) selectSpell(e.target.dataset.spell);
   });
   $('cast').onclick = () => castAt(target);
   $('clear').onclick = () => { elements.clear(); pending = current = null; cancelToken++; };
