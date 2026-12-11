@@ -14,3 +14,9 @@ label{font-size:11px;display:block;color:#bfb1cf;margin-top:16px}textarea{displa
 @media(max-width:650px){body{grid-template-columns:1fr;grid-template-rows:minmax(46vh,1fr) minmax(123px,42vh)}.panel{border-left:0;border-top:1px solid #483b54;padding:10px 12px}.studio-nav{margin-bottom:9px}.panel .hint{display:none}}
 
 .spell-picker label{margin-top:4px}.spell-picker select{width:100%;min-height:38px;padding:4px 7px;background:#28243a;border:1px solid #5d4b73;border-radius:4px;color:#efe8f6;font:inherit;font-size:12px}.spell-picker select:focus-visible{outline:2px solid #fad3a2;outline-offset:2px}
+
+.pixel-picker{margin:12px 0;border:1px solid #564667;border-radius:6px;background:#211e31}
+.pixel-picker summary{padding:11px 9px;min-height:44px;cursor:pointer;color:#f3d29f;font-size:12px}
+.pixel-picker summary:focus-visible{outline:2px solid #fad3a2;outline-offset:2px}
+#pixel-controls{padding:0 9px 8px}#pixel-controls .actions{margin:7px 0 5px}
+#pixel-play{min-height:44px}#pixel-note:not(:empty){margin:0;font-size:11px;color:#bfb1cf}

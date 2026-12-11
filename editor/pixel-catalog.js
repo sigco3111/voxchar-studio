@@ -39,7 +39,7 @@ export function makeCatalogPreview(scene) {
     active.sprite.material.dispose();
     active = null;
   }
-  function start(id, anchor) {
+  function start(id, anchor, { duration } = {}) {
     clear();
     const mod = effects[id];
     if (!mod) return false;
@@ -60,11 +60,12 @@ export function makeCatalogPreview(scene) {
     active = {
       id, sprite, ctx, image: ctx.createImageData(w, h), frame: createFrame(w, h),
       fx: createFx(mod, { x, y, seed: 71 }), fps: Math.min(30, meta.fps || 24), anchor: anchor || anchorByGroup[id.split('/')[0]] || 'torso',
-      duration: meta.loop ? Math.max(meta.duration, 4) : meta.duration,
+      duration: duration ?? (meta.loop ? Math.max(meta.duration, 4) : meta.duration),
+      centerX: x / w,
     };
     return true;
   }
-  function draw(rig, age) {
+  function draw(rig, age, { position, scale, offsetX = 0 } = {}) {
     if (!active || !rig) return;
     const { duration, fps, fx, sprite, anchor, frame, ctx, image } = active;
     if (age >= duration) { clear(); return; }
@@ -77,10 +78,10 @@ export function makeCatalogPreview(scene) {
       sprite.material.map.needsUpdate = true;
       active.tick = next;
     }
-    cuePoint(rig, anchor, point);
-    sprite.position.copy(point);
-    const scale = Math.min(3.8 / frame.w, 2.65 / frame.h, 0.029) * (rig.spec.scale || 1);
-    sprite.scale.set(frame.w * scale, frame.h * scale, 1);
+    sprite.position.copy(position || cuePoint(rig, anchor, point));
+    sprite.center.x = active.centerX + offsetX / frame.w;
+    const naturalScale = Math.min(3.8 / frame.w, 2.65 / frame.h, 0.029) * (rig.spec.scale || 1);
+    sprite.scale.set(frame.w * (scale?.[0] ?? naturalScale), frame.h * (scale?.[1] ?? naturalScale), 1);
   }
-  return { start, draw, clear, active: () => active?.id ?? null };
+  return { start, draw, clear, active: () => active?.id ?? null, position: () => active?.sprite.position.toArray() ?? null };
 }

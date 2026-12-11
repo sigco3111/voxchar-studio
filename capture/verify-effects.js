@@ -154,8 +154,69 @@ try {
     assert.deepEqual(await magic.evaluate(() => window.__fx()), { revision: '186', casts: ++casts, sceneCasts: 1 });
     await shot(magic, `elements-${slug}`);
   }
+  assert.equal(await magic.$eval('#pixel-effects', el => el.open), false);
+  assert.equal(await magic.$eval('#pixel-pick', el => el.disabled), true);
+  assert.equal(await magic.evaluate(() => performance.getEntriesByType('resource')
+    .some(r => r.name.includes('/pixelfx/runtime/'))), false);
+  await magic.tap('#clear');
+  await magic.tap('#pixel-summary');
+  await magic.waitForFunction(() => document.querySelector('#pixel-pick').options.length === 245);
+  assert.deepEqual(await magic.$$eval('#pixel-pick option:not([value=""])', options => options.map(o => o.value).sort()),
+    Object.keys(pixelEffects).sort());
+  assert.ok(await magic.$eval('#pixel-summary', el => el.getBoundingClientRect().height >= 44));
+  assert.ok(await magic.$eval('#pixel-play', el => el.getBoundingClientRect().height >= 44));
+  const selectPixel = async (id, placement, note) => {
+    await magic.select('#pixel-pick', id);
+    assert.equal(await magic.$eval('#pixel-note', el => el.textContent), `재생 위치: ${note}`);
+    await magic.tap('#pixel-play');
+    assert.deepEqual(await magic.evaluate(() => window.__pixelFx()?.id), id);
+    assert.equal(await magic.evaluate(() => window.__pixelFx()?.placement), placement);
+    assert.equal(await magic.evaluate(() => window.__fx().sceneCasts), 0);
+  };
+  const stepMagic = async (frames) => magic.evaluate(n => window.__step(n), frames);
+  await selectPixel('fire/fireball', 'projectile', '수정 표적');
+  await stepMagic(8);
+  const early = await magic.evaluate(() => window.__pixelFx().position);
+  assert.ok(early[0] < 0, 'fireball leaves the caster hand');
+  await stepMagic(25);
+  const near = await magic.evaluate(() => window.__pixelFx().position);
+  assert.ok(near[0] > 1.9, 'fireball reaches the crystal');
+  await shot(magic, 'elements-pixel-fire');
+  await selectPixel('lightning/lightning-strike', 'target-floor', '수정 표적');
+  await stepMagic(52);
+  assert.deepEqual(await magic.evaluate(() => window.__pixelFx().position), [2.2, 0.15, -0.35]);
+  await shot(magic, 'elements-pixel-lightning');
+  await selectPixel('holy/blessing', 'feet', '시전자');
+  await stepMagic(22);
+  assert.deepEqual(await magic.evaluate(() => window.__pixelFx().position), [-1.9, 0.035, 1]);
+  await shot(magic, 'elements-pixel-buff');
+  await selectPixel('melee/sword-slash', 'weapon', '시전자');
+  await stepMagic(8);
+  assert.ok((await magic.evaluate(() => window.__pixelFx().position))[0] < 0, 'slash stays at the weapon');
+  await shot(magic, 'elements-pixel-melee');
+  await magic.tap('#clear');
+  assert.equal(await magic.evaluate(() => window.__pixelFx()), null);
+  await selectPixel('moves/fireball-throw', 'target-sequence', '수정 표적');
+  await stepMagic(97);
+  await shot(magic, 'elements-pixel-throw');
+  await magic.tap('#pixel-summary');
+  await magic.waitForFunction(() => window.__pixelFx() === null);
   await magic.close();
+  pass('Elements PixelFX: lazy catalog, all 244 entries, target/character positions, replay and clear');
   pass('Elements: editor code round trip, Three r186, all 39 listed, 4 casts from the list and touch controls, clear, no duplicate buttons');
+
+  const liveMagic = await open('examples/arena-elements/', true);
+  assert.equal(await liveMagic.$eval('#pixel-effects', el => el.open), false);
+  await shot(liveMagic, 'elements-current-mobile');
+  await liveMagic.tap('#pixel-summary');
+  await liveMagic.waitForFunction(() => document.querySelector('#pixel-pick').options.length === 245);
+  await liveMagic.select('#pixel-pick', 'holy/blessing');
+  const viewShot = () => liveMagic.$('#view').then(el => el.screenshot());
+  const withoutFx = await viewShot();
+  await liveMagic.tap('#pixel-play');
+  assert.notDeepEqual(await viewShot(), withoutFx);
+  await liveMagic.close();
+  pass('Elements PixelFX: first visit on the normal route, realtime animation, no capture hooks');
   assert.deepEqual(errors, []);
   console.log(`${completed.length}/${completed.length} effect groups passed`);
 } finally {

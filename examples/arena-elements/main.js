@@ -14,7 +14,7 @@ const point = new THREE.Vector3();
 const positions = new THREE.Vector3(-1.9, 0, 1.0);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rig, current, pending, elapsed = 0, selected = 'Fireball', elements, renderer, camera;
-let castCount = 0, warming = false, cancelToken = 0;
+let castCount = 0, warming = false, cancelToken = 0, pixelFx, pixelLoading, graphicsLost = false;
 
 function loadCharacter(code) {
   const spec = code ? normalizeSpec(decodeSpec(code.trim())) : normalizeSpec(cloneSpec(PRESETS.militia));
@@ -31,6 +31,7 @@ function loadCharacter(code) {
 
 async function castAt(to) {
   if (!rig || !elements || pending || current || warming) return false;
+  pixelFx?.clear();
   const next = { spell: selected, target: to.clone() };
   const entry = elements.entryOf(next.spell);
   if (!entry?.spell.warm) {
@@ -40,8 +41,8 @@ async function castAt(to) {
     status('선택한 주문을 준비하는 중…');
     try { await elements.warmSpell(entry.spell); }
     catch (error) { status(`주문을 준비할 수 없습니다: ${error.message}`); return false; }
-    finally { warming = false; $('cast').disabled = false; }
-    if (cancelToken !== token || pending || current) return false;
+    finally { warming = false; $('cast').disabled = graphicsLost; }
+    if (graphicsLost || cancelToken !== token || pending || current) return false;
     status('준비 완료 · 주문을 고른 뒤 지면을 누르거나 표적에 시전하세요.');
   }
   pending = next;
@@ -65,7 +66,7 @@ function frame(dt) {
       current.didCast = true;
     }
     if (u >= 1) current = null;
-  } else CLIPS.idle(rig, elapsed);
+  } else if (!pixelFx?.frame(dt, rig, elapsed, reduced)) CLIPS.idle(rig, elapsed);
   elements.render(dt);
 }
 
@@ -136,7 +137,9 @@ async function start() {
   observer.observe(canvas);
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault(); renderer.setAnimationLoop(null);
-    $('cast').disabled = $('clear').disabled = $('load').disabled = true;
+    graphicsLost = true;
+    pixelFx?.clear();
+    $('cast').disabled = $('clear').disabled = $('load').disabled = $('pixel-pick').disabled = $('pixel-play').disabled = true;
     status('그래픽 연결이 끊겼습니다. 페이지를 새로고침하거나 기본 연습장을 이용해 주세요.');
   });
   $('cast').disabled = $('clear').disabled = $('load').disabled = false;
@@ -154,9 +157,39 @@ async function start() {
   picker.disabled = false;
   picker.onchange = () => { selected = picker.value; };
   $('cast').onclick = () => castAt(target);
-  $('clear').onclick = () => { elements.clear(); pending = current = null; cancelToken++; };
+  function clearEffects() {
+    elements.clear();
+    pixelFx?.clear();
+    pending = current = null;
+    cancelToken++;
+  }
+  $('clear').onclick = clearEffects;
+  const details = $('pixel-effects');
+  const pixelPicker = $('pixel-pick'), pixelPlay = $('pixel-play'), pixelNote = $('pixel-note');
+  function openPixelEffects() {
+    if (!details.open || pixelFx || pixelLoading || graphicsLost) return;
+    pixelPicker.firstElementChild.textContent = '목록 불러오는 중…';
+    pixelNote.textContent = '';
+    pixelLoading = import('./pixel-fx.js').then(({ setupPixelFx }) => {
+      if (graphicsLost) return;
+      pixelFx = setupPixelFx({ details, picker: pixelPicker, play: pixelPlay, note: pixelNote,
+        scene: elements.scenes.opaque, camera, target,
+        onStart() {
+          if (warming || graphicsLost) return false;
+          clearEffects();
+          return true;
+        },
+      });
+    }).catch(error => {
+      pixelPicker.firstElementChild.textContent = '목록을 불러오지 못했습니다';
+      pixelNote.textContent = '페이지를 새로고침해 주세요.';
+      console.warn('[Elements PixelFX]', error);
+    }).finally(() => { pixelLoading = null; });
+  }
+  details.addEventListener('toggle', openPixelEffects);
+  openPixelEffects();
   $('load').onclick = () => {
-    try { const spec = loadCharacter($('code').value); elements.clear(); pending = current = null; cancelToken++; status(`외형 적용 완료: ${spec.name}`); }
+    try { const spec = loadCharacter($('code').value); clearEffects(); status(`외형 적용 완료: ${spec.name}`); }
     catch (error) { status(`외형 코드 확인: ${error.message}`); }
   };
   canvas.addEventListener('click', e => {
@@ -169,6 +202,7 @@ async function start() {
     window.__step = (frames = 1) => { for (let i = 0; i < frames; i++) frame(1 / 60); return castCount; };
     window.__code = () => encodeSpec(rig.spec);
     window.__queueCast = () => castAt(target);
+    window.__pixelFx = () => pixelFx?.active() ?? null;
     window.__fx = () => ({ revision: THREE.REVISION, casts: castCount, sceneCasts: elements.casts.count() });
   } else {
     let last = performance.now();

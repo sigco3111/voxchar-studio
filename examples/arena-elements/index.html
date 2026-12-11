@@ -27,6 +27,15 @@
     <select id="spell-picker" disabled></select>
   </div>
   <div class="actions"><button id="cast" disabled>표적에 시전</button><button id="clear" disabled>효과 지우기</button></div>
+  <details class="spell-picker pixel-picker" id="pixel-effects">
+    <summary id="pixel-summary" aria-controls="pixel-controls">픽셀 효과 (244종)</summary>
+    <div id="pixel-controls">
+      <label for="pixel-pick">픽셀 효과 선택</label>
+      <select id="pixel-pick" disabled><option value="">목록 불러오는 중…</option></select>
+      <div class="actions"><button id="pixel-play" type="button" disabled>픽셀 효과 재생</button></div>
+      <p id="pixel-note" role="status"></p>
+    </div>
+  </details>
   <label for="code">외형 코드</label>
   <textarea class="studio-scroll" id="code" rows="3" spellcheck="false" placeholder="스튜디오에서 복사한 코드"></textarea>
   <button id="load" disabled>캐릭터 불러오기</button>
