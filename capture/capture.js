@@ -81,15 +81,37 @@ let savedCode = null;
   await page.goto(`${BASE}/editor/index.html`, { waitUntil: 'domcontentloaded' });
   await ready(page);
 
-  // click through the real UI: slot 1, head -> hood, palette cloth -> #7a3b3b
+  // use the real UI: slot 1, head -> hood via the unified list, palette cloth -> #7a3b3b
   await page.evaluate(() => window.__select(0));
   const before = await page.evaluate(() => window.__slots()[0].parts.head);
   await page.evaluate(() => {
-    const btn = [...document.querySelectorAll('#part-head .opt')].find((b) => b.textContent === '후드');
-    btn.click();
+    const s = document.querySelector('#part-head select');
+    s.value = 'hood';
+    s.dispatchEvent(new Event('change'));
   });
   const after = await page.evaluate(() => window.__slots()[0].parts.head);
   check('UI part change (head->후드)', before === 'helmKettle' && after === 'hood', `${before}→${after}`);
+
+  const stray = await page.evaluate(() => document.querySelectorAll('#part-rows .opt, #part-extras .opt').length);
+  check('no leftover part buttons', stray === 0, `${stray}`);
+
+  // basic decorations toggle on/off in the multi list, keeping multi-select
+  const extrasOn = await page.evaluate(() => {
+    const m = document.querySelector('#part-extras select[multiple]');
+    for (const v of ['scarf', 'satchel']) {
+      [...m.options].find((o) => o.value === v).selected = true;
+    }
+    m.dispatchEvent(new Event('change'));
+    return window.__slots()[0].parts.extras;
+  });
+  check('extras multi list on (scarf+satchel)', extrasOn.includes('scarf') && extrasOn.includes('satchel'), extrasOn.join(','));
+  const extrasOff = await page.evaluate(() => {
+    const m = document.querySelector('#part-extras select[multiple]');
+    [...m.options].find((o) => o.value === 'scarf').selected = false;
+    m.dispatchEvent(new Event('change'));
+    return window.__slots()[0].parts.extras;
+  });
+  check('extras multi list off (scarf)', !extrasOff.includes('scarf') && extrasOff.includes('satchel'), extrasOff.join(','));
 
   await page.evaluate(() => window.__setPalette(0, 'cloth', '#7a3b3b'));
   await page.evaluate(() => window.__rename(0, '수문장'));
@@ -154,6 +176,24 @@ for (const [name, url] of stills) {
   await new Promise((r) => setTimeout(r, 1800));
   await page.screenshot({ path: path.join(SHOTS, 'arena-live.png') });
   check('arena live loads', true);
+  await page.close();
+}
+
+// ---------------------------------------------------------------------------
+// 6. Mobile width (390px): panel usable, list-driven part change works
+{
+  const page = await newPage(390, 844, true); // fresh profile: preset slots
+  await page.goto(`${BASE}/editor/index.html`, { waitUntil: 'domcontentloaded' });
+  await ready(page);
+  await new Promise((r) => setTimeout(r, 1200));
+  await page.screenshot({ path: path.join(SHOTS, 'editor-mobile.png') });
+  const weapon = await page.evaluate(() => {
+    const s = document.querySelector('#part-weapon select');
+    s.value = 'mace';
+    s.dispatchEvent(new Event('change'));
+    return window.__slots()[0].parts.weapon;
+  });
+  check('mobile 390px part change (weapon->메이스)', weapon === 'mace', weapon);
   await page.close();
 }
 

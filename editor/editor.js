@@ -379,6 +379,54 @@ function libraryMenu(label, entries, selected, onPick, emptyRemoves = false) {
   return select;
 }
 
+// Unified parts list: basic box parts and owned voxel modules in one
+// dropdown per category, grouped as 기본 파츠 + per-source groups.
+function partMenu(label, basicEntries, libEntries, selected, onPick) {
+  const select = document.createElement('select');
+  select.className = 'library-select';
+  select.setAttribute('aria-label', label);
+  const basicGroup = document.createElement('optgroup');
+  basicGroup.label = '기본 파츠';
+  for (const [id, title] of basicEntries) basicGroup.appendChild(new Option(title, id));
+  select.appendChild(basicGroup);
+  const groups = new Map();
+  for (const [id, title] of libEntries) {
+    const source = VOXEL_MODULES[id].source;
+    if (!groups.has(source)) {
+      const group = document.createElement('optgroup');
+      group.label = source.split(' · ')[0];
+      groups.set(source, group); select.appendChild(group);
+    }
+    groups.get(source).appendChild(new Option(title, id));
+  }
+  select.value = selected;
+  select.onchange = () => onPick(select.value);
+  return select;
+}
+
+// Multi-toggle list for the basic decorations: tap/click toggles each row,
+// so several can stay equipped at once (socket dropdowns stay separate).
+function extrasMulti(basicExtras, onChange) {
+  const multi = document.createElement('select');
+  multi.className = 'library-select library-multi';
+  multi.multiple = true;
+  multi.size = basicExtras.length;
+  multi.setAttribute('aria-label', '기본 장식 (복수 선택)');
+  for (const [val, label] of basicExtras) {
+    const o = new Option(label, val);
+    o.selected = (slots[sel].parts.extras || []).includes(val);
+    multi.appendChild(o);
+  }
+  multi.addEventListener('mousedown', (e) => {
+    if (e.target.tagName !== 'OPTION') return;
+    e.preventDefault(); // keep native single-select behaviour out; toggle instead
+    e.target.selected = !e.target.selected;
+    multi.dispatchEvent(new Event('change'));
+  });
+  multi.addEventListener('change', () => onChange([...multi.selectedOptions].map((o) => o.value)));
+  return multi;
+}
+
 function rebuildUI() {
   // slots
   const slotsEl = $('#slots');
@@ -397,42 +445,34 @@ function rebuildUI() {
   slotsEl.appendChild(add);
   $('#char-name').value = slots[sel].name;
 
-  // parts
+  // parts: one list per category, basic + owned voxel parts together
   const partsEl = $('#part-rows');
   partsEl.innerHTML = '';
   for (const [part, opts] of Object.entries(PART_DEFS)) {
     const row = document.createElement('div');
     row.className = 'row';
+    row.id = `part-${part}`;
     row.innerHTML = `<div class="lbl">${PART_LABEL[part]}</div>`;
-    const box = document.createElement('div');
-    box.id = `part-${part}`;
-    for (const [val, label] of opts.filter(([id]) => !VOXEL_MODULES[id])) {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.className = 'opt' + (slots[sel].parts[part] === val ? ' on' : '');
-      b.onclick = () => { slots[sel].parts[part] = val; respawn(sel); saveSlots(); play('click'); rebuildUI(); };
-      box.appendChild(b);
-    }
-    row.appendChild(box);
-    const options = opts.filter(([id]) => VOXEL_MODULES[id]);
-    if (options.length) row.appendChild(libraryMenu(
-      `${PART_LABEL[part]}: 보유 복셀 파츠`, options,
-      VOXEL_MODULES[slots[sel].parts[part]] ? slots[sel].parts[part] : '',
+    row.appendChild(partMenu(
+      `${PART_LABEL[part]} 파츠 선택`,
+      opts.filter(([id]) => !VOXEL_MODULES[id]),
+      opts.filter(([id]) => VOXEL_MODULES[id]),
+      slots[sel].parts[part],
       id => { slots[sel].parts[part] = id; respawn(sel); saveSlots(); play('click'); rebuildUI(); },
     ));
     partsEl.appendChild(row);
   }
 
-  // extras
+  // extras: basic decorations as a multi-toggle list, socket modules as lists
   const exEl = $('#part-extras');
   exEl.innerHTML = '';
-  for (const [val, label] of EXTRA_DEFS.filter(([id]) => !VOXEL_MODULES[id])) {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.className = 'opt' + ((slots[sel].parts.extras || []).includes(val) ? ' on' : '');
-    b.onclick = () => { toggleExtra(sel, val); play('click'); };
-    exEl.appendChild(b);
-  }
+  const basicExtras = EXTRA_DEFS.filter(([id]) => !VOXEL_MODULES[id]);
+  exEl.appendChild(extrasMulti(basicExtras, (chosen) => {
+    const basicIds = basicExtras.map(([id]) => id);
+    const rest = (slots[sel].parts.extras || []).filter((x) => !basicIds.includes(x));
+    slots[sel].parts.extras = [...rest, ...chosen];
+    respawn(sel); saveSlots(); play('click'); rebuildUI();
+  }));
 
   const socketLabels = { back: '등', belt: '허리', chest: '가슴' };
   const current = slots[sel].parts.extras;
