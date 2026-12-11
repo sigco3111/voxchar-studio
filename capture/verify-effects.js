@@ -128,19 +128,26 @@ try {
   await mobileArena.close();
   pass('Effekseer: touch-width controls and lazy loading (emulated)');
 
-  const magic = await open(`examples/arena-elements/?capture=1&q=low&code=${encodeURIComponent(code)}`);
+  const magic = await open(`examples/arena-elements/?capture=1&q=low&code=${encodeURIComponent(code)}`, true);
   assert.equal(await magic.evaluate(() => window.__code()), code);
   assert.equal(await magic.evaluate(() => window.__fx().revision), '186');
   const activeSpells = await magic.$$eval('#spell-picker option', options => options.map(o => o.value));
   assert.equal(activeSpells.length, 39);
+  assert.equal(await magic.$('#spells, [data-spell]'), null);
+  assert.deepEqual(await magic.$$eval('#spell-picker option', options =>
+    Object.fromEntries(options.filter(o => ['Fireball', 'Thunderstrike', 'Glacial Spike'].includes(o.value))
+      .map(o => [o.value, o.textContent]))), { Fireball: '화염구', Thunderstrike: '낙뢰', 'Glacial Spike': '빙결창' });
+  assert.ok(await magic.evaluate(() => document.querySelector('#view').getBoundingClientRect().bottom <=
+    document.querySelector('.panel').getBoundingClientRect().top));
+  await shot(magic, 'elements-list-mobile');
   assert.deepEqual(activeSpells.toSorted(), Object.keys(SPELL_KO).toSorted());
   let casts = 0;
   for (const [spell, slug, n] of [['Thunderstrike', 'thunder', 78], ['Glacial Spike', 'ice', 68], ['Fireball', 'fire', 71], ['Phoenix', 'phoenix', 83]]) {
-    await magic.click('#clear');
+    await magic.tap('#clear');
     assert.equal(await magic.evaluate(() => window.__fx().sceneCasts), 0);
-    if (casts < 3) await magic.click(`[data-spell="${spell}"]`);
-    else await magic.select('#spell-picker', spell);
-    assert.equal(await magic.evaluate(() => window.__queueCast()), true);
+    await magic.select('#spell-picker', spell);
+    await magic.tap('#cast');
+    await magic.waitForFunction(() => !document.getElementById('cast').disabled);
     await magic.evaluate(async count => {
       for (let i = 0; i < count; i += 15) { window.__step(Math.min(15, count - i)); await new Promise(r => setTimeout(r, 0)); }
     }, n);
@@ -148,7 +155,7 @@ try {
     await shot(magic, `elements-${slug}`);
   }
   await magic.close();
-  pass('Elements: editor code round trip, Three r186, all 39 listed, 4 test casts and clear');
+  pass('Elements: editor code round trip, Three r186, all 39 listed, 4 casts from the list and touch controls, clear, no duplicate buttons');
   assert.deepEqual(errors, []);
   console.log(`${completed.length}/${completed.length} effect groups passed`);
 } finally {

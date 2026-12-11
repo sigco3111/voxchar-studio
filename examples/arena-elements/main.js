@@ -4,7 +4,7 @@ import { PRESETS, cloneSpec, normalizeSpec, validateSpec, decodeSpec, encodeSpec
 import { cuePoint, motionCues } from '../../effects/cues.js';
 import { GROUP_KO, SPELL_KO } from './vendor/elements/names-ko.js';
 
-const quickNames = { Thunderstrike: '낙뢰', 'Glacial Spike': '빙결창' };
+const spellLabelOverrides = { Thunderstrike: '낙뢰', 'Glacial Spike': '빙결창' };
 
 const $ = id => document.getElementById(id);
 const canvas = $('view'), status = msg => { $('status').textContent = msg; };
@@ -146,21 +146,13 @@ async function start() {
     const options = document.createElement('optgroup');
     options.label = GROUP_KO[group.id];
     for (const entry of elements.ENTRIES.filter(e => e.element === group.id)) {
-      options.append(new Option(quickNames[entry.name] ?? SPELL_KO[entry.name] ?? entry.name, entry.name));
+      options.append(new Option(spellLabelOverrides[entry.name] ?? SPELL_KO[entry.name] ?? entry.name, entry.name));
     }
     if (options.children.length) picker.append(options);
   }
-  function selectSpell(name) {
-    selected = name;
-    picker.value = name;
-    for (const btn of $('spells').querySelectorAll('button')) btn.setAttribute('aria-pressed', btn.dataset.spell === name);
-  }
+  picker.value = selected;
   picker.disabled = false;
-  selectSpell(selected);
-  picker.onchange = () => selectSpell(picker.value);
-  $('spells').addEventListener('click', e => {
-    if (e.target.dataset.spell) selectSpell(e.target.dataset.spell);
-  });
+  picker.onchange = () => { selected = picker.value; };
   $('cast').onclick = () => castAt(target);
   $('clear').onclick = () => { elements.clear(); pending = current = null; cancelToken++; };
   $('load').onclick = () => {
